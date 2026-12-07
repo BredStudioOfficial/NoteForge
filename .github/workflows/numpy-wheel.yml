@@ -35,7 +35,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'NumPy build failed' }
           python -m pip install --no-deps --no-index --find-links wheels numpy==2.2.6
           if ($LASTEXITCODE -ne 0) { throw 'Wheel installation failed' }
-          python -c "import numpy as n; c=n.show_config(mode='dicts'); assert c['Compilers']['c']['name']=='msvc'; assert c['Compilers']['c++']['name']=='msvc'; assert not c['Build Dependencies']['blas']['found']; assert not c['Build Dependencies']['lapack']['found']; assert n.dot([1.,2.],[3.,4.])==11.; print(c)"
+          python -c "import numpy as n; c=n.show_config(mode='dicts'); assert c['Compilers']['c']['name']=='msvc'; assert c['Compilers']['c++']['name']=='msvc'; assert c['Build Dependencies']['blas']['name']=='none'; assert c['Build Dependencies']['lapack']['name']=='none'; assert not c['Build Dependencies']['blas'].get('found',False); assert not c['Build Dependencies']['lapack'].get('found',False); assert n.dot([1.,2.],[3.,4.])==11.; print(c)"
           if ($LASTEXITCODE -ne 0) { throw 'Compiler/import verification failed' }
       - name: Record checksum
         shell: pwsh
