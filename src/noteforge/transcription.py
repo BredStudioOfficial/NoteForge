@@ -50,12 +50,12 @@ class OafDrumTranscriber:
         options = ort.SessionOptions()
         options.intra_op_num_threads = threads
         options.inter_op_num_threads = 1
+        ort.disable_telemetry_events()
         self.session = ort.InferenceSession(
             str(verify_model(model_path)), sess_options=options,
             providers=["CPUExecutionProvider"],
         )
         # Audio must not leave the computer through optional diagnostic telemetry.
-        ort.disable_telemetry_events()
         if [item.name for item in self.session.get_inputs()] != ["waveform"]:
             raise ValueError("Неожиданный вход модели OAF")
         names = {item.name for item in self.session.get_outputs()}

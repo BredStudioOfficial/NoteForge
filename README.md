@@ -21,7 +21,9 @@
 ```powershell
 .venv/Scripts/python main.py models info
 .venv/Scripts/python main.py models download
+.venv/Scripts/python main.py models download --name spleeter-4stems-onnx
 .venv/Scripts/python main.py analyze "C:/Music/Барабаны.wav" --output outputs/first --bpm 120
+.venv/Scripts/python main.py analyze "C:/Music/Композиция.flac" --input-mode mix --output outputs/mix --bpm 120
 ```
 
 Нужны внешние FFmpeg и ffprobe в PATH либо параметры `--ffmpeg` и `--ffprobe`.
@@ -31,7 +33,10 @@ MusicXML, диагностический JSON с событиями и waveform.
 не перезаписывается. Настройки: `--time-signature 6/8`, `--quantize off|4|8|16|32`,
 `--offset`, `--threads`, `--segment-seconds`, `--threshold`. Отмена CLI — Ctrl+C.
 
-Полный микс пока не разделяется: подавайте изолированную барабанную дорожку.
+В режиме `mix` Spleeter создаёт drums/bass/vocals/other и минусовку backing.
+Stems кэшируются локально с проверкой SHA-256; повторное разделение не запускается.
+Изолированные барабаны обрабатываются без разделения. На первом искусственном
+миксе разделение ухудшило распознавание: качество требует дальнейшей проверки.
 Классы OAF сгруппированы, мелкие разновидности инструментов не заявляются.
 Первое реальное измерение: [docs/CPU_BENCHMARK_RU.md](docs/CPU_BENCHMARK_RU.md).
 Порядок работ: [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).

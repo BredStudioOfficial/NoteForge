@@ -15,6 +15,7 @@ ALLOWED = {
     "MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "CC0-1.0",
     "Apache-2.0 OR BSD-2-Clause", "BSD-3-Clause AND LicenseRef-NumPy-Bundled",
     "MIT AND LicenseRef-ORT-ThirdParty", "MIT AND LicenseRef-Setuptools-Bundled",
+    "MIT AND Apache-2.0",
 }
 FORBIDDEN_NAMES = {"adtof", "adtof-pytorch", "demucs", "htdemucs", "soundfile", "libsndfile"}
 
@@ -63,7 +64,7 @@ def validate_manifest(root=ROOT):
         if entry in manifest["models"]:
             approval = approvals.get(name)
             expected = {key: entry[key] for key in ("version", "revision")}
-            expected["sha256"] = artifacts[0]["sha256"]
+            expected["artifacts"] = {a["filename"]: a["sha256"] for a in artifacts}
             if approval != expected:
                 raise ValueError(f"Model version/checksum requires approval: {name}")
         else:

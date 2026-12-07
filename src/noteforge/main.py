@@ -16,10 +16,14 @@ def parser():
     commands = result.add_subparsers(dest="command", required=True)
     models = commands.add_parser("models", help="Проверенные модели")
     models.add_argument("action", choices=["info", "download"])
+    models.add_argument("--name", choices=["oaf-drums-onnx", "spleeter-4stems-onnx"],
+                        default="oaf-drums-onnx")
     models.add_argument(
-        "--directory", type=Path, default=resource_root() / ".tools/model_weights/oaf",
+        "--directory", type=Path,
     )
-    analyze = commands.add_parser("analyze", help="Распознать изолированную барабанную дорожку")
+    analyze = commands.add_parser(
+        "analyze", help="Распознать барабаны из дорожки или полного микса",
+    )
     analyze.add_argument("source", type=Path)
     analyze.add_argument("--output", type=Path, required=True)
     analyze.add_argument("--model", type=Path,
@@ -33,6 +37,12 @@ def parser():
     analyze.add_argument("--threshold", type=float, default=0.5)
     analyze.add_argument("--ffmpeg", type=Path)
     analyze.add_argument("--ffprobe", type=Path)
+    analyze.add_argument(
+        "--input-mode", choices=["isolated-drums", "mix"], default="isolated-drums",
+    )
+    analyze.add_argument("--separation-model-directory", type=Path,
+                         default=resource_root() / ".tools/model_weights/spleeter")
+    analyze.add_argument("--cache-directory", type=Path)
     return result
 
 
@@ -44,12 +54,15 @@ def main(argv=None):
     try:
         if args.command == "models":
             if args.action == "info":
-                entry = approved_model()
+                entry = approved_model(model_id=args.name)
                 print(json.dumps({key: entry[key] for key in (
                     "name", "version", "revision", "license", "source", "obligations",
                 )}, ensure_ascii=False, indent=2))
             else:
-                print(f"Модель проверена: {download_model(args.directory)}")
+                directory = args.directory or resource_root() / ".tools/model_weights" / (
+                    "oaf" if args.name == "oaf-drums-onnx" else "spleeter"
+                )
+                print(f"Модель проверена: {download_model(directory, args.name)}")
             return 0
         from noteforge.pipeline import analyze
 
@@ -64,6 +77,8 @@ def main(argv=None):
             offset_seconds=args.offset, threads=args.threads,
             segment_seconds=args.segment_seconds, threshold=args.threshold,
             ffmpeg=args.ffmpeg, ffprobe=args.ffprobe,
+            input_mode=args.input_mode, separation_model_dir=args.separation_model_directory,
+            cache_dir=args.cache_directory,
             progress=lambda stage, value: print(f"{stage}: {value:.0%}", file=sys.stderr),
         )
         print(f"Событий: {report['event_count']}; результат: {args.output}")

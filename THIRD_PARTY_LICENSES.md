@@ -24,6 +24,10 @@ NoteForge — закрытый коммерческий продукт Bred Stud
   Protobuf, SymPy, mpmath, pyreadline3: BSD-3-Clause. Packaging: Apache-2.0 OR BSD-2-Clause.
 - Инструменты разработки и сборки перечислены отдельно в manifest;
   сохранение их notices не означает включение инструментов в приложение.
+- Spleeter ONNX 4stems wide fp16: веса Deezer SA — MIT, конвертация — Apache-2.0.
+  Сохранены `licenses/spleeter/MIT-Deezer.txt`, `Apache-2.0.txt`, `NOTICE.txt` и model card.
+  Пакет конвертации © Brendan Fitzpatrick, Matthew Bae, с upstream атрибуцией Xiaomi.
+  NoteForge не изменяет графы; STFT и overlap-add реализованы отдельно.
 
 FFmpeg и будущий MuseScore — независимые внешние программы, в этот дистрибутив
 не включены. Шрифты, сторонние иконки, музыкальные записи не поставляются.

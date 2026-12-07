@@ -944,16 +944,78 @@
         }
       ],
       "obligations": "Ship Apache-2.0 LICENSE and the original NOTICE, identify ONNX conversion. Attribute Magenta Authors and Callender, Hawthorne, Engel; E-GMD credit retained in NOTICE. No trademark grant."
+    },
+    {
+      "name": "spleeter-4stems-onnx",
+      "version": "deezer-1.4.0-4stems-wide-fp16",
+      "revision": "486643021f18a4d057d282fff1d11b89a30e9887",
+      "license": "MIT AND Apache-2.0",
+      "status": "approved",
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false,
+      "source": "https://huggingface.co/Best-Practice/spleeter-4stems-onnx",
+      "evidence": [
+        "https://github.com/deezer/spleeter/blob/master/paper.md",
+        "https://github.com/matthewbae/spleeter-onnx-models/blob/1215fccebccf416ecd02fa7e08ed74413b15015f/NOTICE",
+        "https://huggingface.co/Best-Practice/spleeter-4stems-onnx/tree/486643021f18a4d057d282fff1d11b89a30e9887"
+      ],
+      "training_data": {
+        "name": "Deezer internal dataset including Bean",
+        "license": "not_distributed",
+        "source": "https://github.com/deezer/spleeter/blob/master/paper.md",
+        "rights_in_weights": "Upstream paper explicitly licenses pretrained weights MIT; dataset itself is not redistributed."
+      },
+      "artifacts": [
+        {
+          "filename": "vocals.wide.fp16.onnx",
+          "size": 19681064,
+          "sha256": "13c7cd7a17d63ee8121dcb0f890ae7ff883b4e6235723a1e993fa5775924723e",
+          "url": "https://huggingface.co/Best-Practice/spleeter-4stems-onnx/resolve/486643021f18a4d057d282fff1d11b89a30e9887/vocals.wide.fp16.onnx"
+        },
+        {
+          "filename": "drums.wide.fp16.onnx",
+          "size": 19681063,
+          "sha256": "6249b765acde30520e9a5c0124aa0ffdae5c8615fa91da59b32653a3a5674764",
+          "url": "https://huggingface.co/Best-Practice/spleeter-4stems-onnx/resolve/486643021f18a4d057d282fff1d11b89a30e9887/drums.wide.fp16.onnx"
+        },
+        {
+          "filename": "bass.wide.fp16.onnx",
+          "size": 19681062,
+          "sha256": "fa1c4ed68a97167c79908ee574ecf0bf97d667a9904a629a6103e5a63d8d4740",
+          "url": "https://huggingface.co/Best-Practice/spleeter-4stems-onnx/resolve/486643021f18a4d057d282fff1d11b89a30e9887/bass.wide.fp16.onnx"
+        },
+        {
+          "filename": "other.wide.fp16.onnx",
+          "size": 19681063,
+          "sha256": "3dcf5740d23f1c3c7ea925865dc5f08bc823a107b7b6257d39bbb00b4997f6c4",
+          "url": "https://huggingface.co/Best-Practice/spleeter-4stems-onnx/resolve/486643021f18a4d057d282fff1d11b89a30e9887/other.wide.fp16.onnx"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/spleeter/Apache-2.0.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licenses/spleeter/MIT-Deezer.txt",
+          "sha256": "b15e40c921ec6fe997e0d88ddab9c26fb915bebbbb9496530d3f98f317d4325a"
+        },
+        {
+          "path": "licenses/spleeter/MODEL_CARD.md",
+          "sha256": "9fd52c0c18556940d7b528949bf30abd868ddd77a334aed5cb4d5bf596f511a0"
+        },
+        {
+          "path": "licenses/spleeter/NOTICE.txt",
+          "sha256": "9b3ab9b6dc09e28d3c142e9cbe1a6bdeffafee985c0fed551e9c9ad7f0f8d252"
+        }
+      ],
+      "obligations": "Preserve Deezer MIT copyright, Apache-2.0 conversion LICENSE and upstream NOTICE. Identify wide-bin/fp16 conversion. No NoteForge source disclosure; no trademark grant."
     }
   ],
   "excluded_candidates": [
-    {
-      "name": "spleeter",
-      "status": "not_integrated",
-      "license": "MIT",
-      "source": "https://github.com/deezer/spleeter/blob/master/paper.md",
-      "reason": "Weights commercially licensed per upstream paper; exact four-stem release, transitive TensorFlow stack and binaries are not yet audited."
-    },
     {
       "name": "basic-pitch",
       "status": "not_integrated",

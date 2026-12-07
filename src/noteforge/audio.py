@@ -70,20 +70,22 @@ def probe(path, ffprobe=None, token=None):
 
 
 @contextmanager
-def decoded_audio(path, token=None, ffmpeg=None, ffprobe=None, work_dir=None):
+def decoded_audio(path, token=None, ffmpeg=None, ffprobe=None, work_dir=None, channels=1):
     token = token or CancellationToken()
+    if channels not in (1, 2):
+        raise ValueError("Поддерживается mono или stereo")
     metadata = probe(path, ffprobe, token)
     if work_dir:
         Path(work_dir).mkdir(parents=True, exist_ok=True)
     duration = float(metadata.get("format", {}).get("duration", 0))
     free = shutil.disk_usage(work_dir or tempfile.gettempdir()).free
-    if duration > 0 and free < duration * SAMPLE_RATE * 2 + 128 * 1024 * 1024:
+    if duration > 0 and free < duration * SAMPLE_RATE * 2 * channels + 128 * 1024 * 1024:
         raise OSError("Недостаточно места для декодированного аудио")
     with tempfile.TemporaryDirectory(prefix="noteforge-", dir=work_dir) as temporary:
         target = Path(temporary) / "decoded.wav"
         run_process([
             executable("ffmpeg", ffmpeg), "-v", "error", "-nostdin", "-y", "-i",
-            Path(path).resolve(), "-map", "0:a:0", "-vn", "-ac", "1", "-ar", SAMPLE_RATE,
+            Path(path).resolve(), "-map", "0:a:0", "-vn", "-ac", channels, "-ar", SAMPLE_RATE,
             "-c:a", "pcm_s16le", target,
         ], token)
         with wave.open(str(target), "rb") as audio:

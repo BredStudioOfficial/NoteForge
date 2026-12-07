@@ -39,6 +39,8 @@ jobs:
       - run: python -m ruff check .
       - name: Fetch and verify the commercially approved model
         run: python main.py models download
+      - name: Fetch and verify the commercially approved separator
+        run: python main.py models download --name spleeter-4stems-onnx
       - run: python -m pytest tests/ --junitxml=reports/pytest.xml
       - name: Test report
         if: always()

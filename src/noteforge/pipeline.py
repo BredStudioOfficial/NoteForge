@@ -6,6 +6,7 @@ import tempfile
 import time
 import wave
 from collections import Counter
+from contextlib import ExitStack
 from dataclasses import asdict
 from pathlib import Path
 
@@ -22,6 +23,7 @@ def analyze(
     source, output, model_path, *, bpm=None, beats=4, beat_type=4,
     subdivision=16, offset_seconds=0, threads=4, segment_seconds=30,
     threshold=0.5, token=None, progress=None, ffmpeg=None, ffprobe=None,
+    input_mode="isolated-drums", separation_model_dir=None, cache_dir=None,
 ):
     token = token or CancellationToken()
     source, output = Path(source).resolve(), Path(output).resolve()
@@ -29,6 +31,11 @@ def analyze(
         raise FileExistsError("Папка результата уже существует. Выберите новую папку.")
     if not source.is_file():
         raise FileNotFoundError("Аудиофайл не найден")
+    if input_mode not in ("isolated-drums", "mix"):
+        raise ValueError("Режим входа: isolated-drums или mix")
+    if not 0 < threshold < 1:
+        raise ValueError("Порог распознавания должен быть между 0 и 1")
+    MusicalGrid(bpm if bpm is not None else 120, beats, beat_type, offset_seconds)
     output.parent.mkdir(parents=True, exist_ok=True)
     started = time.perf_counter()
     source_hash = sha256_file(source)
@@ -41,7 +48,36 @@ def analyze(
     try:
         if progress:
             progress("Декодирование аудио", 0)
-        with decoded_audio(source, token, ffmpeg, ffprobe, temporary) as (audio_path, _metadata):
+        separation_report = None
+        separation_model = None
+        with ExitStack() as stack:
+            if input_mode == "mix":
+                from noteforge.separation import SpleeterSeparator
+
+                if separation_model_dir is None:
+                    raise ValueError("Укажите папку проверенных моделей Spleeter")
+                separation_model = approved_model(model_id="spleeter-4stems-onnx")
+                stereo, _ = stack.enter_context(decoded_audio(
+                    source, token, ffmpeg, ffprobe, temporary, channels=2,
+                ))
+                shutil.copyfile(stereo, temporary / "original.wav")
+                if progress:
+                    progress("Разделение инструментов", 0)
+                separator = SpleeterSeparator(separation_model_dir, threads)
+                cached, separation_report = separator.separate_cached(
+                    stereo, cache_dir or output.parent / ".noteforge-cache", token,
+                    lambda value: progress("Разделение инструментов", value) if progress else None,
+                )
+                for name in ("drums", "bass", "vocals", "other", "backing"):
+                    shutil.copyfile(cached / (name + ".wav"), temporary / (name + ".wav"))
+                audio_path, _ = stack.enter_context(decoded_audio(
+                    temporary / "drums.wav", token, ffmpeg, ffprobe, temporary,
+                ))
+            else:
+                audio_path, _ = stack.enter_context(decoded_audio(
+                    source, token, ffmpeg, ffprobe, temporary,
+                ))
+                shutil.copyfile(audio_path, temporary / "drums.wav")
             with wave.open(str(audio_path), "rb") as audio:
                 duration = audio.getnframes() / audio.getframerate()
             events, probabilities, _velocities, inference_seconds = transcriber.transcribe(
@@ -61,11 +97,13 @@ def analyze(
             )
             collisions = sum(count - 1 for count in collision_groups.values() if count > 1)
             warnings = [
-                "Режим изолированной барабанной дорожки. "
-                "Разделение полного микса ещё не подключено.",
                 "Постоянный темп; размер и начало сетки требуют проверки пользователем.",
                 "Выход onset_probs — оценка модели, не измеренная вероятность правильного класса.",
             ]
+            if input_mode == "isolated-drums":
+                warnings.append("Вход обрабатывается как изолированная барабанная дорожка.")
+            if separation_report and any(separation_report["clipped_samples"].values()):
+                warnings.append("В PCM16 stems есть перегрузка; счётчики указаны в отчёте.")
             if detected_bpm is None and bpm is None:
                 warnings.append("Темп не определён; для экспорта временно выбран 120 BPM.")
             if subdivision is None:
@@ -86,7 +124,12 @@ def analyze(
         export_musicxml(quantized, temporary / "score.musicxml", grid, duration)
         report = {
             "schema_version": 1, "application_version": __version__,
-            "mode": "isolated-drums", "source_sha256": source_hash,
+            "mode": input_mode, "source_sha256": source_hash,
+            "separation": separation_report,
+            "separation_model": {
+                "name": separation_model["name"], "revision": separation_model["revision"],
+                "hashes": {a["filename"]: a["sha256"] for a in separation_model["artifacts"]},
+            } if separation_model else None,
             "duration_seconds": duration, "sample_rate": 44100,
             "model": {key: model_info[key] for key in ("name", "version", "revision", "license")},
             "model_sha256": model_info["artifacts"][0]["sha256"],
