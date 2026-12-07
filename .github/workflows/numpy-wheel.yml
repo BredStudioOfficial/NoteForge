@@ -19,7 +19,24 @@ jobs:
       - name: Install build tools (not application dependencies)
         run: python -m pip install meson-python==0.18.0 meson==1.8.1 Cython==3.1.1 ninja==1.11.1.4 pyproject-metadata==0.9.1 packaging==25.0
       - name: Build with MSVC and internal fallback routines
-        run: python -m pip wheel numpy==2.2.6 --no-deps --no-build-isolation --no-binary=numpy --wheel-dir wheels -Csetup-args=-Dblas=none -Csetup-args=-Dlapack=none -Csetup-args=-Dallow-noblas=true
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $vswhere = "${env:ProgramFiles(x86)}/Microsoft Visual Studio/Installer/vswhere.exe"
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'MSVC not installed' }
+          $vcvars = Join-Path $vs 'VC/Auxiliary/Build/vcvars64.bat'
+          cmd /c "`"$vcvars`" && set" | ForEach-Object {
+            if ($_ -match '^([^=]+)=(.*)$') { Set-Item -Path "Env:$($matches[1])" -Value $matches[2] }
+          }
+          $env:CC = 'cl'
+          $env:CXX = 'cl'
+          python -m pip wheel numpy==2.2.6 --no-cache-dir --no-deps --no-build-isolation --no-binary=numpy --wheel-dir wheels -Csetup-args=-Dblas=none -Csetup-args=-Dlapack=none -Csetup-args=-Dallow-noblas=true -Csetup-args=-Dcpu-dispatch=none
+          if ($LASTEXITCODE -ne 0) { throw 'NumPy build failed' }
+          python -m pip install --no-deps --no-index --find-links wheels numpy==2.2.6
+          if ($LASTEXITCODE -ne 0) { throw 'Wheel installation failed' }
+          python -c "import numpy as n; c=n.show_config(mode='dicts'); assert c['Compilers']['c']['name']=='msvc'; assert c['Compilers']['c++']['name']=='msvc'; assert not c['Build Dependencies']['blas']['found']; assert not c['Build Dependencies']['lapack']['found']; assert n.dot([1.,2.],[3.,4.])==11.; print(c)"
+          if ($LASTEXITCODE -ne 0) { throw 'Compiler/import verification failed' }
       - name: Record checksum
         shell: pwsh
         run: Get-FileHash wheels/*.whl -Algorithm SHA256 | Format-List
