@@ -1,0 +1,116 @@
+"""Local analysis pipeline, shared by CLI and the future UI."""
+
+import json
+import shutil
+import tempfile
+import time
+import wave
+from collections import Counter
+from dataclasses import asdict
+from pathlib import Path
+
+from noteforge import __version__
+from noteforge.audio import decoded_audio, waveform
+from noteforge.core import CancellationToken, MusicalGrid
+from noteforge.export import export_midi, export_musicxml
+from noteforge.models import approved_model, sha256_file
+from noteforge.rhythm import estimate_tempo, quantize
+from noteforge.transcription import OafDrumTranscriber
+
+
+def analyze(
+    source, output, model_path, *, bpm=None, beats=4, beat_type=4,
+    subdivision=16, offset_seconds=0, threads=4, segment_seconds=30,
+    threshold=0.5, token=None, progress=None, ffmpeg=None, ffprobe=None,
+):
+    token = token or CancellationToken()
+    source, output = Path(source).resolve(), Path(output).resolve()
+    if output.exists():
+        raise FileExistsError("Папка результата уже существует. Выберите новую папку.")
+    if not source.is_file():
+        raise FileNotFoundError("Аудиофайл не найден")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    started = time.perf_counter()
+    source_hash = sha256_file(source)
+    if progress:
+        progress("Проверка модели", 0)
+    model_info = approved_model()
+    token.check()
+    transcriber = OafDrumTranscriber(model_path, threads)
+    temporary = Path(tempfile.mkdtemp(prefix="noteforge-result-", dir=output.parent))
+    try:
+        if progress:
+            progress("Декодирование аудио", 0)
+        with decoded_audio(source, token, ffmpeg, ffprobe, temporary) as (audio_path, _metadata):
+            with wave.open(str(audio_path), "rb") as audio:
+                duration = audio.getnframes() / audio.getframerate()
+            events, probabilities, _velocities, inference_seconds = transcriber.transcribe(
+                audio_path, token,
+                lambda value: progress("Распознавание", value) if progress else None,
+                segment_seconds, threshold,
+            )
+            token.check()
+            detected_bpm = estimate_tempo(probabilities)
+            grid = MusicalGrid(
+                bpm if bpm is not None else (detected_bpm or 120), beats, beat_type, offset_seconds,
+            )
+            quantized = quantize(events, grid, subdivision)
+            collision_groups = Counter(
+                (event.quantized_tick, event.midi_note) for event in quantized
+                if event.quantized_tick is not None
+            )
+            collisions = sum(count - 1 for count in collision_groups.values() if count > 1)
+            warnings = [
+                "Режим изолированной барабанной дорожки. "
+                "Разделение полного микса ещё не подключено.",
+                "Постоянный темп; размер и начало сетки требуют проверки пользователем.",
+                "Выход onset_probs — оценка модели, не измеренная вероятность правильного класса.",
+            ]
+            if detected_bpm is None and bpm is None:
+                warnings.append("Темп не определён; для экспорта временно выбран 120 BPM.")
+            if subdivision is None:
+                warnings.append(
+                    "Квантование отключено; неквантованная партитура может быть нечитаемой.",
+                )
+            if collisions:
+                warnings.append(
+                    f"Квантование совместило {collisions} ударов одного класса. "
+                    "Все события сохранены, но в нотах они могут наложиться; уменьшите шаг.",
+                )
+            bins = waveform(audio_path, token=token)
+        if progress:
+            progress("Экспорт", 0)
+        export_midi(events, temporary / "original.mid", grid, duration=duration)
+        if subdivision is not None:
+            export_midi(quantized, temporary / "quantized.mid", grid, True, duration)
+        export_musicxml(quantized, temporary / "score.musicxml", grid, duration)
+        report = {
+            "schema_version": 1, "application_version": __version__,
+            "mode": "isolated-drums", "source_sha256": source_hash,
+            "duration_seconds": duration, "sample_rate": 44100,
+            "model": {key: model_info[key] for key in ("name", "version", "revision", "license")},
+            "model_sha256": model_info["artifacts"][0]["sha256"],
+            "velocity_source": "model", "confidence_source": "onset_probs_uncalibrated",
+            "grid": asdict(grid), "estimated_bpm": detected_bpm,
+            "subdivision": subdivision, "threshold": threshold,
+            "quantization_collision_count": collisions,
+            "segment_seconds": segment_seconds, "context_seconds": 1,
+            "event_count": len(events), "original_events": [e.to_dict() for e in events],
+            "quantized_events": [e.to_dict() for e in quantized], "waveform": bins,
+            "inference_seconds": inference_seconds,
+            "total_seconds": time.perf_counter() - started, "warnings": warnings,
+        }
+        (temporary / "transcription.json").write_text(
+            json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
+            encoding="utf-8",
+        )
+        token.check()
+        if sha256_file(source) != source_hash:
+            raise ValueError("Исходный аудиофайл изменился во время обработки")
+        temporary.rename(output)
+        if progress:
+            progress("Готово", 1)
+        return report
+    finally:
+        if temporary.exists() and temporary.resolve().parent == output.parent:
+            shutil.rmtree(temporary)

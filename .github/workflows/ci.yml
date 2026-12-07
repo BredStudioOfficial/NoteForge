@@ -37,6 +37,8 @@ jobs:
       - run: python scripts/check_licenses.py --installed
       - run: python -m compileall -q src scripts tests
       - run: python -m ruff check .
+      - name: Fetch and verify the commercially approved model
+        run: python main.py models download
       - run: python -m pytest tests/ --junitxml=reports/pytest.xml
       - name: Test report
         if: always()

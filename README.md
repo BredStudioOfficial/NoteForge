@@ -1,8 +1,8 @@
 # NoteForge — Bred Studio
 
 Закрытое коммерческое Windows-приложение для транскрипции барабанных партий.
-Начальная версия: **0.1.0-alpha.1**. Сейчас подготовлена инфраструктура разработки;
-рабочего прототипа, EXE и релиза пока нет.
+Начальная версия: **0.1.0-alpha.1**. Работает CLI-прототип распознавания
+изолированных барабанных дорожек на CPU. Полная Alpha, GUI, EXE и релиз ещё не готовы.
 
 Целевая среда: Windows 10/11 x64, Python 3.11, обязательный CPU-режим.
 Музыкальные файлы обрабатываются локально. Модели допускаются только после проверки
@@ -18,7 +18,22 @@
 .venv/Scripts/python -m pytest tests/ --junitxml=reports/pytest.xml
 ```
 
-Вычислительное ядро ещё не реализовано, команда `python main.py` пока недоступна.
+```powershell
+.venv/Scripts/python main.py models info
+.venv/Scripts/python main.py models download
+.venv/Scripts/python main.py analyze "C:/Music/Барабаны.wav" --output outputs/first --bpm 120
+```
+
+Нужны внешние FFmpeg и ffprobe в PATH либо параметры `--ffmpeg` и `--ffprobe`.
+Модель OAF Drums ONNX загружается отдельно после проверки Apache-2.0 и SHA-256;
+после установки анализ работает без сети. Результат: исходный и квантованный MIDI,
+MusicXML, диагностический JSON с событиями и waveform. Существующая папка результата
+не перезаписывается. Настройки: `--time-signature 6/8`, `--quantize off|4|8|16|32`,
+`--offset`, `--threads`, `--segment-seconds`, `--threshold`. Отмена CLI — Ctrl+C.
+
+Полный микс пока не разделяется: подавайте изолированную барабанную дорожку.
+Классы OAF сгруппированы, мелкие разновидности инструментов не заявляются.
+Первое реальное измерение: [docs/CPU_BENCHMARK_RU.md](docs/CPU_BENCHMARK_RU.md).
 Порядок работ: [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 Состояние и ограничения: [WORK_REPORT_RU.md](WORK_REPORT_RU.md).
 
