@@ -1,0 +1,2 @@
+# Runtime dependencies will be pinned after the technology and license audit.
+# No neural models or unverified binary components are included.

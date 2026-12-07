@@ -1,0 +1,18 @@
+name: Ошибка
+description: Сообщить о воспроизводимой ошибке NoteForge
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги, ожидаемый и фактический результат
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Версия NoteForge и Windows, CPU, память
+  - type: textarea
+    id: logs
+    attributes:
+      label: Обезличенный журнал
+      description: Удалите токены, персональные пути; не прикладывайте музыкальные файлы.
