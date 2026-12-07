@@ -1,6 +1,9 @@
 name: NumPy without external BLAS
 on:
   workflow_dispatch:
+  push:
+    branches: ['feature/**']
+    paths: ['.github/workflows/numpy-wheel.yml']
 permissions:
   contents: read
 jobs:
