@@ -1,0 +1,965 @@
+{
+  "schema_version": 1,
+  "policy": "commercial-2026-12-07",
+  "packages": [
+    {
+      "name": "onnxruntime",
+      "version": "1.22.0",
+      "license": "MIT AND LicenseRef-ORT-ThirdParty",
+      "status": "approved",
+      "source": "https://pypi.org/project/onnxruntime/1.22.0/",
+      "evidence": [
+        "https://pypi.org/pypi/onnxruntime/1.22.0/json",
+        "https://www.mozilla.org/en-US/MPL/2.0/FAQ/"
+      ],
+      "artifacts": [
+        {
+          "filename": "onnxruntime-1.22.0-cp311-cp311-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/89/a5/1c6c10322201566015183b52ef011dfa932f5dd1b278de8d75c3b948411d/onnxruntime-1.22.0-cp311-cp311-win_amd64.whl",
+          "sha256": "03d3ef7fb11adf154149d6e767e21057e0e577b947dd3f66190b212528e1db31"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packages/onnxruntime/1.22.0/onnxruntime/LICENSE",
+          "sha256": "c250d6278f0b47a6439fb7592b08b58a55eb9f535aa49a1db63211c3f982b674"
+        },
+        {
+          "path": "licenses/packages/onnxruntime/1.22.0/onnxruntime/ThirdPartyNotices.txt",
+          "sha256": "e00f828e0a33de591a355ae6606d2625f5758da7d2c844db7821c9dd3e3647b6"
+        }
+      ],
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false,
+      "obligations": "Preserve all included copyright, LICENSE and NOTICE documents; see LICENSE_AUDIT.md. Eigen/MPL source availability and unmodified Intel component terms are retained in upstream ThirdPartyNotices.txt.",
+      "scope": "runtime",
+      "binary_hashes": {
+        "onnxruntime/capi/onnxruntime.dll": "20e5f96903515680d100e4a4a1857392264bc265a749f0734f0770906567b359",
+        "onnxruntime/capi/onnxruntime_providers_shared.dll": "f6223a3c9d3e39bb37fefb8dc69bc0b524deae4f45bb3e734c747d9ace6ea02d",
+        "onnxruntime/capi/onnxruntime_pybind11_state.pyd": "e484bc595174052043f82a42621af12506a07ba13f023009799682edeceb1ea5"
+      }
+    },
+    {
+      "name": "mido",
+      "version": "1.3.3",
+      "license": "MIT",
+      "status": "approved",
+      "source": "https://pypi.org/project/mido/1.3.3/",
+      "evidence": [
+        "https://pypi.org/pypi/mido/1.3.3/json"
+      ],
+      "artifacts": [
+        {
+          "filename": "mido-1.3.3-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/fd/28/45deb15c11859d2f10702b32e71de9328a9fa494f989626916db39a9617f/mido-1.3.3-py3-none-any.whl",
+          "sha256": "01033c9b10b049e4436fca2762194ca839b09a4334091dd3c34e7f4ae674fd8a"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packages/mido/1.3.3/mido-1.3.3.dist-info/LICENSE",
+          "sha256": "bd038e5ad24b8d703970b51c070669e8ab0d06f4efb008665261b0183af7eb1c"
+        }
+      ],
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false,
+      "obligations": "Preserve all included copyright, LICENSE and NOTICE documents; see LICENSE_AUDIT.md.",
+      "scope": "runtime",
+      "binary_hashes": {}
+    },
+    {
+      "name": "coloredlogs",
+      "version": "15.0.1",
+      "license": "MIT",
+      "status": "approved",
+      "source": "https://pypi.org/project/coloredlogs/15.0.1/",
+      "evidence": [
+        "https://pypi.org/pypi/coloredlogs/15.0.1/json"
+      ],
+      "artifacts": [
+        {
+          "filename": "coloredlogs-15.0.1-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/a7/06/3d6badcf13db419e25b07041d9c7b4a2c331d3f4e7134445ec5df57714cd/coloredlogs-15.0.1-py2.py3-none-any.whl",
+          "sha256": "612ee75c546f53e92e70049c9dbfcc18c935a2b9a53b66085ce9ef6a6e5c0934"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packages/coloredlogs/15.0.1/coloredlogs-15.0.1.dist-info/LICENSE.txt",
+          "sha256": "0bef4ffb1855b65570304f2018c6d44e4bab97bd5df8716ecd7800014d717267"
+        }
+      ],
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false,
+      "obligations": "Preserve all included copyright, LICENSE and NOTICE documents; see LICENSE_AUDIT.md.",
+      "scope": "runtime",
+      "binary_hashes": {}
+    },
+    {
+      "name": "flatbuffers",
+      "version": "25.12.19",
+      "license": "Apache-2.0",
+      "status": "approved",
+      "source": "https://pypi.org/project/flatbuffers/25.12.19/",
+      "evidence": [
+        "https://pypi.org/pypi/flatbuffers/25.12.19/json",
+        "https://github.com/google/flatbuffers/blob/v25.12.19/LICENSE"
+      ],
+      "artifacts": [
+        {
+          "filename": "flatbuffers-25.12.19-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/e8/2d/d2a548598be01649e2d46231d151a6c56d10b964d94043a335ae56ea2d92/flatbuffers-25.12.19-py2.py3-none-any.whl",
+          "sha256": "7634f50c427838bb021c2d66a3d1168e9d199b0607e6329399f04846d42e20b4"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packages/flatbuffers/25.12.19/LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ],
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false,
+      "obligations": "Preserve all included copyright, LICENSE and NOTICE documents; see LICENSE_AUDIT.md.",
+      "scope": "runtime",
+      "binary_hashes": {}
+    },
+    {
+      "name": "protobuf",
+      "version": "7.36.2",
+      "license": "BSD-3-Clause",
+      "status": "approved",
+      "source": "https://pypi.org/project/protobuf/7.36.2/",
+      "evidence": [
+        "https://pypi.org/pypi/protobuf/7.36.2/json"
+      ],
+      "artifacts": [
+        {
+          "filename": "protobuf-7.36.2-cp310-abi3-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/8a/55/b77bda4e5e5f5971fb51b07663694690e9afdb9402136c16a522bd621cad/protobuf-7.36.2-cp310-abi3-win_amd64.whl",
+          "sha256": "a300819d441e078a5608c0d3c709796bb548136058fda017ae51d425b44fd353"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packages/protobuf/7.36.2/protobuf-7.36.2.dist-info/LICENSE",
+          "sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d"
+        }
+      ],
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false,
+      "obligations": "Preserve all included copyright, LICENSE and NOTICE documents; see LICENSE_AUDIT.md.",
+      "scope": "runtime",
+      "binary_hashes": {
+        "google/_upb/_message.pyd": "58a206771b73f129d45dd2cda625bd4f7d6347b5f2d6dd76b4dbf4d2c6e3ac59"
+      }
+    },
+    {
+      "name": "sympy",
+      "version": "1.14.0",
+      "license": "BSD-3-Clause",
+      "status": "approved",
+      "source": "https://pypi.org/project/sympy/1.14.0/",
+      "evidence": [
+        "https://pypi.org/pypi/sympy/1.14.0/json"
+      ],
+      "artifacts": [
+        {
+          "filename": "sympy-1.14.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+          "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packages/sympy/1.14.0/sympy/parsing/latex/LICENSE.txt",
+          "sha256": "007bc30a58fa40a996e772047120de4eaf31f5110e4f9c3b5f93fcdfbe2eaca1"
+        },
+        {
+          "path": "licenses/packages/sympy/1.14.0/sympy-1.14.0.dist-info/licenses/AUTHORS",
+          "sha256": "82b1038521b0696c63c90b31ed4a0a2c9c4c16871c648b157b07ca44b6f18f8d"
+        },
+        {
+          "path": "licenses/packages/sympy/1.14.0/sympy-1.14.0.dist-info/licenses/LICENSE",
+          "sha256": "07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286"
+        }
+      ],
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false,
+      "obligations": "Preserve all included copyright, LICENSE and NOTICE documents; see LICENSE_AUDIT.md.",
+      "scope": "runtime",
+      "binary_hashes": {}
+    },
+    {
+      "name": "mpmath",
+      "version": "1.3.0",
+      "license": "BSD-3-Clause",
+      "status": "approved",
+      "source": "https://pypi.org/project/mpmath/1.3.0/",
+      "evidence": [
+        "https://pypi.org/pypi/mpmath/1.3.0/json"
+      ],
+      "artifacts": [
+        {
+          "filename": "mpmath-1.3.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl",
+          "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packages/mpmath/1.3.0/mpmath-1.3.0.dist-info/LICENSE",
+          "sha256": "c26cae81da4508e5e249985777a33821f183223ebb74d7f8cfbf90fe7eef2fb7"
+        }
+      ],
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false,
+      "obligations": "Preserve all included copyright, LICENSE and NOTICE documents; see LICENSE_AUDIT.md.",
+      "scope": "runtime",
+      "binary_hashes": {}
+    },
+    {
+      "name": "humanfriendly",
+      "version": "10.1",
+      "license": "MIT",
+      "status": "approved",
+      "source": "https://pypi.org/project/humanfriendly/10.1/",
+      "evidence": [
+        "https://pypi.org/pypi/humanfriendly/10.1/json"
+      ],
+      "artifacts": [
+        {
+          "filename": "humanfriendly-10.1-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/23/2a/7db7d97bcb0e3ba7846805b745aa1eb3acbce80f0028c9828056e09b6273/humanfriendly-10.1-py2.py3-none-any.whl",
+          "sha256": "4b81ab6caae69668d04ba85f5446bf193a96e98ecc585ed211043892e912ac87"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packages/humanfriendly/10.1/humanfriendly-10.1.dist-info/LICENSE.txt",
+          "sha256": "4ac48f4117809f2734066150450f120b3bb110ac1d3b32170795e0560dbbc1f5"
+        }
+      ],
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false,
+      "obligations": "Preserve all included copyright, LICENSE and NOTICE documents; see LICENSE_AUDIT.md.",
+      "scope": "runtime",
+      "binary_hashes": {}
+    },
+    {
+      "name": "pyreadline3",
+      "version": "3.5.6",
+      "license": "BSD-3-Clause",
+      "status": "approved",
+      "source": "https://pypi.org/project/pyreadline3/3.5.6/",
+      "evidence": [
+        "https://pypi.org/pypi/pyreadline3/3.5.6/json"
+      ],
+      "artifacts": [
+        {
+          "filename": "pyreadline3-3.5.6-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/f7/5e/35c856e186b74678c24927847ad9895a51f1bc02a0c6126477a6c6040064/pyreadline3-3.5.6-py3-none-any.whl",
+          "sha256": "8449b734232e42a5dcd74048e39b60db2839a4c38cf3ae2bf7707d58b5389c0d"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packages/pyreadline3/3.5.6/pyreadline3-3.5.6.dist-info/licenses/LICENSE.md",
+          "sha256": "8fc4d8de61b40533023b16e64528d13371a2e9c68677df79ed5e93ba570471bd"
+        }
+      ],
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false,
+      "obligations": "Preserve all included copyright, LICENSE and NOTICE documents; see LICENSE_AUDIT.md.",
+      "scope": "runtime",
+      "binary_hashes": {}
+    },
+    {
+      "name": "pytest",
+      "version": "8.3.5",
+      "license": "MIT",
+      "status": "approved",
+      "source": "https://pypi.org/project/pytest/8.3.5/",
+      "evidence": [
+        "https://pypi.org/pypi/pytest/8.3.5/json"
+      ],
+      "artifacts": [
+        {
+          "filename": "pytest-8.3.5-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/30/3d/64ad57c803f1fa1e963a7946b6e0fea4a70df53c1a7fed304586539c2bac/pytest-8.3.5-py3-none-any.whl",
+          "sha256": "c69214aa47deac29fad6c2a4f590b9c4a9fdb16a403176fe154b79c0b4d4d820"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packages/pytest/8.3.5/pytest-8.3.5.dist-info/AUTHORS",
+          "sha256": "65c588442c153fccda70a58d738325006f84cc32ba156da036c3e3884bf1e503"
+        },
+        {
+          "path": "licenses/packages/pytest/8.3.5/pytest-8.3.5.dist-info/LICENSE",
+          "sha256": "ca836a5f9ecca3b2f350230faa20a48fb8b145653b5568d784862df864706b9b"
+        }
+      ],
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false,
+      "obligations": "Preserve all included copyright, LICENSE and NOTICE documents; see LICENSE_AUDIT.md.",
+      "scope": "development",
+      "binary_hashes": {}
+    },
+    {
+      "name": "ruff",
+      "version": "0.11.13",
+      "license": "MIT",
+      "status": "approved",
+      "source": "https://pypi.org/project/ruff/0.11.13/",
+      "evidence": [
+        "https://pypi.org/pypi/ruff/0.11.13/json"
+      ],
+      "artifacts": [
+        {
+          "filename": "ruff-0.11.13-py3-none-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/46/f4/7c27734ac2073aae8efb0119cae6931b6fb48017adf048fdf85c19337afc/ruff-0.11.13-py3-none-win_amd64.whl",
+          "sha256": "29c3189895a8a6a657b7af4e97d330c8a3afd2c9c8f46c81e2fc5a31866517e3"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packages/ruff/0.11.13/ruff-0.11.13.dist-info/licenses/LICENSE",
+          "sha256": "3209c0b7fb7257c05b16433728c1e974bac40000fef171b8e9e89f095623c954"
+        }
+      ],
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false,
+      "obligations": "Preserve all included copyright, LICENSE and NOTICE documents; see LICENSE_AUDIT.md.",
+      "scope": "development",
+      "binary_hashes": {}
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "license": "MIT",
+      "status": "approved",
+      "source": "https://pypi.org/project/iniconfig/2.3.1/",
+      "evidence": [
+        "https://pypi.org/pypi/iniconfig/2.3.1/json"
+      ],
+      "artifacts": [
+        {
+          "filename": "iniconfig-2.3.1-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/56/43/4ca9e49d27a1fcf6bece6f6aec0ea46bb9112489b93d4b688fb415457bdb/iniconfig-2.3.1-py3-none-any.whl",
+          "sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packages/iniconfig/2.3.1/iniconfig-2.3.1.dist-info/licenses/LICENSE",
+          "sha256": "3409fa91f7ace557894632676656e32264fe5ef7581535725dc9a23774551bd4"
+        }
+      ],
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false,
+      "obligations": "Preserve all included copyright, LICENSE and NOTICE documents; see LICENSE_AUDIT.md.",
+      "scope": "development",
+      "binary_hashes": {}
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0",
+      "license": "MIT",
+      "status": "approved",
+      "source": "https://pypi.org/project/pluggy/1.7.0/",
+      "evidence": [
+        "https://pypi.org/pypi/pluggy/1.7.0/json"
+      ],
+      "artifacts": [
+        {
+          "filename": "pluggy-1.7.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/40/9e/2b38731e0fc536806f16490e1a12d7f0dc2a1235aa8cc07bcc75416a7daa/pluggy-1.7.0-py3-none-any.whl",
+          "sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packages/pluggy/1.7.0/pluggy-1.7.0.dist-info/licenses/LICENSE",
+          "sha256": "d6b65e6c213a5d0b577911d34d6e5949b9f59d76c238c5071a2f3fc16cfb2606"
+        }
+      ],
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false,
+      "obligations": "Preserve all included copyright, LICENSE and NOTICE documents; see LICENSE_AUDIT.md.",
+      "scope": "development",
+      "binary_hashes": {}
+    },
+    {
+      "name": "packaging",
+      "version": "25.0",
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "status": "approved",
+      "source": "https://pypi.org/project/packaging/25.0/",
+      "evidence": [
+        "https://pypi.org/pypi/packaging/25.0/json"
+      ],
+      "artifacts": [
+        {
+          "filename": "packaging-25.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/20/12/38679034af332785aac8774540895e234f4d07f7545804097de4b666afd8/packaging-25.0-py3-none-any.whl",
+          "sha256": "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packages/packaging/25.0/packaging-25.0.dist-info/licenses/LICENSE",
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+        },
+        {
+          "path": "licenses/packages/packaging/25.0/packaging-25.0.dist-info/licenses/LICENSE.APACHE",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        {
+          "path": "licenses/packages/packaging/25.0/packaging-25.0.dist-info/licenses/LICENSE.BSD",
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+        }
+      ],
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false,
+      "obligations": "Preserve all included copyright, LICENSE and NOTICE documents; see LICENSE_AUDIT.md.",
+      "scope": "runtime",
+      "binary_hashes": {}
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6",
+      "license": "BSD-3-Clause",
+      "status": "approved",
+      "source": "https://pypi.org/project/colorama/0.4.6/",
+      "evidence": [
+        "https://pypi.org/pypi/colorama/0.4.6/json"
+      ],
+      "artifacts": [
+        {
+          "filename": "colorama-0.4.6-py2.py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl",
+          "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packages/colorama/0.4.6/colorama-0.4.6.dist-info/licenses/LICENSE.txt",
+          "sha256": "cac35c02686e5d04a5a7140bfb3b36e73aed496656e891102e428886d7930318"
+        }
+      ],
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false,
+      "obligations": "Preserve all included copyright, LICENSE and NOTICE documents; see LICENSE_AUDIT.md.",
+      "scope": "development",
+      "binary_hashes": {}
+    },
+    {
+      "name": "setuptools",
+      "version": "80.9.0",
+      "license": "MIT AND LicenseRef-Setuptools-Bundled",
+      "status": "approved",
+      "source": "https://pypi.org/project/setuptools/80.9.0/",
+      "evidence": [
+        "https://pypi.org/pypi/setuptools/80.9.0/json"
+      ],
+      "artifacts": [
+        {
+          "filename": "setuptools-80.9.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/a3/dc/17031897dae0efacfea57dfd3a82fdd2a2aeb58e0ff71b77b87e44edc772/setuptools-80.9.0-py3-none-any.whl",
+          "sha256": "062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools/_vendor/platformdirs-4.2.2.dist-info/licenses/LICENSE",
+          "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6"
+        },
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools/_vendor/wheel/vendored/packaging/LICENSE",
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+        },
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools/_vendor/wheel/vendored/packaging/LICENSE.APACHE",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools/_vendor/wheel/vendored/packaging/LICENSE.BSD",
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+        },
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools/config/NOTICE",
+          "sha256": "2dddf08818297a3b89d43d95ff659d8da85741108c9136dfa3a4d856c0623bd8"
+        },
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools/config/_validate_pyproject/NOTICE",
+          "sha256": "5d300dbfa643138b013b75ac9caeee591f951b8b0ee24288c34ccd926c4780c8"
+        },
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools-80.9.0.dist-info/licenses/LICENSE",
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+        },
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+          "sha256": "ade78d04982d69972d444a8e14a94f87a2334dd3855cc80348ea8e240aa0df2d"
+        },
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+        },
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools/_vendor/importlib_metadata-8.0.0.dist-info/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools/_vendor/inflect-7.3.1.dist-info/LICENSE",
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+        },
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools/_vendor/jaraco.collections-5.1.0.dist-info/LICENSE",
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+        },
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools/_vendor/jaraco.context-5.3.0.dist-info/LICENSE",
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+        },
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools/_vendor/jaraco.functools-4.0.1.dist-info/LICENSE",
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+        },
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools/_vendor/jaraco.text-3.12.1.dist-info/LICENSE",
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+        },
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools/_vendor/more_itertools-10.3.0.dist-info/LICENSE",
+          "sha256": "09f1c8c9e941af3e584d59641ea9b87d83c0cb0fd007eb5ef391a7e2643c1a46"
+        },
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools/_vendor/packaging-24.2.dist-info/LICENSE",
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+        },
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools/_vendor/packaging-24.2.dist-info/LICENSE.APACHE",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools/_vendor/packaging-24.2.dist-info/LICENSE.BSD",
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+        },
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools/_vendor/tomli-2.0.1.dist-info/LICENSE",
+          "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe"
+        },
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools/_vendor/typeguard-4.3.0.dist-info/LICENSE",
+          "sha256": "6163f7987dfb38d6bc320ce2b70b2f02b862bc41126516d552ef1cd43247e758"
+        },
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools/_vendor/typing_extensions-4.12.2.dist-info/LICENSE",
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+        },
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools/_vendor/wheel-0.45.1.dist-info/LICENSE.txt",
+          "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654"
+        },
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools/_vendor/zipp-3.19.2.dist-info/LICENSE",
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+        }
+      ],
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false,
+      "obligations": "Preserve all included copyright, LICENSE and NOTICE documents; see LICENSE_AUDIT.md.",
+      "scope": "development",
+      "binary_hashes": {
+        "setuptools/cli-32.exe": "32acc1bc543116cbe2cff10cb867772df2f254ff2634c870aef0b46c4b696fdb",
+        "setuptools/cli-64.exe": "bbb3de5707629e6a60a0c238cd477b28f07f0066982fda953fa6fcec39073a4a",
+        "setuptools/cli-arm64.exe": "b9a7d08da880dfac8bcf548eba4b06fb59b6f09b17d33148a0f6618328926c61",
+        "setuptools/cli.exe": "32acc1bc543116cbe2cff10cb867772df2f254ff2634c870aef0b46c4b696fdb",
+        "setuptools/gui-32.exe": "85dae1e95d77845f2cb59bcac3d4afe74bbe4c91a9bcc5bf4a71cd43104dbe7c",
+        "setuptools/gui-64.exe": "3471b6140eadc6412277dbbefe3fef8c345a0f1a59776086b80a3618c3a83e3b",
+        "setuptools/gui-arm64.exe": "e694f4743405c8b5926ff457db6fe7f1a12dec7c16a9c3864784d3f4e07ae097",
+        "setuptools/gui.exe": "85dae1e95d77845f2cb59bcac3d4afe74bbe4c91a9bcc5bf4a71cd43104dbe7c"
+      }
+    },
+    {
+      "name": "meson-python",
+      "version": "0.18.0",
+      "license": "MIT",
+      "status": "approved",
+      "source": "https://pypi.org/project/meson-python/0.18.0/",
+      "evidence": [
+        "https://pypi.org/pypi/meson-python/0.18.0/json"
+      ],
+      "artifacts": [
+        {
+          "filename": "meson_python-0.18.0-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/28/58/66db620a8a7ccb32633de9f403fe49f1b63c68ca94e5c340ec5cceeb9821/meson_python-0.18.0-py3-none-any.whl",
+          "sha256": "3b0fe051551cc238f5febb873247c0949cd60ded556efa130aa57021804868e2"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packages/meson-python/0.18.0/meson_python-0.18.0/LICENSE",
+          "sha256": "8f82ea9ef9a55b47f4170536d02e48b5bc33fc5135e5b4a1b5f8d6404833ec9b"
+        }
+      ],
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false,
+      "obligations": "Preserve all included copyright, LICENSE and NOTICE documents; see LICENSE_AUDIT.md.",
+      "scope": "dependency-build",
+      "binary_hashes": {}
+    },
+    {
+      "name": "meson",
+      "version": "1.8.1",
+      "license": "Apache-2.0",
+      "status": "approved",
+      "source": "https://pypi.org/project/meson/1.8.1/",
+      "evidence": [
+        "https://pypi.org/pypi/meson/1.8.1/json"
+      ],
+      "artifacts": [
+        {
+          "filename": "meson-1.8.1-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/46/77/726b14be352aa6911e206ca7c4d95c5be49660604dfee0bfed0fc75823e5/meson-1.8.1-py3-none-any.whl",
+          "sha256": "374bbf71247e629475fc10b0bd2ef66fc418c2d8f4890572f74de0f97d0d42da"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packages/meson/1.8.1/meson-1.8.1.dist-info/licenses/COPYING",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ],
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false,
+      "obligations": "Preserve all included copyright, LICENSE and NOTICE documents; see LICENSE_AUDIT.md.",
+      "scope": "dependency-build",
+      "binary_hashes": {}
+    },
+    {
+      "name": "cython",
+      "version": "3.1.1",
+      "license": "Apache-2.0",
+      "status": "approved",
+      "source": "https://pypi.org/project/Cython/3.1.1/",
+      "evidence": [
+        "https://pypi.org/pypi/Cython/3.1.1/json"
+      ],
+      "artifacts": [
+        {
+          "filename": "cython-3.1.1-cp311-cp311-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/30/67/c99ec81380cd9d2c798eb1572f61dbe50318958925049b39029f73fe6b52/cython-3.1.1-cp311-cp311-win_amd64.whl",
+          "sha256": "141ffd6279411c562f6b707adc56b63e965a4fd7f21db83f5d4fcbd8c50ac546"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packages/cython/3.1.1/cython-3.1.1.dist-info/licenses/COPYING.txt",
+          "sha256": "6c11fd8aeed5089832a121ec3b1c646ed5998824532aa0681dd55c4295a5ea86"
+        },
+        {
+          "path": "licenses/packages/cython/3.1.1/cython-3.1.1.dist-info/licenses/LICENSE.txt",
+          "sha256": "0536c944c8b9103a27f131538e3798bfbd723dfa89882a4f9120be176f049c35"
+        }
+      ],
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false,
+      "obligations": "Preserve all included copyright, LICENSE and NOTICE documents; see LICENSE_AUDIT.md.",
+      "scope": "dependency-build",
+      "binary_hashes": {
+        "Cython/StringIOTree.cp311-win_amd64.pyd": "877f1b9a452cfd2d4bd29340f301b9909352aa5d7c401346744db2c49b4e7c0f",
+        "Cython/Utils.cp311-win_amd64.pyd": "53ad146662d341a9adb2443acd21a08c12e0883f94658ff06e5bb561f98981ee",
+        "Cython/Compiler/Code.cp311-win_amd64.pyd": "d5ad29210ae54e7ba994d3082cab7c30aad3bb87af1ac50349ea5c6c484a639f",
+        "Cython/Compiler/FlowControl.cp311-win_amd64.pyd": "9c6e7a1f33e1778114083e49a176d2f3e953f16f8386124e039640999e54e159",
+        "Cython/Compiler/FusedNode.cp311-win_amd64.pyd": "93a8b9d9e893c506bbadf424996fcfd4c9a89fabf226232593a8baee3d50e192",
+        "Cython/Compiler/LineTable.cp311-win_amd64.pyd": "384591fe9d33a72a11bc8585be2ec5202801b9fe16b5939bd58eb9457d0687c3",
+        "Cython/Compiler/Parsing.cp311-win_amd64.pyd": "0a74d5373287af5bf682f106d79e585e3e09f20d73b62be47cdb3abe47d9b7fd",
+        "Cython/Compiler/Scanning.cp311-win_amd64.pyd": "2a43f249ef1388a34cbe69357014f417e03c4b52c63ca1e797cbf0e12f97d4b7",
+        "Cython/Compiler/Visitor.cp311-win_amd64.pyd": "0ce859b518eabfb1eb7f205ce7b1f19c636bdedf72c503b429aacd2138517d1c",
+        "Cython/Plex/Actions.cp311-win_amd64.pyd": "e8f67a9bd737166887f0d24f32495bedea0c5bc834c2114fb9e42b06d191a325",
+        "Cython/Plex/DFA.cp311-win_amd64.pyd": "5cb6a6a3beada0ce8c28482c079733e795f7e86945eaa73fe91570c65707649c",
+        "Cython/Plex/Machines.cp311-win_amd64.pyd": "0dad31ff00edf334aad422e8fc4d5958b639c3412f681b6384ba329ca4922295",
+        "Cython/Plex/Scanners.cp311-win_amd64.pyd": "0263ed7c5aa9a5f95394c8d6bc257d0adac8411163694dbe0336fbd5721d5dcb",
+        "Cython/Plex/Transitions.cp311-win_amd64.pyd": "af68e351b16bd71b04b23b0e35527bb0cf5fc73528d1ab0f9f14040e60f42af6",
+        "Cython/Runtime/refnanny.cp311-win_amd64.pyd": "7adf6db9a0cf31ddfe3cb1fa826631cfdd4aadede58429416362c67990e16ff0",
+        "Cython/Tempita/_tempita.cp311-win_amd64.pyd": "ab73a333474863d51c53061526e39b2ba98df996123f519461854998d18b9332"
+      }
+    },
+    {
+      "name": "ninja",
+      "version": "1.11.1.4",
+      "license": "Apache-2.0",
+      "status": "approved",
+      "source": "https://pypi.org/project/ninja/1.11.1.4/",
+      "evidence": [
+        "https://pypi.org/pypi/ninja/1.11.1.4/json"
+      ],
+      "artifacts": [
+        {
+          "filename": "ninja-1.11.1.4-py3-none-win_amd64.whl",
+          "url": "https://files.pythonhosted.org/packages/5b/10/9b8fe9ac004847490cc7b54896124c01ce2d87d95dc60aabd0b8591addff/ninja-1.11.1.4-py3-none-win_amd64.whl",
+          "sha256": "4617b3c12ff64b611a7d93fd9e378275512bb36eff8babff7c83f5116b4f8d66"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packages/ninja/1.11.1.4/ninja-1.11.1.4.dist-info/licenses/AUTHORS.rst",
+          "sha256": "c58f66e8aac8a2373d582740d3c54b3d1f189da4b83bf0759536e3ef6c4a5b72"
+        },
+        {
+          "path": "licenses/packages/ninja/1.11.1.4/ninja-1.11.1.4.dist-info/licenses/LICENSE_Apache_20",
+          "sha256": "dc1f5d2d43c5531dfe0acaf4e950ea5dbe3e61e1850cf0e983bda7efc10d6693"
+        }
+      ],
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false,
+      "obligations": "Preserve all included copyright, LICENSE and NOTICE documents; see LICENSE_AUDIT.md.",
+      "scope": "dependency-build",
+      "binary_hashes": {}
+    },
+    {
+      "name": "pyproject-metadata",
+      "version": "0.9.1",
+      "license": "MIT",
+      "status": "approved",
+      "source": "https://pypi.org/project/pyproject-metadata/0.9.1/",
+      "evidence": [
+        "https://pypi.org/pypi/pyproject-metadata/0.9.1/json"
+      ],
+      "artifacts": [
+        {
+          "filename": "pyproject_metadata-0.9.1-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/7e/b1/8e63033b259e0a4e40dd1ec4a9fee17718016845048b43a36ec67d62e6fe/pyproject_metadata-0.9.1-py3-none-any.whl",
+          "sha256": "ee5efde548c3ed9b75a354fc319d5afd25e9585fa918a34f62f904cc731973ad"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packages/pyproject-metadata/0.9.1/pyproject_metadata-0.9.1.dist-info/licenses/LICENSE",
+          "sha256": "aaf9a29ca5907971ccf07de025375db34539a8d5eeebce20b46099805722106f"
+        }
+      ],
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false,
+      "obligations": "Preserve all included copyright, LICENSE and NOTICE documents; see LICENSE_AUDIT.md.",
+      "scope": "dependency-build",
+      "binary_hashes": {}
+    },
+    {
+      "name": "numpy",
+      "version": "2.2.6",
+      "license": "BSD-3-Clause AND LicenseRef-NumPy-Bundled",
+      "status": "approved",
+      "scope": "runtime",
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false,
+      "source": "https://github.com/numpy/numpy/tree/v2.2.6",
+      "evidence": [
+        "https://github.com/BredStudioOfficial/NoteForge/actions/runs/47821046755",
+        "https://numpy.org/doc/2.2/building/blas_lapack.html"
+      ],
+      "build_recipe": {
+        "compiler": "MSVC",
+        "blas": "none",
+        "lapack": "none",
+        "allow_noblas": true,
+        "git_commit": "a98b0f1f3d4b30a5535544fdeccb25b0500b3ad4"
+      },
+      "artifacts": [
+        {
+          "filename": "numpy-2.2.6-cp311-cp311-win_amd64.whl",
+          "sha256": "8db53fd0dedf894b25bcac77ca23429fe83f6f084dd6a5053875fac00fd4407d",
+          "url": "github-actions://BredStudioOfficial/NoteForge/47821046755/numpy-msvc-no-blas"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packages/numpy/2.2.6/numpy-2.2.6.dist-info/LICENSE.txt",
+          "sha256": "01fb016849aa427edb1bbbbd55f91c26ca6cadb32a5b20e7f000655dd05b0760"
+        },
+        {
+          "path": "licenses/packages/numpy/2.2.6/numpy/_core/include/numpy/random/LICENSE.txt",
+          "sha256": "fbc539f47d0cf83bc61378080fb873d5c14630126cacbfe754035c3926daa5ec"
+        },
+        {
+          "path": "licenses/packages/numpy/2.2.6/numpy/random/LICENSE.md",
+          "sha256": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f"
+        },
+        {
+          "path": "licenses/packages/numpy/2.2.6/numpy/ma/LICENSE",
+          "sha256": "05f3b88351988ecfad10abe92c0c50e5875c6452d5009a0084cc291551ffcca6"
+        },
+        {
+          "path": "licenses/packages/numpy/2.2.6/upstream/LICENSES_bundled.txt",
+          "sha256": "7fe52683ce840a3103e9cc82fe92252b2c533061ca4f9b8d6f3d4d835f7c32f9"
+        },
+        {
+          "path": "licenses/packages/numpy/2.2.6/upstream/numpy/linalg/lapack_lite/LICENSE.txt",
+          "sha256": "a14cc25e10d40a3aa705b7de2fb764a6535d8ee9b2db4e1724900585457dfd55"
+        },
+        {
+          "path": "licenses/packages/numpy/2.2.6/upstream/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+          "sha256": "fbc539f47d0cf83bc61378080fb873d5c14630126cacbfe754035c3926daa5ec"
+        }
+      ],
+      "binary_hashes": {
+        "numpy/_core/_multiarray_tests.cp311-win_amd64.pyd": "d54c10051de0a544b4f160713abafccf8d9cbd1641a08603234f44088683d364",
+        "numpy/_core/_umath_tests.cp311-win_amd64.pyd": "e8469cf0d88f11fa5f7e9345ec1a49f783f0f1bc2497b80c958abb853e722804",
+        "numpy/_core/_rational_tests.cp311-win_amd64.pyd": "3de55db03b185eef38729a6aeb2c2895acc57da80e7a5b17285ab55c61170d4d",
+        "numpy/_core/_struct_ufunc_tests.cp311-win_amd64.pyd": "46e538ed6846202d95e7eaf7f47e3646cfe377635edac07f89940425c14522bc",
+        "numpy/_core/_operand_flag_tests.cp311-win_amd64.pyd": "b563ed352401d23f161e0e0c70924348ae384d0948e5790e79fd7c5209b0b166",
+        "numpy/_core/_multiarray_umath.cp311-win_amd64.pyd": "91f1bb24161bda6a63f4cfe20504272a5a4c81e7226251accbf074e5ed498d4f",
+        "numpy/_core/_simd.cp311-win_amd64.pyd": "f960eb3413d9e8b41af01569dee0288d7092902486833a452920de5d49b48a31",
+        "numpy/fft/_pocketfft_umath.cp311-win_amd64.pyd": "0544447c4f0f2bab6e81f14571951b109a277ff40f02d3e5eb31550863e6e85b",
+        "numpy/linalg/lapack_lite.cp311-win_amd64.pyd": "0257ca76ef5598cf7b96745780c1b4a9e0b35d723c100b99808245fa9dec73e9",
+        "numpy/linalg/_umath_linalg.cp311-win_amd64.pyd": "d08ee4a32a446cf8e638020e328f551834cc82a922367bdb74680eb6e72bd636",
+        "numpy/random/_bounded_integers.cp311-win_amd64.pyd": "1b1f6426cd5ca7a0823b6ba027c60911a82ac44b4caeacf476e3121026f89424",
+        "numpy/random/_common.cp311-win_amd64.pyd": "16ce2d1857a677f28434f050cc42831097758d7f2e59a189c28e81359b6d23da",
+        "numpy/random/_mt19937.cp311-win_amd64.pyd": "58df5c481d93ed2d70bafb4aa7183f05db5ccbcfe62f6560b0c25b3b2bccf77b",
+        "numpy/random/_philox.cp311-win_amd64.pyd": "bfa0f82e07029a5027fff429f0f9afe883199cc16489954c3de71a9c16b0bb68",
+        "numpy/random/_pcg64.cp311-win_amd64.pyd": "1cf5b37cdfad7a2ae481686ed7dadd7bca91483cea83ef294bb94a4eb92eb513",
+        "numpy/random/_sfc64.cp311-win_amd64.pyd": "28e46eb72b56bd94901162b07fcc74209cd4564be8541b5b8777a16052725a7c",
+        "numpy/random/bit_generator.cp311-win_amd64.pyd": "9dc9394977c9f443cf3026b1efb8e9552d587f8ab08de6cce60763885e274bbe",
+        "numpy/random/_generator.cp311-win_amd64.pyd": "ec7aa0ab9ef459ed8783b9bdbe350f83016637353f0e597e25144b6731f48886",
+        "numpy/random/mtrand.cp311-win_amd64.pyd": "57047c89636b0cc9568e2f7e37ebd08d79b3fd6a83bb40d8c4089272771379eb"
+      },
+      "obligations": "Preserve BSD/MIT/Zlib notices; distribute only this audited MSVC wheel. No external BLAS or GCC runtime is included."
+    }
+  ],
+  "models": [
+    {
+      "name": "oaf-drums-onnx",
+      "version": "model.ckpt-569400-onnx-opset17",
+      "revision": "771fd5529062b9f6f0b58f01cc4b9819db046f4a",
+      "license": "Apache-2.0",
+      "status": "approved",
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false,
+      "source": "https://huggingface.co/thebluescreen/oaf-drums-onnx",
+      "evidence": [
+        "https://huggingface.co/thebluescreen/oaf-drums-onnx/blob/771fd5529062b9f6f0b58f01cc4b9819db046f4a/LICENSE",
+        "https://huggingface.co/thebluescreen/oaf-drums-onnx/blob/771fd5529062b9f6f0b58f01cc4b9819db046f4a/NOTICE.md",
+        "https://magenta.tensorflow.org/datasets/e-gmd",
+        "https://magenta.tensorflow.org/oaf-drums"
+      ],
+      "training_data": {
+        "name": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "source": "https://magenta.tensorflow.org/datasets/e-gmd",
+        "distributed": false
+      },
+      "artifacts": [
+        {
+          "filename": "oaf_drums.onnx",
+          "size": 5966247,
+          "url": "https://huggingface.co/thebluescreen/oaf-drums-onnx/resolve/771fd5529062b9f6f0b58f01cc4b9819db046f4a/oaf_drums.onnx",
+          "sha256": "23d4b05ce7e9715bdb4396823d68bc886e8a958fa9f6266c0f7132b78098b521"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/oaf-drums/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "licenses/oaf-drums/MODEL_CARD.md",
+          "sha256": "8620fa6e4c2d0d3a517a1c7412680c3551a1a3f66ceb704573f41cbaa1377312"
+        },
+        {
+          "path": "licenses/oaf-drums/NOTICE.md",
+          "sha256": "157a7b791aa8d7c0c254f4736a609c2aeba2553d90bca9ecffe1dbc5211151c8"
+        }
+      ],
+      "obligations": "Ship Apache-2.0 LICENSE and the original NOTICE, identify ONNX conversion. Attribute Magenta Authors and Callender, Hawthorne, Engel; E-GMD credit retained in NOTICE. No trademark grant."
+    }
+  ],
+  "excluded_candidates": [
+    {
+      "name": "spleeter",
+      "status": "not_integrated",
+      "license": "MIT",
+      "source": "https://github.com/deezer/spleeter/blob/master/paper.md",
+      "reason": "Weights commercially licensed per upstream paper; exact four-stem release, transitive TensorFlow stack and binaries are not yet audited."
+    },
+    {
+      "name": "basic-pitch",
+      "status": "not_integrated",
+      "license": "Apache-2.0",
+      "source": "https://github.com/spotify/basic-pitch",
+      "reason": "Future melodic transcription only; exact weights and transitive packages not yet audited."
+    }
+  ]
+}

@@ -46,3 +46,8 @@ data/
 cache/
 user_projects/
 model_weights/
+outputs/
+*.nforge
+*.npz
+*.npy
+transcription.json

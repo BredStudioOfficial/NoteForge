@@ -1,0 +1,180 @@
+"""Fail-closed commercial policy, notices, pins, model approvals and installed closure."""
+
+import argparse
+import ast
+import hashlib
+import importlib.metadata as metadata
+import json
+import re
+import sys
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ALLOWED = {
+    "MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "CC0-1.0",
+    "Apache-2.0 OR BSD-2-Clause", "BSD-3-Clause AND LicenseRef-NumPy-Bundled",
+    "MIT AND LicenseRef-ORT-ThirdParty", "MIT AND LicenseRef-Setuptools-Bundled",
+}
+FORBIDDEN_NAMES = {"adtof", "adtof-pytorch", "demucs", "htdemucs", "soundfile", "libsndfile"}
+
+
+def canonical(name):
+    return re.sub(r"[-_.]+", "-", name).lower()
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def validate_manifest(root=ROOT):
+    manifest = json.loads((root / "license_manifest.json").read_text(encoding="utf-8"))
+    approvals = json.loads((root / "model_approvals.json").read_text(encoding="utf-8"))
+    if manifest.get("policy") != "commercial-2026-12-07":
+        raise ValueError("Missing commercial license policy")
+    packages = {}
+    for entry in manifest["packages"] + manifest["models"]:
+        name = canonical(entry["name"])
+        if name in FORBIDDEN_NAMES or any(term in name for term in ("adtof", "demucs")):
+            raise ValueError(f"Forbidden component: {name}")
+        if entry.get("status") != "approved" or entry.get("license") not in ALLOWED:
+            raise ValueError(f"Unapproved or unknown license: {name}")
+        for field in ("commercial_use", "redistribution"):
+            if entry.get(field) is not True:
+                raise ValueError(f"Missing {field} permission: {name}")
+        if (
+            entry.get("noteforge_source_disclosure") is not False
+            or entry.get("fees_required") is not False
+        ):
+            raise ValueError(f"Incompatible obligations: {name}")
+        if not entry.get("source") or not entry.get("evidence") or not entry.get("notices"):
+            raise ValueError(f"Missing license evidence: {name}")
+        for notice in entry["notices"]:
+            path = (root / notice["path"]).resolve()
+            if not path.is_relative_to(root.resolve()) or not path.is_file():
+                raise ValueError(f"Missing notice: {name}")
+            if digest(path) != notice["sha256"]:
+                raise ValueError(f"Changed notice: {notice['path']}")
+        artifacts = entry.get("artifacts", [])
+        if not artifacts or any(
+            not re.fullmatch(r"[0-9a-f]{64}", a.get("sha256", "")) for a in artifacts
+        ):
+            raise ValueError(f"Missing artifact checksum: {name}")
+        if entry in manifest["models"]:
+            approval = approvals.get(name)
+            expected = {key: entry[key] for key in ("version", "revision")}
+            expected["sha256"] = artifacts[0]["sha256"]
+            if approval != expected:
+                raise ValueError(f"Model version/checksum requires approval: {name}")
+        else:
+            if name in packages:
+                raise ValueError(f"Duplicate package approval: {name}")
+            packages[name] = entry
+    return manifest, packages
+
+
+def validate_project(packages, installed=False, root=ROOT):
+    project = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
+    roots = project["project"]["dependencies"] + project["project"]["optional-dependencies"]["dev"]
+    roots += project["build-system"]["requires"]
+    for item in roots:
+        match = re.fullmatch(r"([A-Za-z0-9_.-]+)==([A-Za-z0-9.+-]+)", item)
+        if not match or canonical(match[1]) not in packages:
+            raise ValueError(f"Unreviewed or unpinned dependency: {item}")
+        if packages[canonical(match[1])]["version"] != match[2]:
+            raise ValueError(f"Version changed without review: {item}")
+    lock = (root / "requirements-lock-windows.txt").read_text(encoding="utf-8")
+    lock_entries = {}
+    for line in lock.splitlines():
+        if not line or line.startswith("#"):
+            continue
+        match = re.fullmatch(r"([A-Za-z0-9_.-]+)==([^ ]+) (.+)", line)
+        if not match:
+            raise ValueError(f"Invalid lock line: {line}")
+        name = canonical(match[1])
+        entry = packages.get(name)
+        if not entry or match[2] != entry["version"]:
+            raise ValueError(f"Unreviewed lock entry: {name}")
+        hashes = set(re.findall(r"--hash=sha256:([a-f0-9]{64})", match[3]))
+        expected = {a["sha256"] for a in entry["artifacts"]}
+        if not hashes or hashes != expected:
+            raise ValueError(f"Unreviewed artifact hash: {name}")
+        lock_entries[name] = entry
+    for item in roots:
+        if canonical(item.split("==")[0]) not in lock_entries:
+            raise ValueError(f"Missing locked root: {item}")
+    # Discover unreviewed third-party imports as well as declared dependencies.
+    import_map = metadata.packages_distributions() if installed else {}
+    for path in (root / "src").rglob("*.py"):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            names = []
+            if isinstance(node, ast.Import):
+                names = [item.name.split(".")[0] for item in node.names]
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                names = [node.module.split(".")[0]]
+            for name in names:
+                if name in sys.stdlib_module_names or name == "noteforge":
+                    continue
+                if name.lower() in FORBIDDEN_NAMES:
+                    raise ValueError(f"Forbidden import: {name}")
+                if installed and not any(
+                    canonical(p) in packages for p in import_map.get(name, [])
+                ):
+                    raise ValueError(f"Unreviewed import: {name}")
+    if installed:
+        from packaging.requirements import Requirement
+
+        pending = [Requirement(item) for item in roots]
+        seen = set()
+        while pending:
+            requirement = pending.pop()
+            if requirement.marker and not requirement.marker.evaluate({"extra": ""}):
+                continue
+            name = canonical(requirement.name)
+            if name in seen:
+                continue
+            seen.add(name)
+            entry = packages.get(name)
+            if not entry or name not in lock_entries:
+                raise ValueError(f"Unreviewed transitive dependency: {name}")
+            distribution = metadata.distribution(name)
+            if distribution.version != entry["version"]:
+                raise ValueError(f"Installed version mismatch: {name}")
+            if name == "numpy":
+                config = Path(distribution.locate_file("numpy/__config__.py")).read_text()
+                if config.count('"name": "msvc"') < 2 or '"name": "gcc"' in config:
+                    raise ValueError("NumPy requires the audited MSVC build")
+            expected_binaries = entry.get("binary_hashes", {})
+            actual_binaries = {
+                str(path).replace("\\", "/") for path in distribution.files or []
+                if str(path).lower().endswith((".pyd", ".dll", ".exe"))
+                and not str(path).startswith("..")
+            }
+            if actual_binaries != set(expected_binaries):
+                raise ValueError(f"Unreviewed binary inventory: {name}")
+            for path, expected_hash in expected_binaries.items():
+                if digest(Path(distribution.locate_file(path))) != expected_hash:
+                    raise ValueError(f"Unreviewed binary content: {name}/{path}")
+            if distribution.version not in requirement.specifier:
+                raise ValueError(f"Incompatible dependency: {requirement}")
+            pending.extend(Requirement(item) for item in distribution.requires or [])
+        for dist in metadata.distributions():
+            if canonical(dist.metadata["Name"]) in FORBIDDEN_NAMES:
+                raise ValueError(f"Forbidden installed component: {dist.metadata['Name']}")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--installed", action="store_true")
+    args = parser.parse_args()
+    try:
+        manifest, packages = validate_manifest()
+        validate_project(packages, args.installed)
+    except (ValueError, KeyError, OSError, metadata.PackageNotFoundError) as error:
+        raise SystemExit(f"License audit blocked: {error}") from error
+    print(f"License audit passed: {len(packages)} packages, {len(manifest['models'])} models")
+
+
+if __name__ == "__main__":
+    main()

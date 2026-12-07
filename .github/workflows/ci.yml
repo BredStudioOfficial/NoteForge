@@ -7,12 +7,13 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   checks:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest]
+        os: [windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6
@@ -21,7 +22,19 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - run: python -m pip install -e ".[dev]"
+      - name: Validate commercial licenses before installation
+        run: python scripts/check_licenses.py
+      - name: Download approved NumPy built with MSVC
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: numpy-msvc-no-blas
+          run-id: 47821046755
+          github-token: ${{ github.token }}
+          path: .tools/audited-wheels
+      - run: python scripts/fetch_dependencies.py
+      - run: python -m pip install --no-index --find-links .tools/audited-wheels --require-hashes -r requirements-lock-windows.txt
+      - run: python -m pip install --no-deps --no-build-isolation -e .
+      - run: python scripts/check_licenses.py --installed
       - run: python -m compileall -q src scripts tests
       - run: python -m ruff check .
       - run: python -m pytest tests/ --junitxml=reports/pytest.xml

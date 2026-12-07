@@ -1,0 +1,7 @@
+{
+  "oaf-drums-onnx": {
+    "version": "model.ckpt-569400-onnx-opset17",
+    "revision": "771fd5529062b9f6f0b58f01cc4b9819db046f4a",
+    "sha256": "23d4b05ce7e9715bdb4396823d68bc886e8a958fa9f6266c0f7132b78098b521"
+  }
+}

@@ -1,18 +1,19 @@
 # NoteForge — Bred Studio
 
-Планируемое локальное Windows-приложение для транскрипции барабанных партий.
+Закрытое коммерческое Windows-приложение для транскрипции барабанных партий.
 Начальная версия: **0.1.0-alpha.1**. Сейчас подготовлена инфраструктура разработки;
 рабочего прототипа, EXE и релиза пока нет.
 
 Целевая среда: Windows 10/11 x64, Python 3.11, обязательный CPU-режим.
-Музыкальные файлы обрабатываются локально. Модели распространяются отдельно
-после проверки лицензий кода и весов.
+Музыкальные файлы обрабатываются локально. Модели допускаются только после проверки
+коммерческого использования и распространения кода и весов, включая прототип.
+Реестр и условия: [LICENSE_AUDIT.md](LICENSE_AUDIT.md), [license_manifest.json](license_manifest.json).
 
 ## Разработка
 
 ```powershell
-python -m venv .venv
-.venv/Scripts/python -m pip install -e ".[dev]"
+./scripts/install_dev.ps1
+.venv/Scripts/python scripts/check_licenses.py --installed
 .venv/Scripts/python -m ruff check .
 .venv/Scripts/python -m pytest tests/ --junitxml=reports/pytest.xml
 ```
@@ -28,7 +29,8 @@ python -m venv .venv
 исправления `fix/*`. Отдельный коммит на завершённый этап, обычный push без
 перезаписи истории.
 
-CI запускается на Windows и Linux. Сборка и релиз имеют обязательный барьер
+Коммерческий стек CI проверяется на Windows x64; Linux wheels пока не допущены.
+Сборка и релиз имеют обязательный барьер
 готовности: без реальных экспортных и упакованных проверок публикация запрещена.
 Правила публикации: [docs/RELEASING.md](docs/RELEASING.md).
 
