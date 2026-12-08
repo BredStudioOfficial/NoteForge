@@ -152,3 +152,30 @@ FFT, authored MIDI/MusicXML fixture, SQLite и Tk. Сетевая активно
 на windows-latest. GCC/MinGW не скачивались, ZIP не опубликован. Исправление:
 windows-2022, явное vcvars64 окружение в том же шаге и семейство MSVC 14.3.
 CI коммита fb1af57 успешен: 47 passed / 8 skipped. Повторяется сборка кандидата.
+
+
+## Нативный EXE и дополнительный аудит — 11:05
+
+Сборка 48004741064 с MSVC 14.3 создала NoteForge.exe. Его self-test завершился
+с кодом 0: настоящий OAF/Spleeter CPU, FFT, экспорт, SQLite и создание Tk-окна.
+Внешний harness отклонил результат: Nuitka 2.7.12 устанавливает sys.executable
+в <dist>/python.exe, а не в имя текущего EXE. Это подтверждено ConstantCodes.py
+упаковщика. Исправление проверяет настоящее имя процесса через GetModuleFileNameW,
+и сохраняет JSON до проверки, чтобы ошибки не уничтожали диагностику.
+Релиз/ZIP при этом провале не публиковались.
+
+Дополнены оригинальные Windows-уведомления CPython, лицензии stdlib, XZ/liblzma,
+SQLite/Unicode, условия Microsoft и необходимые OpenSSL/SSLeay acknowledgements.
+38 исходных Windows DLL/PYD hash-проверены и зарегистрированы. Source-licenses
+Python сохраняются отдельно от расширенных условий Windows-бинарников; Microsoft
+код не изменяется. Hosted VS Enterprise лицензирован GitHub для private/public
+Actions, отдельная личная лицензия VS для hosted build не требуется (подтверждение
+сопровождающего runner-images в issue 12945 от 29.09.2025).
+
+В build добавлен fail-closed аудит всех native-файлов и полных notice hashes
+перед запуском EXE и упаковкой ZIP; неизвестный бинарник, изменённый LICENSE,
+модели или пользовательское аудио блокируют пакет. Win7 API-CRT shims из LLVM
+каталога не копируются: целевые Windows 10/11 предоставляют UCRT через ОС.
+Добавлена собственная SVG/ICO-иконка без сторонних шрифтов и ресурсов.
+14 затронутых тестов прошли; повторный source self-test с реальным inference
+также прошёл, Ruff чист. Требуется повторный native build с этими исправлениями.

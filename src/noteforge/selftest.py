@@ -1,6 +1,8 @@
 """Real, network-free acceptance probe, also runnable inside the Windows executable."""
 
+import ctypes
 import json
+import os
 import sys
 import wave
 import xml.etree.ElementTree as ET
@@ -17,6 +19,16 @@ from noteforge.models import is_packaged, resource_root, sha256_file
 from noteforge.projects import Project, ProjectRepository
 from noteforge.rhythm import quantize
 from noteforge.transcription import OafDrumTranscriber
+
+
+def host_executable():
+    if os.name == "nt":
+        buffer = ctypes.create_unicode_buffer(32768)
+        length = ctypes.windll.kernel32.GetModuleFileNameW(None, buffer, len(buffer))
+        if not length or length >= len(buffer):
+            raise OSError("Cannot determine the actual process image")
+        return str(Path(buffer.value).resolve())
+    return sys.executable
 
 
 def run(output, model_path, separator_directory=None):
@@ -84,7 +96,8 @@ def run(output, model_path, separator_directory=None):
             raise RuntimeError("Stem reconstruction failed")
     report = {
         "version": __version__, "packaged": is_packaged(),
-        "executable": sys.executable, "resources": str(resource_root()),
+        "executable": host_executable(), "python_executable": sys.executable,
+        "resources": str(resource_root()),
         "python": sys.version, "numpy": np.__version__, "onnxruntime": ort.__version__,
         "tk": tk_version, "providers": transcriber.session.get_providers(),
         "python_network_blocked": True, "oaf_events_on_silence": len(events),

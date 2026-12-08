@@ -45,3 +45,17 @@ FFmpeg и MuseScore — независимые внешние программы
 Unlicense и build-only tqdm MPL-2.0/MIT описаны отдельно в лицензионном реестре.
 ordered-set 4.1.0 — MIT; zstandard 0.23.0 и встроенный Zstd — BSD-3-Clause.
 Это инструменты сборки, в приложение их Python-модули не включаются.
+
+Windows CPython runtime: оригинальные PSF/Windows-условия и дополнительные
+уведомления stdlib сохранены в `licenses/python-tk`. OpenSSL 1.1.1q использует
+OpenSSL/SSLeay; libffi — MIT; Expat — MIT; libmpdec — BSD-2-Clause; zlib — Zlib;
+bzip2 — bzip2-1.0.6; SQLite и liblzma — public domain; Unicode data — Unicode License.
+XZ CLI, getopt и GPL/LGPL-скрипты XZ не поставляются. DLL Microsoft поставляются
+неизменёнными только для Microsoft Windows и под их собственными условиями;
+они не передают открытой лицензии на NoteForge. Условия Microsoft относятся
+только к соответствующим компонентам, а не к собственному коду NoteForge.
+
+This product includes software developed by the OpenSSL Project for use in the
+OpenSSL Toolkit (http://www.openssl.org/).
+This product includes cryptographic software written by Eric Young (eay@cryptsoft.com).
+This product includes software written by Tim Hudson (tjh@cryptsoft.com).

@@ -26,12 +26,14 @@ def main():
     arguments = [
         sys.executable, "-m", "nuitka", "--standalone", "--msvc=14.3", "--lto=no",
         "--enable-plugin=tk-inter", "--disable-cache=ccache",
+        "--noinclude-dlls=api-ms-win-crt-*.dll",
         "--experimental=force-dependencies-pefile", "--windows-console-mode=attach",
         "--output-filename=NoteForge.exe", f"--output-dir={output}",
         f"--report={output / 'compilation-report.xml'}", "--report-diffable",
         "--company-name=Bred Studio", "--product-name=NoteForge",
         "--file-version=0.1.0.1", "--product-version=0.1.0.1",
         "--file-description=NoteForge Alpha development candidate",
+        f"--windows-icon-from-ico={ROOT / 'assets/NoteForge.ico'}",
         "--nofollow-import-to=pytest,ruff,pip,setuptools,meson,mesonpy,Cython,nuitka,"
         "ordered_set,zstandard,sympy,onnxruntime.tools,onnxruntime.quantization",
         "--noinclude-unittest-mode=nofollow", "--jobs=4", str(ROOT / "main.py"),
@@ -46,6 +48,7 @@ def main():
                  "LICENSE_AUDIT.md", "WORK_REPORT_RU.md"):
         shutil.copyfile(ROOT / name, package / name)
     shutil.copytree(ROOT / "licenses", package / "licenses")
+    shutil.copytree(ROOT / "assets", package / "assets")
     files = sorted(path.relative_to(package).as_posix() for path in package.rglob("*")
                    if path.is_file())
     (output / "file-list.json").write_text(json.dumps(files, indent=2), encoding="utf-8")

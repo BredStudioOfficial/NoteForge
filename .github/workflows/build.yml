@@ -73,6 +73,7 @@ jobs:
           path: |
             dist/candidate/compilation-report.xml
             dist/candidate/file-list.json
+            dist/candidate/package-inventory.json
             dist/candidate/smoke.json
             reports/package-tests.xml
           if-no-files-found: warn

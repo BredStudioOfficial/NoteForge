@@ -26,6 +26,7 @@ ALLOWED = {
     "PSF-2.0",
     "TCL",
     "Apache-2.0 AND LicenseRef-Nuitka-Bundled",
+    "PSF-2.0 AND LicenseRef-CPython-Windows-Bundled",
 }
 FORBIDDEN_NAMES = {"adtof", "adtof-pytorch", "demucs", "htdemucs", "soundfile", "libsndfile"}
 

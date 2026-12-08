@@ -144,3 +144,21 @@ Zstd). Полные уведомления и источники — licenses/pa
 Привязки/шаблоны Nuitka Apache-2.0 допускают закрытое коммерческое приложение при
 сохранении уведомлений; лицензия самого NoteForge не меняется. Более новые Nuitka
 автоматически не допускаются. Состав и runtime DLL пакета проверяются отдельно.
+
+
+## Полный Windows runtime
+
+Основная PSF-лицензия не заменяет дополнительные условия официального Windows
+бинарного Python. Сохранены неизменённые CPython-3.11.0-WINDOWS-LICENSE.txt,
+Doc/license.rst и дополнительные notices XZ/liblzma, SQLite, Unicode, Microsoft.
+Оригинал Microsoft docx сохранён вместе с явно обозначенным текстовым извлечением.
+OpenSSL/SSLeay acknowledgements находятся также в THIRD_PARTY_LICENSES.md.
+Компоненты и их версии перечислены в platform_components.cpython.bundled_versions;
+38 исходных DLL/PYD имеют отдельные SHA-256. В дистрибутив идут только неизменённые
+проверенные бинарники; никаких GPL/LGPL XZ CLI/getopt/build scripts в него не входит.
+Microsoft Distributable Code — только Windows, без удаления notices/злоупотребления
+товарными знаками, под условиями Microsoft. Hosted MSVC лицензирован сервисом
+GitHub: https://github.com/actions/runner-images/issues/12945 (ответ 29.09.2025).
+Права на самостоятельное использование Enterprise/Build Tools вне hosted runner
+этим не предоставляются. Неизвестный DLL/PYD или изменённый notice блокирует ZIP
+через scripts/audit_package.py независимо от работоспособности self-test.

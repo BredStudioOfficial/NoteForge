@@ -30,6 +30,9 @@ class Studio(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title(f"NoteForge {__version__} · Bred Studio")
+        icon = resource_root() / "assets/NoteForge.ico"
+        if icon.is_file():
+            self.iconbitmap(default=str(icon))
         self.geometry("1240x820")
         self.minsize(1000, 760)
         self.configure(background=BG)

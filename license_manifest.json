@@ -1277,30 +1277,227 @@
     {
       "name": "cpython",
       "version": "3.11.0",
-      "license": "PSF-2.0",
+      "license": "PSF-2.0 AND LicenseRef-CPython-Windows-Bundled",
       "status": "approved",
       "commercial_use": true,
       "redistribution": true,
-      "modification": true,
+      "modification": false,
       "fees_required": false,
       "noteforge_source_disclosure": false,
       "source": "https://github.com/python/cpython/tree/v3.11.0",
       "evidence": [
-        "https://github.com/python/cpython/tree/v3.11.0"
+        "https://github.com/python/cpython/tree/v3.11.0",
+        "https://raw.githubusercontent.com/python/cpython/v3.11.0/PCbuild/get_externals.bat",
+        "https://github.com/actions/runner-images/issues/12945",
+        "https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution",
+        "https://www.unicode.org/license.txt",
+        "https://sqlite.org/copyright.html"
       ],
       "artifacts": [
         {
+          "filename": "DLLs/_asyncio.pyd",
+          "sha256": "aebc378db08617ea81a0a3a3bc044bcc7e6303e314630392dd51bab12f879bd9"
+        },
+        {
+          "filename": "DLLs/_bz2.pyd",
+          "sha256": "5843872d5e2b08f138a71fe9ba94813afee59c8b48166d4a8eb0f606107a7e80"
+        },
+        {
+          "filename": "DLLs/_ctypes.pyd",
+          "sha256": "e662d2b35bb48c5f3432bde79c0d20313238af800968ba0faa6ea7e7e5ef4535"
+        },
+        {
+          "filename": "DLLs/_ctypes_test.pyd",
+          "sha256": "b073efeb0d1f103b73efc2a5b5e2e4a85704110bcb77cccabb686f43057ece59"
+        },
+        {
+          "filename": "DLLs/_decimal.pyd",
+          "sha256": "d0df57988a74acd50b2d261e8b5f2c25da7b940ec2aafbee444c277552421e6e"
+        },
+        {
+          "filename": "DLLs/_elementtree.pyd",
+          "sha256": "df71d64818cfecd61ad0122bea23b685d01bd241f1b06879a2999917818b0787"
+        },
+        {
+          "filename": "DLLs/_hashlib.pyd",
+          "sha256": "39bc615842a176db72d4e0558f3cdcae23ab0623ad132f815d21dcfbfd4b110e"
+        },
+        {
+          "filename": "DLLs/_lzma.pyd",
+          "sha256": "613de58e4a9a80eff8f8bc45c350a6eaebf89f85ffd2d7e3b0b266bf0888a60a"
+        },
+        {
+          "filename": "DLLs/_msi.pyd",
+          "sha256": "22387ef1a94729b8168a7be408ffe0ed99dba1f85fad099368f3200444f3f82a"
+        },
+        {
+          "filename": "DLLs/_multiprocessing.pyd",
+          "sha256": "0ae3bf383ff998886f97576c55d6bf0a076c24395cf6fcd2265316e9a6e8c007"
+        },
+        {
+          "filename": "DLLs/_overlapped.pyd",
+          "sha256": "a083e83f609ed7a2fc18a95d44d8f91c9dc74842f33e19e91988e84db94c3b5b"
+        },
+        {
+          "filename": "DLLs/_queue.pyd",
+          "sha256": "2f71046891ba279b00b70eb031fe90b379dbe84559cf49ce5d1297ea6bf47a78"
+        },
+        {
+          "filename": "DLLs/_socket.pyd",
+          "sha256": "39715ef8d043354f0ab15f62878530a38518fb6192bc48da6a098498e8d35769"
+        },
+        {
+          "filename": "DLLs/_sqlite3.pyd",
+          "sha256": "ddbed9d48b17c54fd3005f5a868dd63cb8f3efe2c22c1821cebb2fe72836e446"
+        },
+        {
+          "filename": "DLLs/_ssl.pyd",
+          "sha256": "cb42e8598e3fa53eeebf63f2af1730b9ec64614bda276ab2cd1f1c196b3d7e32"
+        },
+        {
+          "filename": "DLLs/_testbuffer.pyd",
+          "sha256": "a9bd56e6cff16153d006b9fc3a0da247e5f41f964fc88e0902706de8997b150d"
+        },
+        {
+          "filename": "DLLs/_testcapi.pyd",
+          "sha256": "e08d7de6a1af7134738d4b6b3522c64196cd5e91c32f8aec36cbd31bac8f8924"
+        },
+        {
+          "filename": "DLLs/_testconsole.pyd",
+          "sha256": "5e156717140716c141cdc6a2bde3438f6a42206a745c9430041156a22cc532be"
+        },
+        {
+          "filename": "DLLs/_testimportmultiple.pyd",
+          "sha256": "404727d6bc5ac9e9551e1cb83c07c2bd9ae7885c14e9e3f3cfdcb224084755d0"
+        },
+        {
+          "filename": "DLLs/_testinternalcapi.pyd",
+          "sha256": "515fdd8c761f855bd1d0bf736b347ab5da05d4f9c84ab85413d05f29aac90a2b"
+        },
+        {
+          "filename": "DLLs/_testmultiphase.pyd",
+          "sha256": "83c6c674c6a5103170f07cf61d2edbcdcce496549b00dd3552ad987ac8b48912"
+        },
+        {
+          "filename": "DLLs/_tkinter.pyd",
+          "sha256": "6ff6cc788f1ab19de383810ddbd15ecd5fc8216faf5e1e406bbf9a608fbb9991"
+        },
+        {
+          "filename": "DLLs/_uuid.pyd",
+          "sha256": "f7f57807c15c21c5aa9818edf3993d0b94aef8af5808e1ad86a98637fc499d44"
+        },
+        {
+          "filename": "DLLs/_zoneinfo.pyd",
+          "sha256": "bfe080cd73c20276ff9967f15b43555fdf184b42062aa1c8885dce9bde36f252"
+        },
+        {
+          "filename": "DLLs/libcrypto-1_1.dll",
+          "sha256": "976ce72efd0a8aeeb6e21ad441aa9138434314ea07f777432205947cdb149541"
+        },
+        {
+          "filename": "DLLs/libffi-8.dll",
+          "sha256": "128a583e821e52b595eb4b3dda17697d3ca456ee72945f7ecce48ededad0e93c"
+        },
+        {
+          "filename": "DLLs/libssl-1_1.dll",
+          "sha256": "2aebb73530d21a2273692a5a3d57235b770daf1c35f60c74e01754a5dac05071"
+        },
+        {
+          "filename": "DLLs/pyexpat.pyd",
+          "sha256": "d97f3e27130c267e7d3287d1b159f65559e84ead9090d02a01b4c7dc663cd509"
+        },
+        {
+          "filename": "DLLs/select.pyd",
+          "sha256": "0046eb32f873cde62cf29af02687b1dd43154e9fd10e0aa3d8353d3debb38790"
+        },
+        {
+          "filename": "DLLs/sqlite3.dll",
+          "sha256": "8d58db3067899c997c2db13baf13cd4136f3072874b3ca1f375937e37e33d800"
+        },
+        {
+          "filename": "DLLs/tcl86t.dll",
+          "sha256": "a91781fe13548b89817462b00058a75fb0b607ec8ce99d265719ced573ade7b6"
+        },
+        {
+          "filename": "DLLs/tk86t.dll",
+          "sha256": "20139f4c327711baf18289584fa0c8112f7bb3ba55475bded21f3d107672ed94"
+        },
+        {
+          "filename": "DLLs/unicodedata.pyd",
+          "sha256": "ecf7836aa0d36b5880eb6f799ec402b1f2e999f78bfff6fb9a942d1d8d0b9baa"
+        },
+        {
+          "filename": "DLLs/winsound.pyd",
+          "sha256": "53e8eb4605d728e811a0239ed3fe0905df212a6c554da26bcfbe096980fde1d9"
+        },
+        {
+          "filename": "python3.dll",
+          "sha256": "4055d1b9e553b78c244143ab6b48151604003b39a9bf54879dee9175455c1281"
+        },
+        {
           "filename": "python311.dll",
           "sha256": "a0cf640e756875c25c12b4a38ba5f2772e8e512036e2ac59eb8567bf05ffbfb7"
+        },
+        {
+          "filename": "vcruntime140.dll",
+          "sha256": "d66c3b47091ceb3f8d3cc165a43d285ae919211a0c0fcb74491ee574d8d464f8"
+        },
+        {
+          "filename": "vcruntime140_1.dll",
+          "sha256": "1758085a61527b427c4380f0c976d29a8bee889f2ac480c356a3f166433bf70e"
         }
       ],
       "notices": [
         {
           "path": "licenses/python-tk/CPython-3.11.0-LICENSE.txt",
           "sha256": "f03e17cd594c2085f66a454e695c7ebe5b4d3c0eff534f4f194abc2fd164621b"
+        },
+        {
+          "path": "licenses/python-tk/XZ-5.2.5-COPYING",
+          "sha256": "bcb02973ef6e87ea73d331b3a80df7748407f17efdb784b61b47e0e610d3bb5c"
+        },
+        {
+          "path": "licenses/python-tk/Zlib-1.2.12-README",
+          "sha256": "fc2c3368901700f0acdeb1d8afeaca5923296768ec6824ecdf627aac396001fd"
+        },
+        {
+          "path": "licenses/python-tk/SQLite-COPYRIGHT.html",
+          "sha256": "44ca9f793055c8e32fc65f65a4f5bcf813a33f5bdaaa084067dd617a4ed3cc70"
+        },
+        {
+          "path": "licenses/python-tk/Unicode-LICENSE-V3.txt",
+          "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+        },
+        {
+          "path": "licenses/python-tk/Microsoft-VC-Runtime-2022.docx",
+          "sha256": "f1e3d56ceb2ad68aae0711b910375009e651ac5530fa0760f0dea6e81e54fae1"
+        },
+        {
+          "path": "licenses/python-tk/Microsoft-VC-Runtime-2022-extracted.txt",
+          "sha256": "76c6045b291b9fbd6049453142f8ca6f10e3d0e57b63aff6e57fe8398f04cef1"
+        },
+        {
+          "path": "licenses/python-tk/CPython-3.11.0-WINDOWS-LICENSE.txt",
+          "sha256": "bef662129c6ebf939116e16bb2be76ced8dc38957fbf55d87e541f97be3f6ed3"
+        },
+        {
+          "path": "licenses/python-tk/CPython-3.11.0-Doc-license.rst",
+          "sha256": "d97013c27c1330b72c9c93795520caca76089de34f593eb91af7352d64e8fa5e"
         }
       ],
-      "obligations": "Preserve original copyright and permissive license; identify changes to upstream files. The app does not modify CPython/Tcl/Tk."
+      "obligations": "Preserve full PSF, Windows-binary and third-party notices, OpenSSL/SSLeay acknowledgements, Unicode copyright, and Microsoft restrictions. Do not alter upstream binaries/notices. Microsoft code only for Windows; carry its terms through to distributors/end users. GitHub-hosted VS Enterprise is licensed by the service; no separate paid developer license needed for that hosted build. liblzma/SQLite public-domain code only, no GPL/LGPL XZ tools. Record each shipped binary hash; changes require a new audit. No disclosure of NoteForge source.",
+      "bundled_versions": {
+        "OpenSSL": "1.1.1q",
+        "libffi": "3.4.2",
+        "SQLite": "3.38.4",
+        "bzip2": "1.0.8",
+        "zlib": "1.2.12",
+        "liblzma": "5.2.5",
+        "Expat": "2.4.7",
+        "Unicode data": "14.0.0",
+        "libmpdec": "2.5.1"
+      },
+      "unmodified_binaries_only": true
     },
     {
       "name": "tcl",

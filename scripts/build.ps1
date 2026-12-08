@@ -7,6 +7,7 @@ function Invoke-Python {
 if (!$Candidate) { Invoke-Python scripts/check_release_ready.py }
 Invoke-Python scripts/build_package.py
 $package = (Resolve-Path dist/candidate/main.dist).Path
+Invoke-Python scripts/audit_package.py $package --report dist/candidate/package-inventory.json
 $env:NOTEFORGE_EXE = Join-Path $package 'NoteForge.exe'
 $env:NOTEFORGE_SMOKE_MODEL = (Resolve-Path .tools/model_weights/oaf/oaf_drums.onnx).Path
 $env:NOTEFORGE_SMOKE_SEPARATOR = (Resolve-Path .tools/model_weights/spleeter).Path

@@ -74,3 +74,15 @@ Nuitka без автоматически обновляемых зависимо
 на windows-latest. GCC/MinGW не скачивались, ZIP не опубликован. Исправление:
 windows-2022, явное vcvars64 окружение в том же шаге и семейство MSVC 14.3.
 CI коммита fb1af57 успешен: 47 passed / 8 skipped. Повторяется сборка кандидата.
+
+
+## Первый настоящий EXE
+
+Сборка 48004741064 с MSVC 14.3 создала EXE; встроенный self-test вернул 0.
+Внешний harness ошибочно сравнивал sys.executable с именем EXE. В Nuitka 2.7.12
+sys.executable намеренно равен <dist>/python.exe; теперь используется Windows
+GetModuleFileNameW. Полный JSON сохраняется до проверки, даже при неудаче.
+Следующий build включает полный Windows-runtime audit и собственную иконку.
+Из distribution исключены api-ms-win-crt-*.dll из LLVM: целевые Windows 10/11
+имеют UCRT в ОС. Остальные DLL принимаются только по закреплённым SHA-256;
+контрольный список регистрирует 38 DLL/PYD официального CPython 3.11.0.

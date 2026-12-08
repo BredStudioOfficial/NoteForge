@@ -35,10 +35,10 @@ def main():
             raise SystemExit(f"EXE smoke test failed ({result.returncode}):\n"
                              f"{result.stdout}\n{result.stderr}")
         report = json.loads((output / "self-test.json").read_text(encoding="utf-8"))
-        if report["packaged"] is not True or Path(report["executable"]).resolve() != executable:
-            raise SystemExit("Self-test must execute inside the compiled NoteForge.exe")
         report_path.parent.mkdir(parents=True, exist_ok=True)
         report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        if report["packaged"] is not True or Path(report["executable"]).resolve() != executable:
+            raise SystemExit(f"Self-test must execute inside the compiled NoteForge.exe: {report}")
         print("Packaged CPU/GUI/MIDI/MusicXML/SQLite smoke test passed")
 
 
