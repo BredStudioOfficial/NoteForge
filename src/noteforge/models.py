@@ -8,6 +8,8 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
+from noteforge.core import CancellationToken
+
 MODEL_ID = "oaf-drums-onnx"
 
 
@@ -87,44 +89,67 @@ def verify_model(path, model_id=MODEL_ID, filename=None):
         raise ValueError("Файл модели отсутствует в одобренном реестре")
     path = Path(path)
     if not path.is_file():
-        raise FileNotFoundError("Модель не установлена. Выполните команду models download.")
+        raise FileNotFoundError("Компонент обработки отсутствует. Требуется восстановление.")
     if path.stat().st_size != artifact["size"] or sha256_file(path) != artifact["sha256"]:
         raise ValueError("Контрольная сумма модели не совпадает")
     return path
 
 
-def download_model(directory, model_id=MODEL_ID):
+def download_model(directory, model_id=MODEL_ID, *, token=None, progress=None):
+    token = token or CancellationToken()
     entry = approved_model(model_id=model_id)
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
     results = []
+    expected_size = sum(artifact["size"] for artifact in entry["artifacts"])
+    completed = 0
     for artifact in entry["artifacts"]:
+        token.check()
         if (
             not artifact["url"].startswith("https://huggingface.co/")
             or Path(artifact["filename"]).name != artifact["filename"]
         ):
             raise ValueError("Источник или имя модели не разрешены")
-        results.append(_download_artifact(directory, model_id, artifact))
+        def update(received, offset=completed, name=artifact["filename"]):
+            if progress:
+                progress(offset + received, expected_size, name)
+
+        update(0)
+        results.append(_download_artifact(directory, model_id, artifact, token, update))
+        completed += artifact["size"]
     for notice in entry["notices"]:
         source = resource_root() / notice["path"]
         (directory / source.name).write_bytes(source.read_bytes())
     return results[0] if len(results) == 1 else results
 
 
-def _download_artifact(directory, model_id, artifact):
+def _download_artifact(directory, model_id, artifact, token=None, progress=None):
+    token = token or CancellationToken()
     destination = directory / artifact["filename"]
     if destination.exists():
-        return verify_model(destination, model_id, artifact["filename"])
+        try:
+            verified = verify_model(destination, model_id, artifact["filename"])
+        except ValueError:
+            pass  # Download a verified replacement; preserve the old file on failure.
+        else:
+            token.check()
+            if progress:
+                progress(artifact["size"])
+            return verified
     descriptor, temporary = tempfile.mkstemp(dir=directory, suffix=".part")
     try:
         with os.fdopen(descriptor, "wb") as stream:
-            with urllib.request.urlopen(artifact["url"], timeout=60) as response:
+            with urllib.request.urlopen(artifact["url"], timeout=15) as response:
                 total = 0
                 while block := response.read(64 * 1024):
+                    token.check()
                     total += len(block)
                     if total > artifact["size"]:
                         raise ValueError("Превышен ожидаемый размер модели")
                     stream.write(block)
+                    if progress:
+                        progress(total)
+        token.check()
         verify_model(temporary, model_id, artifact["filename"])
         Path(temporary).replace(destination)
     finally:
