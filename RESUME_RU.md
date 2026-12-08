@@ -1,43 +1,56 @@
-# Точка продолжения NoteForge
+# Текущая рабочая запись NoteForge
 
-Обновлено: 8 декабря 2026, 10:11 (Europe/Saratov). Разработка возобновлена пользователем.
-Автоматизация вчерашних отчётов завершена по сроку и не возобновлялась.
-
+Обновлено: 8 декабря 2026, 15:05 (Europe/Saratov). Разработка продолжается.
 Приватный репозиторий: https://github.com/BredStudioOfficial/NoteForge.
-Текущая ветка исправления `fix/project-grid-persistence` (от `feature/cli-transcription`). До текущего GUI-этапа последний push —
-`a5aa8895ca1cefa770eba179fca81cc4e34c3610`, CI успешен:
-https://github.com/BredStudioOfficial/NoteForge/actions/runs/47825774308.
-GUI/PDF сохранён коммитом `4fcb7cb0d64cfb99c6b8172a86ee1189d07a814d`, CI успешен:
-https://github.com/BredStudioOfficial/NoteForge/actions/runs/47999419299
-CI: 42 passed / 7 skipped (нет внешних программ на runner).
-Следующим отдельным исправлением сохраняются смещение/квантование проектов и footer;
-сверять последний `git log` и Actions. 6 затронутых тестов прошли.
+Ветка следующего исправления fix/project-source-binding (от feature/windows-distribution).
+Последний подтверждённый build — 3883397.
+Текущий Windows build: https://github.com/BredStudioOfficial/NoteForge/actions/runs/48007919607
+Build успешен. Архив скачан и проверен локально в .tools/portable-3883397;
+локальные native smoke/package audit прошли. Это внутренний кандидат, не Release.
 
-## Сохранено и проверено
+## Выполнено
 
-- OAF CPU, Spleeter ONNX, hash-кэш stems, MIDI/MusicXML, SQLite и метрики F1.
-- Tkinter GUI, worker, waveform, редактор/undo/redo, проекты, настройки, журналы.
-- Единый Windows MCI player: play/pause/seek/stop/close фактически проверены.
-- Независимый MuseScore PDF: визуально проверены 1 и 4 страницы.
-- 49 тестов прошли; после локальной правки прокрутки — 2 затронутых GUI-теста.
-  Ruff и installed audit успешны, 22 пакета/2 модели. Полные notices в licenses.
-- Условия коммерческого ТЗ обязательны: никаких ADTOF/Demucs/noncommercial компонентов.
-  NumPy — только допущенный MSVC wheel без BLAS, см. LICENSE_AUDIT.md.
+CPU OAF/Spleeter, кэш stems, MIDI/MusicXML/PDF, SQLite, Tkinter GUI/worker,
+единый Windows player, редактор/undo/redo, grid offset/quantization persistence.
+Аудит 25 пакетов / 2 моделей, hash-lock, оригинальные notices, отдельный Nuitka 2.7.12
+build-lock. MSVC 14.3 на windows-2022, без MinGW/ccache/Dependency Walker downloads.
+Собственная SVG/ICO-иконка без чужих шрифтов/ресурсов. Полные Windows-runtime notices
+и 38 исходных CPython DLL/PYD зарегистрированы; неизвестный native файл блокирует ZIP.
 
-## Ограничения и следующий шаг
+## Нативная сборка
 
-EXE/установщик/релиз отсутствуют, readiness false. Упаковщик не выбран и не допущен.
-Nuitka текущей версии AGPL; cx_Freeze рассматривался, но у freeze-core есть cabarchive
-LGPL. Нужен полный аудит инструментов/бинарных файлов ДО установки и распространения.
-Встроенного нотного редактора нет; PDF открывается во внешней программе. Сквозной
-GUI-тест длинного микса не завершён. Разделение ухудшило F1 на первом искусственном
-миксе (0.6154), прямой OAF изолированных барабанов дал 0.9412 на 4 с/9 ударах.
-Это не общая оценка качества. Подробности — WORK_REPORT_RU.md/CPU_BENCHMARK_RU.md.
+Run 48003216381 не нашёл MSVC на windows-latest. Исправлен runner/VC environment.
+Run 48004741064 создал NoteForge.exe, встроенный self-test завершился с кодом 0
+(CPU OAF/Spleeter, FFT, MIDI/MusicXML, SQLite и создание GUI). Внешний harness
+ошибочно проверял sys.executable: Nuitka 2.7.12 подставляет <dist>/python.exe.
+3883397 проверяет настоящее имя процесса через GetModuleFileNameW и сохраняет JSON
+до assert. В него также вошли полный runtime audit и иконка. Повторный build успешно завершён, 41 native-файл и все notices проверены.
+Portable ZIP подтверждён, установщика/Release пока нет, readiness остаётся false.
 
-Запуск: `.venv/Scripts/python main.py`.
-Проверки: `.venv/Scripts/python scripts/check_licenses.py --installed`,
-`.venv/Scripts/python -m ruff check .`, `.venv/Scripts/python -m pytest tests/`.
-Для продолжения сначала проверить git status/log и CI, затем аудит упаковщика.
-Частичный аудит кандидатов и точка продолжения: docs/PACKAGING_AUDIT_RU.md.
-Не терять `.tools` (игнорируется Git): модели, одобренный NumPy wheel, внешний MuseScore,
-разрешённые контрольные аудио, PDF и preview_ui.py. Модели/аудио/настройки в Git не добавлять.
+## Проверки и метрики
+
+CI a1c4bb5: 47 passed / 8 skipped. Source self-test с реальными моделями прошёл.
+14 затронутых тестов runtime audit/license/UI прошли, Ruff чист.
+4 дополнительных E-GMD test фрагмента, 39.3502 с / 252 удара:
+F1 isolated=0.9048, authored mix direct=0.8855, mix after Spleeter=0.8303.
+Peak Working Set общей серии 361.65 МиБ, Intel i5-13420H, 4 inference threads.
+Это маленькая выборка и простой искусственный микс, не общая точность на песнях.
+События/аудио/веса в Git не включены, только агрегаты/источники/hashes.
+Подробности: docs/CPU_BENCHMARK_RU.md, docs/benchmarks/2026-12-08-cpu.json.
+
+## Текущая локальная правка
+
+UI и tests/test_ui.py: проект сохраняет путь именно проанализированного файла,
+если пользователь уже выбрал следующий input. Пути настроек worker копируются
+до запуска. Добавлено реально прошедшее время, без вымышленного remaining ETA.
+5 затронутых GUI-тестов прошли, включая отмену после реального inference progress.
+Правка сохраняется отдельным коммитом; проверить git log. Нужны
+push/CI и native build перед окончательной выдачей ZIP.
+Видимое окно EXE проверено: импорт/анализ/play/seek/stop/editor/undo/redo/Save Project.
+Сохранённый .tools/native-review/project-ui-3883397.nforge читается, raw 55 / edited 70.
+Native PDF через кнопку и повторное открытие через UI ещё не завершены.
+
+Не удалять .tools: модели, approved NumPy wheel, внешний MuseScore, тестовые E-GMD,
+self-test fixtures, diagnostics прошлых Actions. Они не входят в Git/дистрибутив.
+Публичного канала обновлений и встроенных GitHub-токенов нет. Никаких запрещённых
+noncommercial моделей. Запуск из исходников: .venv/Scripts/python main.py.

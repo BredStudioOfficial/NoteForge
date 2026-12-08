@@ -96,3 +96,49 @@ def test_gui_runs_actual_cpu_pipeline_in_worker(studio, tmp_path):
     assert studio.report["event_count"] == 0
     assert (studio.output / "transcription.json").is_file()
     assert (studio.output / "original.mid").is_file()
+    assert studio.analysis_source == str(source.resolve())
+    assert studio.elapsed.get().startswith("Прошло ")
+
+
+def test_selecting_next_input_does_not_change_saved_project_source(studio, tmp_path, monkeypatch):
+    analyzed = tmp_path / "исходный.wav"
+    pending = tmp_path / "следующий.wav"
+    studio.load_result({"original_events": [], "grid": vars(MusicalGrid()),
+                        "source_sha256": "a" * 64, "duration_seconds": 4,
+                        "warnings": [], "waveform": []}, tmp_path, source_path=analyzed)
+    studio.source.set(str(pending))
+    path = tmp_path / "сохранённый.nforge"
+    monkeypatch.setattr(filedialog, "asksaveasfilename", lambda **_kwargs: str(path))
+    studio.save_project()
+    project = ProjectRepository().load(path)
+    assert project.source_path == str(analyzed)
+    assert project.source_sha256 == "a" * 64
+
+
+def test_cancel_after_real_inference_progress_keeps_no_partial_result(studio, tmp_path):
+    import shutil
+
+    if not shutil.which("ffmpeg") or not Path(studio.settings["oaf"], "oaf_drums.onnx").is_file():
+        pytest.skip("External FFmpeg and approved model required")
+    source = tmp_path / "длинная тишина.wav"
+    with wave.open(str(source), "wb") as audio:
+        audio.setparams((1, 2, 44100, 0, "NONE", "not compressed"))
+        audio.writeframes(bytes(90 * 44100 * 2))
+    studio.source.set(str(source))
+    studio.mode.set("Только барабаны")
+    studio.start_analysis()
+    cancelled = False
+    deadline = time.monotonic() + 30
+    while time.monotonic() < deadline:
+        studio.update()
+        if studio.status.get().startswith("Распознавание") and studio.progress["value"] > 0:
+            studio.token.cancel()
+            cancelled = True
+        if studio.status.get() == "Обработка отменена" or studio.report is not None:
+            break
+        time.sleep(0.01)
+    studio.worker.join(timeout=5)
+    assert cancelled
+    assert studio.status.get() == "Обработка отменена"
+    assert studio.report is None
+    assert list((tmp_path / "appdata/results").iterdir()) == []

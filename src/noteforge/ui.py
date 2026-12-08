@@ -6,6 +6,7 @@ import os
 import queue
 import shutil
 import threading
+import time
 import tkinter as tk
 from datetime import datetime
 from pathlib import Path
@@ -42,6 +43,8 @@ class Studio(tk.Tk):
         self.worker = None
         self.token = CancellationToken()
         self.report = None
+        self.analysis_source = ""
+        self.processing_started = None
         self.output = None
         self.original = []
         self.edited = []
@@ -57,6 +60,7 @@ class Studio(tk.Tk):
         self.offset = tk.StringVar(value="0")
         self.threads = tk.StringVar(value="4")
         self.status = tk.StringVar(value="Откройте аудиофайл. Все вычисления выполняются локально.")
+        self.elapsed = tk.StringVar()
         self.track = tk.StringVar(value="Барабаны")
         self.volume_value = tk.DoubleVar(value=70)
         self.edit_time, self.edit_velocity = tk.StringVar(), tk.StringVar(value="100")
@@ -264,7 +268,7 @@ class Studio(tk.Tk):
         for column, title, width in (
             ("time", "Время, с", 85),
             ("instrument", "Инструмент", 320),
-            ("velocity", "Velocity", 85),
+            ("velocity", "Сила удара", 85),
             ("confidence", "Выход модели", 100),
         ):
             self.tree.heading(column, text=title)
@@ -335,6 +339,7 @@ class Studio(tk.Tk):
         footer.pack(side="bottom", fill="x", before=body)
         self.progress = ttk.Progressbar(footer, maximum=100)
         self.progress.pack(fill="x", pady=(0, 7))
+        ttk.Label(footer, textvariable=self.elapsed, style="Muted.TLabel").pack(side="right")
         ttk.Label(footer, textvariable=self.status, style="Muted.TLabel", wraplength=1100).pack(
             anchor="w"
         )
@@ -365,6 +370,9 @@ class Studio(tk.Tk):
             return messagebox.showinfo("Обработка", "Дождитесь завершения текущей операции.")
         self.token = CancellationToken()
         self.analyze_button.configure(state="disabled")
+        self.progress["value"] = 0
+        self.processing_started = time.monotonic()
+        self.elapsed.set("Прошло 0:00")
 
         def execute():
             try:
@@ -391,12 +399,13 @@ class Studio(tk.Tk):
             bpm = None if self.bpm.get() == "Авто" else grid.bpm
             output = data_root() / "results" / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
             self.player.close()
+            settings = dict(self.settings)
 
             def work():
                 result = analyze(
                     source,
                     output,
-                    Path(self.settings["oaf"]) / "oaf_drums.onnx",
+                    Path(settings["oaf"]) / "oaf_drums.onnx",
                     bpm=bpm,
                     beats=grid.beats,
                     beat_type=grid.beat_type,
@@ -405,20 +414,22 @@ class Studio(tk.Tk):
                     threads=threads,
                     token=self.token,
                     input_mode=mode,
-                    separation_model_dir=self.settings["spleeter"],
+                    separation_model_dir=settings["spleeter"],
                     cache_dir=data_root() / "cache/stems",
-                    ffmpeg=self.settings["ffmpeg"] or None,
-                    ffprobe=self.settings["ffprobe"] or None,
+                    ffmpeg=settings["ffmpeg"] or None,
+                    ffprobe=settings["ffprobe"] or None,
                     progress=lambda stage, value: self.messages.put(("progress", stage, value)),
                 )
                 return result, output
 
-            self._run(work, lambda value: self.load_result(*value))
+            self._run(work, lambda value: self.load_result(*value, source_path=source.resolve()))
         except (ValueError, OSError) as error:
             messagebox.showerror("Проверьте параметры", str(error))
 
-    def load_result(self, report, output):
+    def load_result(self, report, output, source_path=None):
         self.report, self.output = report, Path(output)
+        self.analysis_source = str(source_path) if source_path is not None else self.source.get()
+        self.source.set(self.analysis_source)
         self.original = [DrumEvent(**event) for event in report["original_events"]]
         self.edited = list(self.original)
         self.undo_stack.clear()
@@ -610,7 +621,7 @@ class Studio(tk.Tk):
             return
         try:
             project = Project(
-                self.source.get(),
+                self.analysis_source,
                 self.report["source_sha256"],
                 self._grid(),
                 list(self.original),
@@ -646,7 +657,8 @@ class Studio(tk.Tk):
                     "original_events": [e.to_dict() for e in project.original_events],
                 }
             )
-            self.load_result(report, project.analysis_directory or Path(path).parent)
+            self.load_result(report, project.analysis_directory or Path(path).parent,
+                             source_path=project.source_path)
             self.original, self.edited = project.original_events, project.edited_events
             self.source.set(project.source_path)
             self.bpm.set(str(project.grid.bpm))
@@ -725,6 +737,9 @@ class Studio(tk.Tk):
         self.log.configure(state="disabled")
 
     def _poll(self):
+        if self.processing_started is not None:
+            elapsed = int(time.monotonic() - self.processing_started)
+            self.elapsed.set(f"Прошло {elapsed // 60}:{elapsed % 60:02}")
         while True:
             try:
                 item = self.messages.get_nowait()
@@ -734,6 +749,7 @@ class Studio(tk.Tk):
                 self.progress["value"] = item[2] * 100
                 self.status.set(f"{item[1]} · {item[2]:.0%}")
             else:
+                self.processing_started = None
                 self.analyze_button.configure(state="normal")
                 if item[0] == "done":
                     self.progress["value"] = 100
