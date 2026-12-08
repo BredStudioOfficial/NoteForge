@@ -34,7 +34,10 @@ def studio(studio_root, tmp_path, monkeypatch):
     return studio_root
 
 
-def test_editor_undo_and_project_roundtrip_preserve_originals(studio, tmp_path, monkeypatch):
+@pytest.mark.parametrize("subdivision", ["Выкл.", "32"])
+def test_editor_undo_and_project_roundtrip_preserve_originals(
+    studio, tmp_path, monkeypatch, subdivision,
+):
     raw = DrumEvent(1, "snare", 38, 90)
     studio.load_result({"original_events": [raw.to_dict()], "grid": vars(MusicalGrid()),
                         "source_sha256": "a" * 64, "duration_seconds": 4,
@@ -45,6 +48,8 @@ def test_editor_undo_and_project_roundtrip_preserve_originals(studio, tmp_path, 
     studio.edit_event(False)
     assert studio.original == [raw]
     assert studio.edited[0].velocity == 70
+    studio.offset.set("0.125")
+    studio.subdivision.set(subdivision)
     studio.undo()
     assert studio.edited[0].velocity == 90
     studio.redo()
@@ -55,6 +60,15 @@ def test_editor_undo_and_project_roundtrip_preserve_originals(studio, tmp_path, 
     restored = ProjectRepository().load(project)
     assert restored.original_events == [raw]
     assert restored.edited_events[0].velocity == 70
+    assert restored.grid.offset_seconds == 0.125
+    assert restored.subdivision == (None if subdivision == "Выкл." else 32)
+    monkeypatch.setattr(filedialog, "askopenfilename", lambda **_kwargs: str(project))
+    studio.offset.set("0")
+    studio.subdivision.set("8")
+    studio.open_project()
+    assert studio.offset.get() == "0.125"
+    assert studio.subdivision.get() == subdivision
+    assert studio._quantized() == restored.quantized_events
     studio.settings_dialog()
     studio.update_idletasks()
     for window in studio.winfo_children():

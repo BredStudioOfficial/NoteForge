@@ -51,6 +51,7 @@ class Studio(tk.Tk):
         self.bpm = tk.StringVar(value="Авто")
         self.signature = tk.StringVar(value="4/4")
         self.subdivision = tk.StringVar(value="16")
+        self.offset = tk.StringVar(value="0")
         self.threads = tk.StringVar(value="4")
         self.status = tk.StringVar(value="Откройте аудиофайл. Все вычисления выполняются локально.")
         self.track = tk.StringVar(value="Барабаны")
@@ -166,6 +167,7 @@ class Studio(tk.Tk):
             ("BPM · Авто или число", self.bpm, None),
             ("Размер", self.signature, ["4/4", "3/4", "6/8", "7/8"]),
             ("Квантование", self.subdivision, ["4", "8", "16", "32", "Выкл."]),
+            ("Смещение сетки, с", self.offset, None),
             ("Потоки CPU", self.threads, ["1", "2", "4", "6", "8"]),
         ):
             ttk.Label(sidebar, text=label, background=PANEL).pack(anchor="w", pady=(3, 3))
@@ -270,7 +272,7 @@ class Studio(tk.Tk):
         scroll.pack(side="right", fill="y")
         self.tree.bind("<<TreeviewSelect>>", self.select_event)
         editor = ttk.Frame(event_page)
-        editor.pack(fill="x", pady=(8, 0))
+        editor.pack(side="bottom", fill="x", before=table, pady=(8, 0))
         ttk.Entry(editor, textvariable=self.edit_time, width=9).pack(side="left")
         ttk.Combobox(
             editor,
@@ -285,7 +287,7 @@ class Studio(tk.Tk):
         )
         ttk.Button(editor, text="Добавить", command=lambda: self.edit_event(True)).pack(side="left")
         controls = ttk.Frame(event_page)
-        controls.pack(fill="x", pady=(5, 0))
+        controls.pack(side="bottom", fill="x", before=editor, pady=(5, 0))
         for label, action in (
             ("Удалить", self.delete_event),
             ("↶ Отменить", self.undo),
@@ -327,7 +329,7 @@ class Studio(tk.Tk):
         )
         self.log.pack(fill="both", expand=True)
         footer = ttk.Frame(self, padding=(22, 4, 22, 12))
-        footer.pack(fill="x")
+        footer.pack(side="bottom", fill="x", before=body)
         self.progress = ttk.Progressbar(footer, maximum=100)
         self.progress.pack(fill="x", pady=(0, 7))
         ttk.Label(footer, textvariable=self.status, style="Muted.TLabel", wraplength=1100).pack(
@@ -349,7 +351,7 @@ class Studio(tk.Tk):
             if self.bpm.get() != "Авто"
             else (self.report["grid"]["bpm"] if self.report else 120)
         )
-        return MusicalGrid(bpm, beats, beat_type)
+        return MusicalGrid(bpm, beats, beat_type, float(self.offset.get()))
 
     def _quantized(self):
         subdivision = None if self.subdivision.get() == "Выкл." else int(self.subdivision.get())
@@ -396,6 +398,7 @@ class Studio(tk.Tk):
                     beats=grid.beats,
                     beat_type=grid.beat_type,
                     subdivision=subdivision,
+                    offset_seconds=grid.offset_seconds,
                     threads=threads,
                     token=self.token,
                     input_mode=mode,
@@ -419,6 +422,9 @@ class Studio(tk.Tk):
         self.redo_stack.clear()
         self.bpm.set(str(report["grid"]["bpm"]))
         self.signature.set(f"{report['grid']['beats']}/{report['grid']['beat_type']}")
+        self.offset.set(str(report["grid"].get("offset_seconds", 0)))
+        subdivision = report.get("subdivision", 16)
+        self.subdivision.set("Выкл." if subdivision is None else str(subdivision))
         self.page_start = 0
         self.refresh_events()
         self.draw_waveform()
@@ -609,6 +615,9 @@ class Studio(tk.Tk):
                 self._quantized(),
                 self.report["duration_seconds"],
                 str(self.output) if self.output else None,
+                subdivision=(
+                    None if self.subdivision.get() == "Выкл." else int(self.subdivision.get())
+                ),
             )
             ProjectRepository().save(project, path, overwrite=True)
             self.status.set("Проект сохранён")
@@ -639,6 +648,10 @@ class Studio(tk.Tk):
             self.source.set(project.source_path)
             self.bpm.set(str(project.grid.bpm))
             self.signature.set(f"{project.grid.beats}/{project.grid.beat_type}")
+            self.offset.set(str(project.grid.offset_seconds))
+            self.subdivision.set(
+                "Выкл." if project.subdivision is None else str(project.subdivision)
+            )
             self.refresh_events()
         except (OSError, ValueError, KeyError) as error:
             messagebox.showerror("Проект", str(error))

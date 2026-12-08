@@ -21,6 +21,11 @@ class Project:
     quantized_events: list[DrumEvent]
     duration_seconds: float
     analysis_directory: str | None = None
+    subdivision: int | None = 16
+
+    def __post_init__(self):
+        if self.subdivision is not None and self.subdivision not in (4, 8, 16, 32):
+            raise ValueError("Неподдерживаемая сетка квантования проекта")
 
 
 class ProjectRepository:
@@ -48,6 +53,7 @@ class ProjectRepository:
                     "source_path": project.source_path, "source_sha256": project.source_sha256,
                     "grid": vars(project.grid), "duration_seconds": project.duration_seconds,
                     "analysis_directory": project.analysis_directory,
+                    "subdivision": project.subdivision,
                 }
                 connection.execute("INSERT INTO project VALUES (?)", (
                     json.dumps(info, ensure_ascii=False, allow_nan=False),
@@ -90,6 +96,7 @@ class ProjectRepository:
                     source_path=info["source_path"], source_sha256=info["source_sha256"],
                     grid=MusicalGrid(**info["grid"]), duration_seconds=info["duration_seconds"],
                     analysis_directory=info.get("analysis_directory"),
+                    subdivision=info.get("subdivision", 16),
                     **groups,
                 )
         except (sqlite3.Error, KeyError, TypeError, json.JSONDecodeError) as error:

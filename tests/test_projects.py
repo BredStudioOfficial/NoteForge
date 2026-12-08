@@ -1,3 +1,5 @@
+import json
+import sqlite3
 from dataclasses import replace
 
 import pytest
@@ -30,3 +32,15 @@ def test_corrupt_project_is_rejected_without_overwrite(tmp_path):
     with pytest.raises(ValueError, match="повреждён"):
         ProjectRepository().load(path)
     assert path.read_bytes() == original
+
+
+def test_old_project_without_subdivision_uses_legacy_default(tmp_path):
+    project = Project("source.wav", "a" * 64, MusicalGrid(), [], [], [], 4)
+    path = tmp_path / "legacy.nforge"
+    repository = ProjectRepository()
+    repository.save(project, path)
+    with sqlite3.connect(path) as connection:
+        info = json.loads(connection.execute("SELECT metadata FROM project").fetchone()[0])
+        del info["subdivision"]
+        connection.execute("UPDATE project SET metadata=?", (json.dumps(info),))
+    assert repository.load(path).subdivision == 16
