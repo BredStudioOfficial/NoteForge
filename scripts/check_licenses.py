@@ -12,10 +12,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {
-    "MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "CC0-1.0",
-    "Apache-2.0 OR BSD-2-Clause", "BSD-3-Clause AND LicenseRef-NumPy-Bundled",
-    "MIT AND LicenseRef-ORT-ThirdParty", "MIT AND LicenseRef-Setuptools-Bundled",
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "CC0-1.0",
+    "Apache-2.0 OR BSD-2-Clause",
+    "BSD-3-Clause AND LicenseRef-NumPy-Bundled",
+    "MIT AND LicenseRef-ORT-ThirdParty",
+    "MIT AND LicenseRef-Setuptools-Bundled",
     "MIT AND Apache-2.0",
+    "PSF-2.0",
+    "TCL",
 }
 FORBIDDEN_NAMES = {"adtof", "adtof-pytorch", "demucs", "htdemucs", "soundfile", "libsndfile"}
 
@@ -71,6 +80,32 @@ def validate_manifest(root=ROOT):
             if name in packages:
                 raise ValueError(f"Duplicate package approval: {name}")
             packages[name] = entry
+    for group in ("platform_components", "external_programs"):
+        for entry in manifest.get(group, []):
+            external = group == "external_programs"
+            allowed = ALLOWED | ({"GPL-3.0-only", "GPL-3.0-or-later"} if external else set())
+            if entry.get("license") not in allowed:
+                raise ValueError(f"Unknown platform/external license: {entry['name']}")
+            if entry.get("status") != "approved":
+                raise ValueError(f"Unapproved platform component: {entry['name']}")
+            if external and (
+                entry.get("integration") != "separate-process" or entry.get("bundled")
+            ):
+                raise ValueError("GPL programs must stay independent and outside the app package")
+            if entry.get("fees_required") is not False:
+                raise ValueError("Mandatory fee or unreviewed payment terms")
+            if entry.get("noteforge_source_disclosure") is not False:
+                raise ValueError("Incompatible source disclosure obligation")
+            if not entry.get("source") or not entry.get("evidence") or not entry.get("notices"):
+                raise ValueError("Missing platform license evidence")
+            for notice in entry["notices"]:
+                path = (root / notice["path"]).resolve()
+                if not path.is_relative_to(root.resolve()) or digest(path) != notice["sha256"]:
+                    raise ValueError("Missing or modified platform/external license notice")
+            if not entry.get("artifacts") or any(
+                not re.fullmatch(r"[0-9a-f]{64}", a.get("sha256", "")) for a in entry["artifacts"]
+            ):
+                raise ValueError("Missing platform/external artifact checksum")
     return manifest, packages
 
 
@@ -148,7 +183,8 @@ def validate_project(packages, installed=False, root=ROOT):
                     raise ValueError("NumPy requires the audited MSVC build")
             expected_binaries = entry.get("binary_hashes", {})
             actual_binaries = {
-                str(path).replace("\\", "/") for path in distribution.files or []
+                str(path).replace("\\", "/")
+                for path in distribution.files or []
                 if str(path).lower().endswith((".pyd", ".dll", ".exe"))
                 and not str(path).startswith("..")
             }

@@ -7,7 +7,7 @@ from pathlib import Path
 
 from noteforge import __version__
 from noteforge.core import CancelledError
-from noteforge.models import approved_model, download_model, resource_root
+from noteforge.models import approved_model, download_model, model_directory
 
 
 def parser():
@@ -27,7 +27,7 @@ def parser():
     analyze.add_argument("source", type=Path)
     analyze.add_argument("--output", type=Path, required=True)
     analyze.add_argument("--model", type=Path,
-                         default=resource_root() / ".tools/model_weights/oaf/oaf_drums.onnx")
+                         default=model_directory() / "oaf_drums.onnx")
     analyze.add_argument("--bpm", type=float)
     analyze.add_argument("--time-signature", default="4/4", help="Например, 4/4 или 6/8")
     analyze.add_argument("--quantize", choices=["off", "4", "8", "16", "32"], default="16")
@@ -41,8 +41,9 @@ def parser():
         "--input-mode", choices=["isolated-drums", "mix"], default="isolated-drums",
     )
     analyze.add_argument("--separation-model-directory", type=Path,
-                         default=resource_root() / ".tools/model_weights/spleeter")
+                         default=model_directory("spleeter-4stems-onnx"))
     analyze.add_argument("--cache-directory", type=Path)
+    commands.add_parser("gui", help="Открыть русский интерфейс студии")
     return result
 
 
@@ -50,7 +51,12 @@ def main(argv=None):
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
-    args = parser().parse_args(argv)
+    arguments = list(argv) if argv is not None else sys.argv[1:]
+    if not arguments or arguments == ["gui"]:
+        from noteforge.ui import run
+
+        return run()
+    args = parser().parse_args(arguments)
     try:
         if args.command == "models":
             if args.action == "info":
@@ -59,9 +65,7 @@ def main(argv=None):
                     "name", "version", "revision", "license", "source", "obligations",
                 )}, ensure_ascii=False, indent=2))
             else:
-                directory = args.directory or resource_root() / ".tools/model_weights" / (
-                    "oaf" if args.name == "oaf-drums-onnx" else "spleeter"
-                )
+                directory = args.directory or model_directory(args.name)
                 print(f"Модель проверена: {download_model(directory, args.name)}")
             return 0
         from noteforge.pipeline import analyze

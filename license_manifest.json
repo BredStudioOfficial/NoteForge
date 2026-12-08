@@ -1023,5 +1023,128 @@
       "source": "https://github.com/spotify/basic-pitch",
       "reason": "Future melodic transcription only; exact weights and transitive packages not yet audited."
     }
+  ],
+  "platform_components": [
+    {
+      "name": "cpython",
+      "version": "3.11.0",
+      "license": "PSF-2.0",
+      "status": "approved",
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "fees_required": false,
+      "noteforge_source_disclosure": false,
+      "source": "https://github.com/python/cpython/tree/v3.11.0",
+      "evidence": [
+        "https://github.com/python/cpython/tree/v3.11.0"
+      ],
+      "artifacts": [
+        {
+          "filename": "python311.dll",
+          "sha256": "a0cf640e756875c25c12b4a38ba5f2772e8e512036e2ac59eb8567bf05ffbfb7"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/python-tk/CPython-3.11.0-LICENSE.txt",
+          "sha256": "f03e17cd594c2085f66a454e695c7ebe5b4d3c0eff534f4f194abc2fd164621b"
+        }
+      ],
+      "obligations": "Preserve original copyright and permissive license; identify changes to upstream files. The app does not modify CPython/Tcl/Tk."
+    },
+    {
+      "name": "tcl",
+      "version": "8.6.12",
+      "license": "TCL",
+      "status": "approved",
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "fees_required": false,
+      "noteforge_source_disclosure": false,
+      "source": "https://github.com/tcltk/tcl/tree/core-8-6-12",
+      "evidence": [
+        "https://github.com/tcltk/tcl/tree/core-8-6-12"
+      ],
+      "artifacts": [
+        {
+          "filename": "tcl86t.dll",
+          "sha256": "a91781fe13548b89817462b00058a75fb0b607ec8ce99d265719ced573ade7b6"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/python-tk/Tcl-8.6.12-license.terms",
+          "sha256": "c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16"
+        }
+      ],
+      "obligations": "Preserve original copyright and permissive license; identify changes to upstream files. The app does not modify CPython/Tcl/Tk."
+    },
+    {
+      "name": "tk",
+      "version": "8.6.12",
+      "license": "TCL",
+      "status": "approved",
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "fees_required": false,
+      "noteforge_source_disclosure": false,
+      "source": "https://github.com/tcltk/tk/tree/core-8-6-12",
+      "evidence": [
+        "https://github.com/tcltk/tk/tree/core-8-6-12"
+      ],
+      "artifacts": [
+        {
+          "filename": "tk86t.dll",
+          "sha256": "20139f4c327711baf18289584fa0c8112f7bb3ba55475bded21f3d107672ed94"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/python-tk/Tk-8.6.12-license.terms",
+          "sha256": "2cde822b93ca16ae535c954b7dfe658b4ad10df2a193628d1b358f1765e8b198"
+        }
+      ],
+      "obligations": "Preserve original copyright and permissive license; identify changes to upstream files. The app does not modify CPython/Tcl/Tk."
+    }
+  ],
+  "external_programs": [
+    {
+      "name": "musescore-studio",
+      "version": "4.7.8",
+      "license": "GPL-3.0-only",
+      "status": "approved",
+      "integration": "separate-process",
+      "bundled": false,
+      "commercial_use": true,
+      "redistribution": false,
+      "modification": false,
+      "fees_required": false,
+      "noteforge_source_disclosure": false,
+      "source": "https://github.com/musescore/MuseScore/releases/tag/v4.7.8",
+      "evidence": [
+        "https://github.com/musescore/MuseScore/blob/v4.7.8/LICENSE.txt",
+        "https://www.gnu.org/licenses/gpl-faq.html#GPLInProprietarySystem"
+      ],
+      "artifacts": [
+        {
+          "filename": "MuseScore4.exe",
+          "sha256": "287996d780d8707de3a85d4184618250ca989356272083cb0bb20a442c7234b7"
+        },
+        {
+          "filename": "MuseScore-Studio-4.7.8.261202124-x86_64.paf.exe",
+          "sha256": "1dde31d45c4cd4322cc51314260dbcfb8399f5ec0a33d02b517b1d54b519515b"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/external-musescore/LICENSE.txt",
+          "sha256": "73e75f61f0dfce4fd83ad1f3f45d1d6f9ea8cdfd21a92d7a9216d47e5b3bbb88"
+        }
+      ],
+      "obligations": "Not distributed with NoteForge. Separate executable, documented CLI, standard MusicXML/PDF files only; no linking or source reuse. Any future redistribution requires its own GPL compliance audit."
+    }
   ]
 }

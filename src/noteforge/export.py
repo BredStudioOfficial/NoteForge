@@ -57,8 +57,10 @@ def _element(parent, tag, text=None, **attributes):
 TYPES = {1920: "whole", 960: "half", 480: "quarter", 240: "eighth", 120: "16th", 60: "32nd"}
 
 
-def _note(parent, length, instrument=None, chord=False, velocity=None):
+def _note(parent, length, instrument=None, chord=False, velocity=None, grace=False):
     note = _element(parent, "note")
+    if grace:
+        _element(note, "grace", slash="yes")
     if chord:
         _element(note, "chord")
     if instrument:
@@ -68,7 +70,8 @@ def _note(parent, length, instrument=None, chord=False, velocity=None):
         _element(unpitched, "display-octave", octave)
     else:
         _element(note, "rest")
-    _element(note, "duration", length)
+    if not grace:
+        _element(note, "duration", length)
     if instrument:
         _element(note, "instrument", id=f"I-{instrument}")
     _element(note, "voice", 1)
@@ -154,7 +157,16 @@ def export_musicxml(events, path, grid: MusicalGrid, duration=0, title="Бара
             next_tick = ticks[index + 1] if index + 1 < len(ticks) else end
             available = min(PPQ - tick % PPQ, next_tick - tick, end - tick)
             length = next((value for value in TYPES if value <= available), available)
-            for chord_index, event in enumerate(groups[tick]):
+            same_pitch = defaultdict(list)
+            for event in groups[tick]:
+                same_pitch[event.midi_note].append(event)
+            main_events = []
+            for hits in same_pitch.values():
+                hits.sort(key=lambda event: event.time_seconds)
+                for event in hits[:-1]:
+                    _note(measure, 120, event.instrument, velocity=event.velocity, grace=True)
+                main_events.append(hits[-1])
+            for chord_index, event in enumerate(main_events):
                 note = _note(measure, length, event.instrument, chord_index > 0, event.velocity)
                 if chord_index == 0 and length in (120, 240):
                     left = (

@@ -1,54 +1,38 @@
-# Продолжение NoteForge
+# Точка продолжения NoteForge
 
-Обновлено: 7 декабря 2026, 16:57 (Europe/Saratov).
+Обновлено: 8 декабря 2026, 10:03 (Europe/Saratov). Разработка возобновлена пользователем.
+Автоматизация вчерашних отчётов завершена по сроку и не возобновлялась.
 
-## Приоритет
+Приватный репозиторий: https://github.com/BredStudioOfficial/NoteForge.
+Ветка `feature/cli-transcription`. До текущего GUI-этапа последний push —
+`a5aa8895ca1cefa770eba179fca81cc4e34c3610`, CI успешен:
+https://github.com/BredStudioOfficial/NoteForge/actions/runs/47825774308.
+Текущий этап GUI/PDF подготовлен к отдельному commit/push; сверять `git log` и Actions.
 
-Последнее ТЗ: закрытый коммерческий продукт. Запрещены noncommercial/research-only
-модели на любом этапе. Запрещённая незакоммиченная интеграция удалена, её веса не
-загружались. SoundFile/libsndfile, SciPy и готовый NumPy удалены из окружения.
+## Сохранено и проверено
 
-## Текущее состояние
+- OAF CPU, Spleeter ONNX, hash-кэш stems, MIDI/MusicXML, SQLite и метрики F1.
+- Tkinter GUI, worker, waveform, редактор/undo/redo, проекты, настройки, журналы.
+- Единый Windows MCI player: play/pause/seek/stop/close фактически проверены.
+- Независимый MuseScore PDF: визуально проверены 1 и 4 страницы.
+- 49 тестов прошли; после локальной правки прокрутки — 2 затронутых GUI-теста.
+  Ruff и installed audit успешны, 22 пакета/2 модели. Полные notices в licenses.
+- Условия коммерческого ТЗ обязательны: никаких ADTOF/Demucs/noncommercial компонентов.
+  NumPy — только допущенный MSVC wheel без BLAS, см. LICENSE_AUDIT.md.
 
-- Приватный GitHub BredStudioOfficial/NoteForge, main/develop созданы.
-- Ветка работы: feature/cli-transcription; последний отправленный коммит — 1fb5407.
-  Коммерческий аудит aaffd14, ядро 2f6073e, исправление notices 1fb5407.
-  CI 47823245815 успешен: 34 passed / 6 skipped (FFmpeg отсутствует на runner).
-- Реализованы контракты событий, FFmpeg-декодер, сетка, OAF-адаптер, CLI,
-  JSON/MIDI/MusicXML, SQLite-проекты, оценка точности. Локально 40 тестов прошли,
-  включая реальный CPU/offline inference. Ruff и установленный license audit прошли.
-- OAF Drums ONNX: Apache-2.0, ревизия 771fd5529062b9f6f0b58f01cc4b9819db046f4a,
-  SHA-256 23d4b05ce7e9715bdb4396823d68bc886e8a958fa9f6266c0f7132b78098b521.
-  Документы сохранены в licenses/oaf-drums. Веса ещё не загружены.
-- Первый артефакт NumPy ОТОЗВАН: автоматический выбор компилятора использовал GCC,
-  импорт завершился ошибкой. Артефакт удалён с GitHub и локально, NumPy удалён из venv,
-  его допуск в manifest изменён на pending_msvc_rebuild. Старый hash НЕ использовать.
-- MSVC-сборка 47821046755 завершена успешно. Проверенный NumPy установлен,
-  SHA-256 8db53fd0dedf894b25bcac77ca23429fe83f6f084dd6a5053875fac00fd4407d.
-  Compiler metadata и бинарные hashes сверяются gate; 22 пакета и 1 модель допущены.
-- Реальный E-GMD test sample: 9 эталонных ударов, найдено 8; TP=8/FP=0/FN=1,
-  Precision=1, Recall=0.8889, F1=0.9412 при ±50 мс, ошибка времени 6.67 мс.
-  Inference 0.05334 с на 4 с аудио. Это один короткий пример, не общая оценка качества.
+## Ограничения и следующий шаг
 
-## Следующие действия
+EXE/установщик/релиз отсутствуют, readiness false. Упаковщик не выбран и не допущен.
+Nuitka текущей версии AGPL; cx_Freeze рассматривался, но у freeze-core есть cabarchive
+LGPL. Нужен полный аудит инструментов/бинарных файлов ДО установки и распространения.
+Встроенного нотного редактора нет; PDF открывается во внешней программе. Сквозной
+GUI-тест длинного микса не завершён. Разделение ухудшило F1 на первом искусственном
+миксе (0.6154), прямой OAF изолированных барабанов дал 0.9412 на 4 с/9 ударах.
+Это не общая оценка качества. Подробности — WORK_REPORT_RU.md/CPU_BENCHMARK_RU.md.
 
-1. Этап Spleeter готов к отдельному commit/push: 46 локальных тестов пройдено,
-   все 4 графа wide fp16 скачаны и проверены, CPU-разделение и кэш работают.
-   Полный микс: --input-mode mix. Смотрите отчёт 16:52 и CPU_BENCHMARK_RU.md:
-   F1 тестового микса 0.6154, усиление не помогло; готовую Alpha не заявлять.
-2. Продолжить внешний PDF-рендерер: MuseScore 4.7.8 portable скачивается/распаковывается
-   в .tools/musescore (сессия exec 81410; при возобновлении проверить файлы).
-3. GUI планируется на Tkinter (PSF/Tcl/Tk permissive), без LGPL. Лицензии уже
-   скачаны в licenses/python-tk, но ещё не зарегистрированы в manifest.
-4. Затем аудит упаковщика Nuitka и реальная Windows EXE-сборка.
-5. Фактический CPU этого ПК —
-   Intel Core i5-13420H, 8 ядер/12 потоков; не выдавать замеры за Ryzen 5 5500.
-
-## Проверки
-
-До новых изменений: Ruff и 3 инфраструктурных теста прошли Windows/Linux.
-Новое ядро и сборка ещё не проверены. Релиза, EXE, GUI и готовой Alpha нет.
-
-Отчёт каждые 15 минут настроен в текущем чате до 19:04; automation id
-7f25288e-ff9c-4d6e-a2cc-39fecb4b2e04. При выключенном компьютере локальный
-планировщик не сможет продолжать работу.
+Запуск: `.venv/Scripts/python main.py`.
+Проверки: `.venv/Scripts/python scripts/check_licenses.py --installed`,
+`.venv/Scripts/python -m ruff check .`, `.venv/Scripts/python -m pytest tests/`.
+Для продолжения сначала проверить git status/log и CI, затем аудит упаковщика.
+Не терять `.tools` (игнорируется Git): модели, одобренный NumPy wheel, внешний MuseScore,
+разрешённые контрольные аудио, PDF и preview_ui.py. Модели/аудио/настройки в Git не добавлять.

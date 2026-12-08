@@ -20,7 +20,9 @@ def audit_copy(tmp_path):
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     (tmp_path / "licenses").mkdir()
     count = 0
-    for entry in manifest["packages"] + manifest["models"]:
+    entries = manifest["packages"] + manifest["models"]
+    entries += manifest.get("platform_components", []) + manifest.get("external_programs", [])
+    for entry in entries:
         for notice in entry["notices"]:
             target = f"licenses/{count}.txt"
             shutil.copyfile(ROOT / notice["path"], tmp_path / target)

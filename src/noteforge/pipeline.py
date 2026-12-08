@@ -113,7 +113,7 @@ def analyze(
             if collisions:
                 warnings.append(
                     f"Квантование совместило {collisions} ударов одного класса. "
-                    "Все события сохранены, но в нотах они могут наложиться; уменьшите шаг.",
+                    "В MusicXML они показаны форшлагами; JSON/MIDI сохраняют все события.",
                 )
             bins = waveform(audio_path, token=token)
         if progress:
@@ -137,6 +137,7 @@ def analyze(
             "grid": asdict(grid), "estimated_bpm": detected_bpm,
             "subdivision": subdivision, "threshold": threshold,
             "quantization_collision_count": collisions,
+            "notation_collision_policy": "earlier-duplicate-onsets-as-grace-notes",
             "segment_seconds": segment_seconds, "context_seconds": 1,
             "event_count": len(events), "original_events": [e.to_dict() for e in events],
             "quantized_events": [e.to_dict() for e in quantized], "waveform": bins,

@@ -13,8 +13,26 @@ MODEL_ID = "oaf-drums-onnx"
 
 def resource_root():
     if getattr(sys, "frozen", False):
-        return Path(sys._MEIPASS)
+        return Path(getattr(sys, "_MEIPASS", Path(sys.executable).parent))
     return Path(__file__).resolve().parents[2]
+
+
+def data_root():
+    if os.environ.get("NOTEFORGE_DATA_DIR"):
+        return Path(os.environ["NOTEFORGE_DATA_DIR"]).resolve()
+    if getattr(sys, "frozen", False):
+        return (
+            Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData/Local"))
+            / "BredStudio/NoteForge"
+        )
+    return resource_root() / ".tools/appdata"
+
+
+def model_directory(model_id=MODEL_ID):
+    name = "oaf" if model_id == MODEL_ID else "spleeter"
+    if getattr(sys, "frozen", False):
+        return data_root() / "models" / name
+    return resource_root() / ".tools/model_weights" / name
 
 
 def sha256_file(path):
@@ -39,9 +57,11 @@ def approved_model(root=None, model_id=MODEL_ID):
     if (
         entry.get("status") != "approved"
         or entry.get("license") not in ("Apache-2.0", "MIT AND Apache-2.0")
-        or entry.get("commercial_use") is not True or entry.get("redistribution") is not True
+        or entry.get("commercial_use") is not True
+        or entry.get("redistribution") is not True
         or entry.get("noteforge_source_disclosure") is not False
-        or entry.get("fees_required") is not False or approvals.get(model_id) != expected
+        or entry.get("fees_required") is not False
+        or approvals.get(model_id) != expected
     ):
         raise ValueError("Модель не допущена для коммерческого NoteForge")
     for notice in entry["notices"]:
@@ -54,7 +74,8 @@ def approved_model(root=None, model_id=MODEL_ID):
 def verify_model(path, model_id=MODEL_ID, filename=None):
     entry = approved_model(model_id=model_id)
     artifact = next(
-        (a for a in entry["artifacts"] if a["filename"] == (filename or Path(path).name)), None,
+        (a for a in entry["artifacts"] if a["filename"] == (filename or Path(path).name)),
+        None,
     )
     if artifact is None and model_id == MODEL_ID and filename is None:
         artifact = entry["artifacts"][0]  # OAF may be stored under a user-chosen local name.

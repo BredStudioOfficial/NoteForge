@@ -21,7 +21,7 @@ def test_complete_measures_and_every_event_exported(tmp_path, beats, beat_type):
     assert all(note.find("instrument").attrib["id"] in ids for note in found)
     for measure in score.findall(".//part/measure"):
         lengths = [int(n.findtext("duration")) for n in measure.findall("note")
-                   if n.find("chord") is None]
+                   if n.find("chord") is None and n.find("grace") is None]
         assert sum(lengths) == beats * PPQ * 4 // beat_type
     assert score.findtext(".//clef/sign") == "percussion"
     assert score.findtext(".//work-title") == "Тест & музыка"
@@ -34,3 +34,17 @@ def test_silence_still_has_complete_score(tmp_path):
     score = ET.parse(path)
     assert len(score.findall(".//part/measure")) == 5
     assert not score.findall(".//unpitched")
+
+
+def test_quantized_same_instrument_collision_is_visible_as_grace_not_lost(tmp_path):
+    events = [DrumEvent(1.37, "snare", 38, 90, quantized_tick=720),
+              DrumEvent(1.51, "snare", 38, 80, quantized_tick=720)]
+    path = tmp_path / "collision.musicxml"
+    export_musicxml(events, path, MusicalGrid(60), duration=4)
+    score = ET.parse(path)
+    assert len(score.findall(".//unpitched")) == 2
+    assert len(score.findall(".//grace")) == 1
+    measure = score.find(".//part/measure")
+    duration = sum(int(note.findtext("duration")) for note in measure.findall("note")
+                   if note.find("grace") is None and note.find("chord") is None)
+    assert duration == 1920

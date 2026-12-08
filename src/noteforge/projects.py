@@ -20,6 +20,7 @@ class Project:
     edited_events: list[DrumEvent]
     quantized_events: list[DrumEvent]
     duration_seconds: float
+    analysis_directory: str | None = None
 
 
 class ProjectRepository:
@@ -46,6 +47,7 @@ class ProjectRepository:
                 info = {
                     "source_path": project.source_path, "source_sha256": project.source_sha256,
                     "grid": vars(project.grid), "duration_seconds": project.duration_seconds,
+                    "analysis_directory": project.analysis_directory,
                 }
                 connection.execute("INSERT INTO project VALUES (?)", (
                     json.dumps(info, ensure_ascii=False, allow_nan=False),
@@ -87,6 +89,7 @@ class ProjectRepository:
                 return Project(
                     source_path=info["source_path"], source_sha256=info["source_sha256"],
                     grid=MusicalGrid(**info["grid"]), duration_seconds=info["duration_seconds"],
+                    analysis_directory=info.get("analysis_directory"),
                     **groups,
                 )
         except (sqlite3.Error, KeyError, TypeError, json.JSONDecodeError) as error:

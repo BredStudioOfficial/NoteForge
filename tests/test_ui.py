@@ -1,0 +1,84 @@
+import os
+import time
+import wave
+from pathlib import Path
+from tkinter import filedialog, messagebox
+
+import pytest
+
+from noteforge.core import DrumEvent, MusicalGrid
+from noteforge.projects import ProjectRepository
+from noteforge.ui import Studio
+
+pytestmark = pytest.mark.skipif(os.name != "nt", reason="Windows desktop test")
+
+
+@pytest.fixture(scope="module")
+def studio_root(tmp_path_factory):
+    environment = pytest.MonkeyPatch()
+    environment.setenv("NOTEFORGE_DATA_DIR", str(tmp_path_factory.mktemp("studio")))
+    app = Studio()
+    app.withdraw()
+    yield app
+    app.player.close()
+    app.destroy()
+    environment.undo()
+
+
+@pytest.fixture
+def studio(studio_root, tmp_path, monkeypatch):
+    monkeypatch.setenv("NOTEFORGE_DATA_DIR", str(tmp_path / "appdata"))
+    monkeypatch.setattr(messagebox, "showerror", lambda *args: pytest.fail(str(args)))
+    studio_root.report = None
+    studio_root.output = None
+    return studio_root
+
+
+def test_editor_undo_and_project_roundtrip_preserve_originals(studio, tmp_path, monkeypatch):
+    raw = DrumEvent(1, "snare", 38, 90)
+    studio.load_result({"original_events": [raw.to_dict()], "grid": vars(MusicalGrid()),
+                        "source_sha256": "a" * 64, "duration_seconds": 4,
+                        "warnings": [], "waveform": []}, tmp_path)
+    studio.tree.selection_set("0")
+    studio.select_event()
+    studio.edit_velocity.set("70")
+    studio.edit_event(False)
+    assert studio.original == [raw]
+    assert studio.edited[0].velocity == 70
+    studio.undo()
+    assert studio.edited[0].velocity == 90
+    studio.redo()
+    assert studio.edited[0].velocity == 70
+    project = tmp_path / "Проверка.nforge"
+    monkeypatch.setattr(filedialog, "asksaveasfilename", lambda **_kwargs: str(project))
+    studio.save_project()
+    restored = ProjectRepository().load(project)
+    assert restored.original_events == [raw]
+    assert restored.edited_events[0].velocity == 70
+    studio.settings_dialog()
+    studio.update_idletasks()
+    for window in studio.winfo_children():
+        if window.winfo_class() == "Toplevel":
+            window.destroy()
+
+
+def test_gui_runs_actual_cpu_pipeline_in_worker(studio, tmp_path):
+    import shutil
+
+    if not shutil.which("ffmpeg") or not Path(studio.settings["oaf"], "oaf_drums.onnx").is_file():
+        pytest.skip("External FFmpeg and approved model required")
+    source = tmp_path / "тишина.wav"
+    with wave.open(str(source), "wb") as audio:
+        audio.setparams((1, 2, 44100, 0, "NONE", "not compressed"))
+        audio.writeframes(bytes(44100 * 2))
+    studio.source.set(str(source))
+    studio.mode.set("Только барабаны")
+    studio.start_analysis()
+    deadline = time.monotonic() + 30
+    while studio.report is None and time.monotonic() < deadline:
+        studio.update()
+        time.sleep(0.02)
+    assert studio.report is not None
+    assert studio.report["event_count"] == 0
+    assert (studio.output / "transcription.json").is_file()
+    assert (studio.output / "original.mid").is_file()
