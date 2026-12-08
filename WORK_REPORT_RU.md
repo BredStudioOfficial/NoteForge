@@ -1,6 +1,6 @@
 # Отчёт о разработке NoteForge
 
-Обновлено: 8 декабря 2026, 15:25 (Europe/Saratov).
+Обновлено: 8 декабря 2026, 15:31 (Europe/Saratov).
 Разработчик: Bred Studio. Версия: 0.1.0-alpha.1 (Python: 0.1.0a1).
 Приватный репозиторий: https://github.com/BredStudioOfficial/NoteForge.
 Открытая лицензия для NoteForge не предоставлена.
@@ -11,8 +11,11 @@
 3883397: https://github.com/BredStudioOfficial/NoteForge/actions/runs/48007919607.
 Проверены 41 native-файл, полные notices, запуск EXE вне среды разработки,
 реальные OAF/Spleeter, экспорт, SQLite и создание GUI. GitHub Release ещё не создан.
-Исправления GUI f301129 проходят пересборку в run 48048580990; дополнительные
-исправления переключения проектов aa79dcc отправляются отдельным коммитом.
+Windows builds ca7348b (48047352438) и f301129 (48048580990) успешны.
+Кандидат ca7348b дополнительно скачан и локально прошёл все SHA-256, native audit
+и smoke-test. Правки переключения проектов aa79dcc прошли CI 48049535232;
+ветка подготовки e5c6a8d прошла CI 48050092636. Readiness прототипа/упаковки/аудита
+подтверждён, installer_verified=false. Тег повторно проверит итоговый EXE.
 
 ## Что реализовано
 
@@ -118,8 +121,8 @@ FFmpeg/ffprobe и MuseScore — независимые внешние прогр
 ## Продолжение работы
 
 Текущая запись для возобновления: RESUME_RU.md. Периодические снимки:
-docs/progress/. Сначала закончить текущие native builds и обязательный CI,
-обновить readiness по доказательствам, обычным fast-forward интегрировать историю
-в develop/main, затем создать v0.1.0-alpha.1 только как приватный Pre-release.
+docs/progress/. Подготовлен приватный Pre-release v0.1.0-alpha.1. Перед публикацией история
+интегрируется обычным fast-forward в develop/main; статус публикации проверяется
+по Actions и GitHub Release, ссылки на канал не означают, что workflow уже завершён.
 Release workflow повторит тесты, компиляцию, native smoke/audit и SHA-256;
 любой провал блокирует публикацию. Setup.exe не обещается без реальной проверки.

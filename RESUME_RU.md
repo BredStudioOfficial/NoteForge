@@ -1,70 +1,50 @@
-# Текущая рабочая запись NoteForge
+# Продолжение NoteForge
 
-Обновлено: 8 декабря 2026, 15:05 (Europe/Saratov). Разработка продолжается.
-Приватный репозиторий: https://github.com/BredStudioOfficial/NoteForge.
-Ветка следующего исправления fix/project-source-binding (от feature/windows-distribution).
-Последний подтверждённый build — 3883397.
-Текущий Windows build: https://github.com/BredStudioOfficial/NoteForge/actions/runs/48007919607
-Build успешен. Архив скачан и проверен локально в .tools/portable-3883397;
-локальные native smoke/package audit прошли. Это внутренний кандидат, не Release.
+8 декабря 2026, 15:31 (Europe/Saratov). Разработка продолжается.
+Репозиторий PRIVATE: https://github.com/BredStudioOfficial/NoteForge.
+Текущая ветка feature/alpha-prerelease. Git log — источник точного HEAD.
 
 ## Выполнено
 
-CPU OAF/Spleeter, кэш stems, MIDI/MusicXML/PDF, SQLite, Tkinter GUI/worker,
-единый Windows player, редактор/undo/redo, grid offset/quantization persistence.
-Аудит 25 пакетов / 2 моделей, hash-lock, оригинальные notices, отдельный Nuitka 2.7.12
-build-lock. MSVC 14.3 на windows-2022, без MinGW/ccache/Dependency Walker downloads.
-Собственная SVG/ICO-иконка без чужих шрифтов/ресурсов. Полные Windows-runtime notices
-и 38 исходных CPython DLL/PYD зарегистрированы; неизвестный native файл блокирует ZIP.
+CPU OAF/Spleeter, FFmpeg import, MIDI/MusicXML/PDF, SQLite, русский Tk GUI,
+worker/cancel, Windows player, editor/undo/redo, grid/subdivision persistence.
+Аудит 25 пакетов / 2 моделей, hash-lock/notices и Nuitka2.7.12/MSVC standalone.
+Собственная иконка. Ни весов, ни внешних FFmpeg/MuseScore в дистрибутиве нет.
 
-## Нативная сборка
+Windows builds успешны: 48007919607 (3883397), 48047352438 (ca7348b),
+48048580990 (f301129). ca7348b скачан в .tools/portable-ca7348b и локально прошёл
+SHA256SUMS + 41 native files/notices audit + smoke из temp с System32-only PATH.
+Локальные отчёты reports/local-native-smoke-ca7348b.json и package-audit.
+CI aa79dcc (48049535232) и e5c6a8d (48050092636) успешны.
 
-Run 48003216381 не нашёл MSVC на windows-latest. Исправлен runner/VC environment.
-Run 48004741064 создал NoteForge.exe, встроенный self-test завершился с кодом 0
-(CPU OAF/Spleeter, FFT, MIDI/MusicXML, SQLite и создание GUI). Внешний harness
-ошибочно проверял sys.executable: Nuitka 2.7.12 подставляет <dist>/python.exe.
-3883397 проверяет настоящее имя процесса через GetModuleFileNameW и сохраняет JSON
-до assert. В него также вошли полный runtime audit и иконка. Повторный build успешно завершён, 41 native-файл и все notices проверены.
-Portable ZIP подтверждён, установщика/Release пока нет, readiness остаётся false.
+Через EXE 3883397 проверены open/analyze/play/seek/stop/editor/undo/redo,
+Save/Open Project и PDF на 1/4 страницах. Все PDF-страницы просмотрены.
+Критерии: docs/ALPHA_ACCEPTANCE_RU.md, актуальный отчёт WORK_REPORT_RU.md.
+Readiness prototype/redistribution/windows=true по доказательствам, installer=false.
 
-## Проверки и метрики
+## Ближайшее действие
 
-CI a1c4bb5: 47 passed / 8 skipped. Source self-test с реальными моделями прошёл.
-14 затронутых тестов runtime audit/license/UI прошли, Ruff чист.
-4 дополнительных E-GMD test фрагмента, 39.3502 с / 252 удара:
-F1 isolated=0.9048, authored mix direct=0.8855, mix after Spleeter=0.8303.
-Peak Working Set общей серии 361.65 МиБ, Intel i5-13420H, 4 inference threads.
-Это маленькая выборка и простой искусственный микс, не общая точность на песнях.
-События/аудио/веса в Git не включены, только агрегаты/источники/hashes.
-Подробности: docs/CPU_BENCHMARK_RU.md, docs/benchmarks/2026-12-08-cpu.json.
+Сохранить текущую документацию/готовность, push и дождаться CI. Обычным ff-only
+интегрировать историю в develop/main, создать и push v0.1.0-alpha.1 (тега ещё нет).
+Release workflow сам повторяет CI/build/native audit/smoke/SHA и публикует только
+Pre-release. После успеха проверить assets и их SHA, обновить запись точным run/hash.
+Не публиковать Setup.exe: установка/удаление не проверены, Inno не допущен.
 
-## Текущая локальная правка
+## Локальные ресурсы
 
-UI и tests/test_ui.py: проект сохраняет путь именно проанализированного файла,
-если пользователь уже выбрал следующий input. Пути настроек worker копируются
-до запуска. Добавлено реально прошедшее время, без вымышленного remaining ETA.
-5 затронутых GUI-тестов прошли, включая отмену после реального inference progress.
-Правка сохраняется отдельным коммитом; проверить git log. Нужны
-push/CI и native build перед окончательной выдачей ZIP.
-Видимое окно EXE проверено: импорт/анализ/play/seek/stop/editor/undo/redo/Save Project.
-Сохранённый .tools/native-review/project-ui-3883397.nforge читается, raw 55 / edited 70.
-Native PDF через кнопку и повторное открытие через UI ещё не завершены.
+Не удалять .tools: approved NumPy wheel, OAF/Spleeter, внешний MuseScore,
+E-GMD CC BY fixtures, diagnostics и portable builds. Пользовательских песен нет.
+.tools/native-userdata-3883397/settings.json содержит отдельные тестовые пути;
+можно использовать NOTEFORGE_DATA_DIR для UI-проверок без изменения глобальных.
+Старое окно EXE может быть открыто; получать свежую inventory Sky, старые handles
+после idle недействительны. MCI звук проверять вне sandbox (require_escalated).
+Для subprocess EXE использовать Python subprocess.run с абсолютными путями;
+PowerShell GUI-subsystem invocation может вернуться до окончания обработки.
 
-Не удалять .tools: модели, approved NumPy wheel, внешний MuseScore, тестовые E-GMD,
-self-test fixtures, diagnostics прошлых Actions. Они не входят в Git/дистрибутив.
-Публичного канала обновлений и встроенных GitHub-токенов нет. Никаких запрещённых
-noncommercial моделей. Запуск из исходников: .venv/Scripts/python main.py.
+## Ограничения
 
-Продолжение 15:20: ca7348b push/CI успешен (48047352396), build 48047352438
-выполняется. Native GUI reopening проекта и одноcтраничный PDF теперь проверены.
-Текущая правка — повторный PDF-export busy guard + snapshot пути MuseScore,
-документация Portable и tag build.ps1 без Candidate. 6 GUI-тестов/Ruff/audit прошли.
-Многостраничный fixture: .tools/native-review/own-long-score.nforge (1024 своих
-события, без аудио); открыть через GUI EXE и экспортировать для визуальной проверки.
-Окно EXE 3883397 запущено, .tools/native-userdata-3883397 отдельный appdata.
-
-15:23: многостраничный PDF через EXE проверен (4 стр., SHA в acceptance doc).
-Новая локальная правка: load_result закрывает прошлую дорожку/сбрасывает таймер;
-release-gate тест использует собственный false-fixture вместо предположения, что
-боевой readiness всегда false. 8 targeted tests прошли, Ruff чист. Требуется
-commit/push/CI, затем дождаться build f301129 (48048580990), допуск/интеграция/тег.
+F1 на 4 E-GMD фрагментах: isolated .9048, own mix direct .8855, after Spleeter .8303.
+Не общая точность на песнях. Peak361.65MiB относится к общей Python-серии,
+не к EXE/целевому Ryzen5500. Постоянный темп, общие OAF классы.
+Нет installer/inline score/light theme/dragdrop/recent projects/public updates.
+Дальше улучшение качества/полировки по ROADMAP. Открытой лицензии NoteForge нет.
