@@ -7,6 +7,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from noteforge import __version__
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -31,7 +33,8 @@ def main():
         "--output-filename=NoteForge.exe", f"--output-dir={output}",
         f"--report={output / 'compilation-report.xml'}", "--report-diffable",
         "--company-name=Bred Studio", "--product-name=NoteForge",
-        "--file-version=0.1.0.1", "--product-version=0.1.0.1",
+        f"--file-version={__version__.replace('-alpha.', '.')}",
+        f"--product-version={__version__.replace('-alpha.', '.')}",
         "--file-description=NoteForge Alpha development candidate",
         f"--windows-icon-from-ico={ROOT / 'assets/NoteForge.ico'}",
         "--nofollow-import-to=pytest,ruff,pip,setuptools,meson,mesonpy,Cython,nuitka,"
@@ -51,6 +54,7 @@ def main():
     shutil.copyfile(ROOT / "docs/PORTABLE_RU.md", package / "README.md")
     shutil.copytree(ROOT / "licenses", package / "licenses")
     shutil.copytree(ROOT / "assets", package / "assets")
+    shutil.copytree(ROOT / "resources", package / "resources")
     files = sorted(path.relative_to(package).as_posix() for path in package.rglob("*")
                    if path.is_file())
     (output / "file-list.json").write_text(json.dumps(files, indent=2), encoding="utf-8")

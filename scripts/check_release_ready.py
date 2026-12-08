@@ -18,6 +18,8 @@ def main(readiness_path="release-readiness.json"):
         raise SystemExit("Release blocked: commercial license audit failed")
     readiness = json.loads(Path(readiness_path).read_text(encoding="utf-8"))
     required = ("prototype_verified", "redistribution_audited", "windows_package_verified")
+    if __version__ != "0.1.0-alpha.1":
+        required += ("installer_verified", "clean_windows_installer_verified")
     missing = [key for key in required if readiness.get(key) is not True]
     for name in (
         "src/noteforge/main.py",
@@ -30,8 +32,8 @@ def main(readiness_path="release-readiness.json"):
         if not Path(name).is_file():
             missing.append(name)
     if readiness.get("installer_verified") is True:
-        if not Path("installer/NoteForge.iss").is_file():
-            missing.append("installer/NoteForge.iss")
+        if not Path("installer/NoteForge.nsi").is_file():
+            missing.append("installer/NoteForge.nsi")
     metadata = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
     if metadata["project"]["version"] != __version__.replace("-alpha.", "a"):
         missing.append("version mismatch")

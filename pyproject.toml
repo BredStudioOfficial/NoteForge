@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "noteforge"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "NoteForge by Bred Studio"
 requires-python = ">=3.11,<3.12"
 authors = [{name = "Bred Studio"}]

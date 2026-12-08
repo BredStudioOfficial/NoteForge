@@ -162,3 +162,13 @@ GitHub: https://github.com/actions/runner-images/issues/12945 (ответ 29.09.
 Права на самостоятельное использование Enterprise/Build Tools вне hosted runner
 этим не предоставляются. Неизвестный DLL/PYD или изменённый notice блокирует ZIP
 через scripts/audit_package.py независимо от работоспособности self-test.
+
+
+## Alpha 2: системный просмотр PDF
+
+Используется Windows.Data.Pdf из существующей лицензированной Windows 10/11,
+без распространения Windows DLL/SDK и без установки PDF-библиотеки. Собственные
+Python/PowerShell adapters передают пути как данные, не меняют execution policy.
+Отдельного платного API нет. OS-service/evidence/notice SHA зарегистрированы
+в system_services лицензионного реестра. Доступность проверена на Win11Pro26300;
+чистая Windows и системные политики остаются отдельными проверками приёмки.

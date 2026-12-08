@@ -38,6 +38,7 @@ def audit_package(package, manifest, report_path):
             failures.append(f"Forbidden packaged data: {relative}")
     entries = manifest["packages"] + manifest.get("models", [])
     entries += manifest.get("platform_components", []) + manifest.get("external_programs", [])
+    entries += manifest.get("system_services", [])
     for entry in entries:
         for notice in entry.get("notices", []):
             path = (package / notice["path"]).resolve()

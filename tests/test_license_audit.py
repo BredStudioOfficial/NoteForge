@@ -22,6 +22,7 @@ def audit_copy(tmp_path):
     count = 0
     entries = manifest["packages"] + manifest["models"]
     entries += manifest.get("platform_components", []) + manifest.get("external_programs", [])
+    entries += manifest.get("system_services", [])
     for entry in entries:
         for notice in entry["notices"]:
             target = f"licenses/{count}.txt"
@@ -88,4 +89,10 @@ def test_unknown_bundled_packager_license_blocks(audit_copy):
         p for p in d["packages"] if p["name"] == "Nuitka"
     )["bundled_components"].update(tqdm="UNKNOWN"))
     with pytest.raises(ValueError, match="Unknown bundled"):
+        validate_manifest(audit_copy)
+
+
+def test_system_service_approval_cannot_authorize_bundled_os_binaries(audit_copy):
+    modify_manifest(audit_copy, lambda d: d["system_services"][0].update(bundled=True))
+    with pytest.raises(ValueError, match="Unreviewed OS system service"):
         validate_manifest(audit_copy)

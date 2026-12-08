@@ -1,8 +1,8 @@
 {
-  "prototype_verified": true,
-  "redistribution_audited": true,
-  "windows_package_verified": true,
+  "prototype_verified": false,
+  "redistribution_audited": false,
+  "windows_package_verified": false,
   "installer_verified": false,
-  "evidence": "docs/ALPHA_ACCEPTANCE_RU.md",
-  "verified_candidate_run": 48047352438
+  "clean_windows_installer_verified": false,
+  "evidence": "docs/ALPHA2_ACCEPTANCE_RU.md"
 }

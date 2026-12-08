@@ -1592,5 +1592,27 @@
       ],
       "obligations": "Not distributed with NoteForge. Separate executable, documented CLI, standard MusicXML/PDF files only; no linking or source reuse. Any future redistribution requires its own GPL compliance audit."
     }
+  ],
+  "system_services": [
+    {
+      "name": "windows-pdf-api",
+      "status": "approved",
+      "license": "LicenseRef-Windows-System-API",
+      "os_provided": true,
+      "bundled": false,
+      "fees_required": false,
+      "noteforge_source_disclosure": false,
+      "minimum_windows_build": 10240,
+      "evidence": [
+        "https://learn.microsoft.com/en-us/uwp/api/windows.data.pdf.pdfdocument",
+        "https://learn.microsoft.com/en-us/windows/apps/desktop/modernize/desktop-to-uwp-enhance"
+      ],
+      "notices": [
+        {
+          "path": "licenses/system-services/WINDOWS_PDF_NOTICE.md",
+          "sha256": "b1d800d3c2882e9f3b743b4153628b5cf42c05ad4d34d4468ec239fb4bc12442"
+        }
+      ]
+    }
   ]
 }

@@ -118,6 +118,24 @@ def validate_manifest(root=ROOT):
                 not re.fullmatch(r"[0-9a-f]{64}", a.get("sha256", "")) for a in entry["artifacts"]
             ):
                 raise ValueError("Missing platform/external artifact checksum")
+    for service in manifest.get("system_services", []):
+        if (
+            service.get("name") != "windows-pdf-api"
+            or service.get("license") != "LicenseRef-Windows-System-API"
+            or service.get("status") != "approved"
+            or service.get("bundled") is not False
+            or service.get("os_provided") is not True
+            or service.get("fees_required") is not False
+            or service.get("noteforge_source_disclosure") is not False
+            or not service.get("evidence")
+            or not service.get("notices")
+        ):
+            raise ValueError("Unreviewed OS system service")
+        for notice in service["notices"]:
+            path = (root / notice["path"]).resolve()
+            if (not path.is_relative_to(root.resolve()) or not path.is_file()
+                    or digest(path) != notice["sha256"]):
+                raise ValueError("Changed system-service notice")
     return manifest, packages
 
 

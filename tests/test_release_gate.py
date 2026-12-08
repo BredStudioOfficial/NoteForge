@@ -1,3 +1,4 @@
+import json
 import os
 import subprocess
 import sys
@@ -24,3 +25,14 @@ def test_tag_must_match_package_version():
     )
     assert result.returncode != 0
     assert "tag/version mismatch" in result.stderr
+
+
+def test_alpha2_requires_real_clean_windows_installer_acceptance(tmp_path):
+    readiness = tmp_path / "portable-only.json"
+    readiness.write_text(json.dumps({
+        "prototype_verified": True, "redistribution_audited": True,
+        "windows_package_verified": True, "installer_verified": False,
+        "clean_windows_installer_verified": False,
+    }), encoding="utf-8")
+    with pytest.raises(SystemExit, match="installer_verified.*clean_windows_installer_verified"):
+        main(readiness)
