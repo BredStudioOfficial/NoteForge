@@ -1,54 +1,54 @@
 # Продолжение NoteForge
 
-8 декабря 2026, 15:31 (Europe/Saratov). Разработка продолжается.
+Обновлено: 08.12.2026 15:55 (Europe/Saratov).
+Первый приватный Pre-release опубликован: https://github.com/BredStudioOfficial/NoteForge/releases/tag/v0.1.0-alpha.1.
 Репозиторий PRIVATE: https://github.com/BredStudioOfficial/NoteForge.
-Текущая ветка feature/alpha-prerelease. Git log — источник точного HEAD.
+Тег v0.1.0-alpha.1 → 51b337b3f211c87bbb66631b780c3a455fdf08cc.
+Release workflow48051494440: success (checks/build/publish).
+main/develop интегрированы без force push, CI успешен. Последний HEAD отчёта:
+смотреть git log, поскольку он может следовать после неизменяемого тега.
 
-## Выполнено
+## Готовые файлы
 
-CPU OAF/Spleeter, FFmpeg import, MIDI/MusicXML/PDF, SQLite, русский Tk GUI,
-worker/cancel, Windows player, editor/undo/redo, grid/subdivision persistence.
-Аудит 25 пакетов / 2 моделей, hash-lock/notices и Nuitka2.7.12/MSVC standalone.
-Собственная иконка. Ни весов, ни внешних FFmpeg/MuseScore в дистрибутиве нет.
+- dist/release/NoteForge_0.1.0-alpha.1_Portable.zip, 32637484 байт.
+- dist/release/SHA256SUMS.txt, PACKAGE_TEST_REPORT.json, WORK_REPORT_RU.md.
+- dist/NoteForge_0.1.0-alpha.1_Portable/NoteForge.exe (весь каталог нужен рядом).
+- SHA-256 ZIP: b6a0af9baa24c1f011fb479fdb34daa8c44c223d4e3c8f59836d5ba999fdc11f.
 
-Windows builds успешны: 48007919607 (3883397), 48047352438 (ca7348b),
-48048580990 (f301129). ca7348b скачан в .tools/portable-ca7348b и локально прошёл
-SHA256SUMS + 41 native files/notices audit + smoke из temp с System32-only PATH.
-Локальные отчёты reports/local-native-smoke-ca7348b.json и package-audit.
-CI aa79dcc (48049535232) и e5c6a8d (48050092636) успешны.
+Все файлы скачаны из Release, SHA256SUMS/GitHub digests совпали. Локальные
+41 native files/notices audit и финальный EXE smoke прошли. reports/published-*.json
+содержат локальную диагностику. CI51passed/9skipped, nativepackage1passed.
+Без Python/Tcl/venv в PATH, реальный CPU OAF/Spleeter/FFT/MIDI/XML/SQLite/Tk.
+Installer не проверен и не публиковался. Не создавать фиктивный Setup.exe.
 
-Через EXE 3883397 проверены open/analyze/play/seek/stop/editor/undo/redo,
-Save/Open Project и PDF на 1/4 страницах. Все PDF-страницы просмотрены.
-Критерии: docs/ALPHA_ACCEPTANCE_RU.md, актуальный отчёт WORK_REPORT_RU.md.
-Readiness prototype/redistribution/windows=true по доказательствам, installer=false.
+## Проверенные сценарии
 
-## Ближайшее действие
+EXE: импорт/анализ/play/seek/stop/editor/undo/redo, Save/OpenProject, PDF1/4 страницы
+(все просмотрены), отмена после OAF40% на собственном WAV900с без частичного
+результата/errors.log. Пять WAV/MP3/FLAC/M4A/OGG с русскими именами импортированы
+реальным native CLI: exit0, JSON/MIDI по7 событий, MIDI прочитан независимо.
+Критерии/ограничения: docs/ALPHA_ACCEPTANCE_RU.md, WORK_REPORT_RU.md.
 
-15:33: в видимом EXE ca7348b отменён 900-секундный own WAV после OAF40%.
-«Обработка отменена», таймер0:12, results пуст/errors.log0. CI 8c249bf успешен
-(48050627230). Документальные доказательства обновлены перед интеграцией/тегом.
+## Следующий этап
 
-Сохранить текущую документацию/готовность, push и дождаться CI. Обычным ff-only
-интегрировать историю в develop/main, создать и push v0.1.0-alpha.1 (тега ещё нет).
-Release workflow сам повторяет CI/build/native audit/smoke/SHA и публикует только
-Pre-release. После успеха проверить assets и их SHA, обновить запись точным run/hash.
-Не публиковать Setup.exe: установка/удаление не проверены, Inno не допущен.
+1. Не перемещать опубликованный тег и не подменять assets Alpha1.
+2. Продолжить качество разделения/распознавания на разнообразных разрешённых
+   данных; не скачивать чужие песни для fixture. Пользовательские композиции не даны.
+3. По ROADMAP: встроенный нотный просмотр, светлая тема, dragdrop/недавние проекты;
+   новые зависимости/веса только после полного коммерческого аудита.
+4. Feature/fix ветки, targeted tests → исправления → отчёт → commit/push → CI.
+
+F1 на4 E-GMD фрагментах: isolated .9048, own mix direct .8855, Spleeter .8303.
+Это не общая точность на песнях. Peak361.65MiB — общая Python-серия, не EXE/Ryzen5500.
+Темп постоянный, OAF общие классы; PDF требует внешнего hash-проверенного MuseScore.
+Нет installer/полного нотного редактора/публичного update channel.
 
 ## Локальные ресурсы
 
-Не удалять .tools: approved NumPy wheel, OAF/Spleeter, внешний MuseScore,
-E-GMD CC BY fixtures, diagnostics и portable builds. Пользовательских песен нет.
-.tools/native-userdata-3883397/settings.json содержит отдельные тестовые пути;
-можно использовать NOTEFORGE_DATA_DIR для UI-проверок без изменения глобальных.
-Старое окно EXE может быть открыто; получать свежую inventory Sky, старые handles
-после idle недействительны. MCI звук проверять вне sandbox (require_escalated).
-Для subprocess EXE использовать Python subprocess.run с абсолютными путями;
-PowerShell GUI-subsystem invocation может вернуться до окончания обработки.
-
-## Ограничения
-
-F1 на 4 E-GMD фрагментах: isolated .9048, own mix direct .8855, after Spleeter .8303.
-Не общая точность на песнях. Peak361.65MiB относится к общей Python-серии,
-не к EXE/целевому Ryzen5500. Постоянный темп, общие OAF классы.
-Нет installer/inline score/light theme/dragdrop/recent projects/public updates.
-Дальше улучшение качества/полировки по ROADMAP. Открытой лицензии NoteForge нет.
+Не удалять .tools: approved NumPy wheel, OAF/Spleeter, MuseScore, разрешённые
+E-GMD fixtures, diagnostics и прошлые Portable. Они не входят в Git/дистрибутив.
+Пути тестовой среды: .tools/native-userdata-ca7348b/settings.json. Для UI-проверки
+использовать отдельный NOTEFORGE_DATA_DIR; MCI вне sandbox (require_escalated).
+EXE через Python subprocess.run с абсолютными путями; PowerShell GUI-subsystem
+вызов может вернуться раньше завершения. Свежие Sky handles получать после idle.
+Открытой лицензии NoteForge нет; нет запрещённых noncommercial моделей/токенов.

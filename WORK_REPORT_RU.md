@@ -1,21 +1,32 @@
 # Отчёт о разработке NoteForge
 
-Обновлено: 8 декабря 2026, 15:31 (Europe/Saratov).
+Обновлено: 08.12.2026 15:55 (Europe/Saratov).
 Разработчик: Bred Studio. Версия: 0.1.0-alpha.1 (Python: 0.1.0a1).
 Приватный репозиторий: https://github.com/BredStudioOfficial/NoteForge.
 Открытая лицензия для NoteForge не предоставлена.
 
 ## Текущее состояние
 
-Рабочий CPU-прототип и настоящий Windows EXE созданы. Подтверждённый Portable
-3883397: https://github.com/BredStudioOfficial/NoteForge/actions/runs/48007919607.
-Проверены 41 native-файл, полные notices, запуск EXE вне среды разработки,
-реальные OAF/Spleeter, экспорт, SQLite и создание GUI. GitHub Release ещё не создан.
-Windows builds ca7348b (48047352438) и f301129 (48048580990) успешны.
-Кандидат ca7348b дополнительно скачан и локально прошёл все SHA-256, native audit
-и smoke-test. Правки переключения проектов aa79dcc прошли CI 48049535232;
-ветка подготовки e5c6a8d прошла CI 48050092636. Readiness прототипа/упаковки/аудита
-подтверждён, installer_verified=false. Тег повторно проверит итоговый EXE.
+Опубликован **NoteForge 0.1.0 Alpha 1**, приватный Pre-release (не Draft).
+Релиз: https://github.com/BredStudioOfficial/NoteForge/releases/tag/v0.1.0-alpha.1.
+Тег v0.1.0-alpha.1, commit `51b337b3f211c87bbb66631b780c3a455fdf08cc`.
+Workflow полностью успешен: https://github.com/BredStudioOfficial/NoteForge/actions/runs/48051494440.
+main/develop интегрированы обычным fast-forward, CI обеих веток успешен.
+
+Опубликованные assets:
+
+- NoteForge_0.1.0-alpha.1_Portable.zip — 32637484 байт.
+- SHA256SUMS.txt.
+- PACKAGE_TEST_REPORT.json.
+- WORK_REPORT_RU.md (снимок отчёта, включённый в версионную сборку).
+
+SHA-256 Portable: `b6a0af9baa24c1f011fb479fdb34daa8c44c223d4e3c8f59836d5ba999fdc11f`.
+Все файлы скачаны из самого Release, проверены SHA256SUMS и GitHub asset digests.
+Распакованный финальный EXE: dist/NoteForge_0.1.0-alpha.1_Portable/NoteForge.exe.
+Локальные native audit (41 файл/все notices) и smoke из temp/System32-only PATH
+повторно прошли. Отчёты: reports/published-package-audit.json,
+reports/published-native-smoke.json; они остаются локально, в Git не включаются.
+Установщик не публиковался: installer_verified=false, установка/удаление не проверены.
 
 ## Что реализовано
 
@@ -56,8 +67,8 @@ venv/Tcl-путей; CPUExecutionProvider, реальный inference двух �
 FFT, чтение MIDI/XML, SQLite и Tk. Python socket/DNS/urllib запрещены audit hook,
 ORT telemetry отключена. Это не сетевой firewall для всех native DLL.
 
-Последний завершённый CI f301129: 51 passed / 9 skipped, Ruff и license audit
-успешны (run 48048580721). Пропуски обусловлены отсутствием внешних программ,
+Релизный CI 51b337b: 51 passed / 9 skipped, Ruff и license audit
+успешны (run 48051494440). Отдельно native package test: 1 passed. Пропуски обусловлены отсутствием внешних программ,
 специальных runtime-fixtures либо EXE в обычном CI; native тест выполняется
 отдельно после компиляции. После последней локальной правки: 8 целевых GUI и
 release-gate тестов прошли, Ruff чист. Полный suite повторяется в обязательном CI.
@@ -124,8 +135,7 @@ FFmpeg/ffprobe и MuseScore — независимые внешние прогр
 ## Продолжение работы
 
 Текущая запись для возобновления: RESUME_RU.md. Периодические снимки:
-docs/progress/. Подготовлен приватный Pre-release v0.1.0-alpha.1. Перед публикацией история
-интегрируется обычным fast-forward в develop/main; статус публикации проверяется
-по Actions и GitHub Release, ссылки на канал не означают, что workflow уже завершён.
-Release workflow повторит тесты, компиляцию, native smoke/audit и SHA-256;
-любой провал блокирует публикацию. Setup.exe не обещается без реальной проверки.
+docs/progress/. Версионный тег не перемещать, опубликованные файлы не подменять.
+Следующий этап — качество разделения и распознавания на разнообразных разрешённых
+данных, затем полировка интерфейса по ROADMAP. Новые функции feature/*,
+исправления fix/*; targeted tests, отчёт, отдельный commit/push и проверка CI.
