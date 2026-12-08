@@ -146,3 +146,9 @@ FFT, authored MIDI/MusicXML fixture, SQLite и Tk. Сетевая активно
 ресурсов. Ruff и синтаксис PowerShell прошли. Windows Actions собирает внутренний
 кандидат: ZIP только после реального EXE smoke-test. Релиз по тегу по-прежнему
 блокируется readiness-флагами; готовность EXE будет подтверждена отдельно.
+
+
+Первая Actions-сборка 48003216381 не дошла до EXE: SCons не обнаружил MSVC
+на windows-latest. GCC/MinGW не скачивались, ZIP не опубликован. Исправление:
+windows-2022, явное vcvars64 окружение в том же шаге и семейство MSVC 14.3.
+CI коммита fb1af57 успешен: 47 passed / 8 skipped. Повторяется сборка кандидата.

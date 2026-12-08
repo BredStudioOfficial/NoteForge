@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     if sys.platform != "win32":
         raise SystemExit("Windows x64 and MSVC are required")
+    if not shutil.which("cl"):
+        raise SystemExit("Activate the Visual Studio 2022 x64 developer environment first")
     subprocess.run([sys.executable, "scripts/check_licenses.py", "--installed", "--build"],
                    cwd=ROOT, check=True)
     output = ROOT / "dist/candidate"
@@ -22,7 +24,7 @@ def main():
     environment = os.environ.copy()
     environment["PYTHONPATH"] = str(ROOT / "src")
     arguments = [
-        sys.executable, "-m", "nuitka", "--standalone", "--msvc=latest", "--lto=no",
+        sys.executable, "-m", "nuitka", "--standalone", "--msvc=14.3", "--lto=no",
         "--enable-plugin=tk-inter", "--disable-cache=ccache",
         "--experimental=force-dependencies-pefile", "--windows-console-mode=attach",
         "--output-filename=NoteForge.exe", f"--output-dir={output}",

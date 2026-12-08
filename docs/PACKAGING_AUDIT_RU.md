@@ -57,7 +57,7 @@ SHA-256, проверка установщика и решение о предв
 license_manifest.json и requirements-build-windows.txt. Эти зависимости отделены
 от обычной установки среды: fetch_dependencies.py --build, pip с --no-index,
 --no-build-isolation, --require-hashes. Ни MinGW, ни Dependency Walker, ни ccache
-не загружаются: --msvc=latest, --disable-cache=ccache,
+не загружаются: --msvc=14.3, --disable-cache=ccache,
 --experimental=force-dependencies-pefile и закрытый stdin компилятора.
 
 Nuitka без автоматически обновляемых зависимостей установлен локально из
@@ -68,3 +68,9 @@ Nuitka без автоматически обновляемых зависимо
 из временной директории с удалёнными PYTHONPATH/PYTHONHOME/venv/Tcl-путями и PATH,
 содержащим только System32. Python socket/DNS/urllib обращения во время self-test
 запрещены audit hook; ORT telemetry выключена. Это не сетевой firewall для native DLL.
+
+
+Первая Actions-сборка 48003216381 не дошла до EXE: SCons не обнаружил MSVC
+на windows-latest. GCC/MinGW не скачивались, ZIP не опубликован. Исправление:
+windows-2022, явное vcvars64 окружение в том же шаге и семейство MSVC 14.3.
+CI коммита fb1af57 успешен: 47 passed / 8 skipped. Повторяется сборка кандидата.
