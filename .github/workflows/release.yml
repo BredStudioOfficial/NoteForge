@@ -37,7 +37,6 @@ jobs:
           set -euo pipefail
           version="${RELEASE_TAG#v}"
           test -f "release/NoteForge_${version}_Portable.zip"
-          test -f release/NoteForge.exe
           test -f release/WORK_REPORT_RU.md
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             echo 'Release already exists; review it manually before retrying.'

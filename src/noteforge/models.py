@@ -11,8 +11,12 @@ from pathlib import Path
 MODEL_ID = "oaf-drums-onnx"
 
 
+def is_packaged():
+    return bool(getattr(sys, "frozen", False) or "__compiled__" in globals())
+
+
 def resource_root():
-    if getattr(sys, "frozen", False):
+    if is_packaged():
         return Path(getattr(sys, "_MEIPASS", Path(sys.executable).parent))
     return Path(__file__).resolve().parents[2]
 
@@ -20,7 +24,7 @@ def resource_root():
 def data_root():
     if os.environ.get("NOTEFORGE_DATA_DIR"):
         return Path(os.environ["NOTEFORGE_DATA_DIR"]).resolve()
-    if getattr(sys, "frozen", False):
+    if is_packaged():
         return (
             Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData/Local"))
             / "BredStudio/NoteForge"
@@ -30,7 +34,7 @@ def data_root():
 
 def model_directory(model_id=MODEL_ID):
     name = "oaf" if model_id == MODEL_ID else "spleeter"
-    if getattr(sys, "frozen", False):
+    if is_packaged():
         return data_root() / "models" / name
     return resource_root() / ".tools/model_weights" / name
 

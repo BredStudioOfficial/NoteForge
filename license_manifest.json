@@ -893,6 +893,255 @@
         "numpy/random/mtrand.cp311-win_amd64.pyd": "57047c89636b0cc9568e2f7e37ebd08d79b3fd6a83bb40d8c4089272771379eb"
       },
       "obligations": "Preserve BSD/MIT/Zlib notices; distribute only this audited MSVC wheel. No external BLAS or GCC runtime is included."
+    },
+    {
+      "name": "Nuitka",
+      "version": "2.7.12",
+      "license": "Apache-2.0 AND LicenseRef-Nuitka-Bundled",
+      "source": "https://github.com/Nuitka/Nuitka/tree/2.7.12",
+      "evidence": [
+        "https://github.com/Nuitka/Nuitka/blob/2.7.12/LICENSE.txt",
+        "https://github.com/tqdm/tqdm/blob/v4.67.1/LICENCE",
+        "https://www.mozilla.org/en-US/MPL/2.0/FAQ/",
+        "https://github.com/simonpercivall/astunparse/blob/v1.6.3/LICENSE"
+      ],
+      "artifacts": [
+        {
+          "filename": "Nuitka-2.7.12.tar.gz",
+          "sha256": "ee28e5699005904e83250ad1b3192cf2c5b46bebbf4ae12f6fc5efa4a0368c16",
+          "url": "https://files.pythonhosted.org/packages/9b/9c/f51b7c7dae304f2381b5af20a5ac6ccb56f0a773d16470b269146f5909db/Nuitka-2.7.12.tar.gz"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packager/nuitka/2.7.12/LICENSE.txt",
+          "sha256": "656abbe26f13de955b4458c206eef8abfe06c96d75ac2aad601ff5bd9e2b43cf"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/inline_copy/appdirs/LICENSE.txt",
+          "sha256": "36ddb4d0a745a93ab203203d7190814b1b89727d254caff48c7a7afbbd47000b"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/inline_copy/atomicwrites/LICENSE",
+          "sha256": "878329f0bd878ad015129ce8bda82f481e86ec2e80831e909c0d67171d922e73"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/inline_copy/clcache/clcache/LICENSE",
+          "sha256": "bbed76f953b9b9f03d9cc85dd32938af873eafb48a58f02a1018e0f7a0828496"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/inline_copy/colorama/LICENSE.txt",
+          "sha256": "cac35c02686e5d04a5a7140bfb3b36e73aed496656e891102e428886d7930318"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/inline_copy/glob2/LICENSE",
+          "sha256": "99fc9556fa50ed3519996971bf2ec1abf9f4b63f0f3f4ed15cdee84e306134b7"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/inline_copy/jinja2/LICENSE.rst",
+          "sha256": "4c9523d519ddac94bbae62fa8498d42c60f29019b15485bebd88052688f25b09"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/inline_copy/jinja2_35/LICENSE.rst",
+          "sha256": "12b8f99d5838f61c222c1926e123d9bc237c8cd6b9dc1aaae8460717f4e19729"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/inline_copy/markupsafe/LICENSE.rst",
+          "sha256": "3c07d607f4c182ece78b76df78e75bcf8eee1cb7df47cd4e2e621abe5198d65d"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/inline_copy/pefile/LICENSE.txt",
+          "sha256": "76005779572ac88d54133249186a125c309c6728ddb20ac2817622e34aa73038"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/inline_copy/python_hacl/LICENSE.txt",
+          "sha256": "c5accbbd8546e94c34aed24afe689a617627d18eed5a6c48277e48db57c23851"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/inline_copy/yaml/LICENSE",
+          "sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/inline_copy/yaml_27/LICENSE",
+          "sha256": "bfcb6a7dfbfd30e0ccc8bb34ab712bd1568586ad8c5b078ccae443b04e79749e"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/inline_copy/yaml_35/LICENSE",
+          "sha256": "bfcb6a7dfbfd30e0ccc8bb34ab712bd1568586ad8c5b078ccae443b04e79749e"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/inline_copy/zlib/LICENSE",
+          "sha256": "845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/inline_copy/zstd/LICENSE.txt",
+          "sha256": "2c1a7fa704df8f3a606f6fc010b8b5aaebf403f3aeec339a12048f1ba7331a0b"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/inline_copy/lib/scons-4.3.0/SCons/Action.py",
+          "sha256": "15e10a21f29e30bc335377208798c4bb2136fd221e4407dd97e20a1efd3c5ef5"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/inline_copy/lib/scons-3.1.2/SCons/Action.py",
+          "sha256": "b662b0dc52da2586d1ace499424489aebd8e975406b145f60c0c183508100d0f"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/inline_copy/lib/scons-2.3.2/SCons/Action.py",
+          "sha256": "10aab7b4511439b711d16fb6ba1818a09edda1069fe72258ae6675554c15359e"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/inline_copy/stubgen/six.py",
+          "sha256": "1c61d71502a80f642ff34726aa287ac40c1edd8f9239ce2e094f6fded00d00d4"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/include/nuitka/hedley.h",
+          "sha256": "1c7440ec7c0f9310f7581ca7655497c537371ca6832ba7f7e6cacc242f3de1fb"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/include/nuitka/incbin.h",
+          "sha256": "4d171dbf9294a6b20a5f22abe1205816f39515d20a5a6fddc9f765118c6a24c3"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/inline_copy/python_hacl/hacl_312/include/krml/FStar_UInt128_Verified.h",
+          "sha256": "455e94f24a0900deda7e6e36f4714e4253d32cea077f97e23f90c569a717bc48"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/inline_copy/python_hacl/hacl_312/include/krml/FStar_UInt_8_16_32_64.h",
+          "sha256": "65decdb74c24049aa19430462a51219250cfc65d8c162778e42df88b3142fa42"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/inline_copy/python_hacl/hacl_312/include/krml/fstar_uint128_struct_endianness.h",
+          "sha256": "fe57e1bc5ce3224d106e36cb8829b5399c63a68a70b0ccd0c91d82a4565c8869"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/inline_copy/python_hacl/hacl_312/include/krml/internal/target.h",
+          "sha256": "d16a59f37a1d4982626870e370889eb9d332a9ad035661b8062f549fc734d061"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/nuitka/build/inline_copy/python_hacl/hacl_312/include/krml/lowstar_endianness.h",
+          "sha256": "3734c7942bec9a434e16df069fa45bdcb84b130f14417bc5f7bfe8546272d9f5"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/supplemental/astunparse-LICENSE",
+          "sha256": "92fc0e4f4fa9460558eedf3412b988d433a2dcbb3a9c45402a145a4fab8a6ac6"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/supplemental/tqdm-LICENCE",
+          "sha256": "dc33252e829015e3b150086fb9b3a40f6ad6fb32c2f4610ce812fa677d35986a"
+        },
+        {
+          "path": "licenses/packages/setuptools/80.9.0/setuptools-80.9.0.dist-info/licenses/LICENSE",
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741"
+        },
+        {
+          "path": "licenses/python-tk/CPython-3.11.0-LICENSE.txt",
+          "sha256": "f03e17cd594c2085f66a454e695c7ebe5b4d3c0eff534f4f194abc2fd164621b"
+        },
+        {
+          "path": "licenses/packager/nuitka/2.7.12/supplemental/MPL-2.0.txt",
+          "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+        }
+      ],
+      "binary_hashes": {},
+      "obligations": "Preserve Apache-2.0, MIT, BSD, PSF, Zlib, CC0, Unlicense and MPL notices. Vendored tqdm MPL sources remain available in the checksum-pinned Nuitka source archive; build-only modules are excluded from the app. Preserve runtime-template notices in the distribution. No NoteForge source disclosure; no trademarks granted.",
+      "bundled_components": {
+        "appdirs": "MIT",
+        "atomicwrites": "MIT",
+        "clcache": "BSD-3-Clause",
+        "colorama": "BSD-3-Clause",
+        "glob2": "BSD-2-Clause",
+        "jinja2": "BSD-3-Clause",
+        "markupsafe": "BSD-3-Clause",
+        "pefile": "MIT",
+        "python_hacl": "Apache-2.0 AND MIT",
+        "yaml": "MIT",
+        "zlib": "Zlib",
+        "zstd": "BSD-3-Clause",
+        "SCons": "MIT",
+        "pkg_resources": "MIT",
+        "tqdm": "MPL-2.0 AND MIT",
+        "stubgen/astunparse": "BSD-3-Clause AND PSF-2.0",
+        "stubgen/six": "MIT",
+        "hedley": "CC0-1.0",
+        "incbin": "Unlicense",
+        "CPython-derived helpers": "PSF-2.0"
+      },
+      "status": "approved",
+      "scope": "packager",
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false
+    },
+    {
+      "name": "ordered-set",
+      "version": "4.1.0",
+      "license": "MIT",
+      "source": "https://pypi.org/project/ordered-set/4.1.0/",
+      "evidence": [
+        "https://pypi.org/project/ordered-set/4.1.0/"
+      ],
+      "artifacts": [
+        {
+          "filename": "ordered_set-4.1.0-py3-none-any.whl",
+          "sha256": "046e1132c71fcf3330438a539928932caf51ddbc582496833e23de611de14562",
+          "url": "https://files.pythonhosted.org/packages/33/55/af02708f230eb77084a299d7b08175cff006dea4f2721074b92cdb0296c0/ordered_set-4.1.0-py3-none-any.whl"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packager/ordered-set/4.1.0/MIT-LICENSE",
+          "sha256": "0cf8f55f36dc1306b3fe89bf29e29a0c742f279f038d149244319e593ab16ca4"
+        }
+      ],
+      "binary_hashes": {},
+      "obligations": "Build-only. Preserve original MIT/BSD notices. Zstandard uses its BSD option, not its alternative GPL option. No fees or NoteForge source disclosure.",
+      "status": "approved",
+      "scope": "packager",
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false
+    },
+    {
+      "name": "zstandard",
+      "version": "0.23.0",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/indygreg/python-zstandard",
+      "evidence": [
+        "https://pypi.org/project/zstandard/0.23.0/"
+      ],
+      "artifacts": [
+        {
+          "filename": "zstandard-0.23.0-cp311-cp311-win_amd64.whl",
+          "sha256": "62136da96a973bd2557f06ddd4e8e807f9e13cbb0bfb9cc06cfe6d98ea90dfe0",
+          "url": "https://files.pythonhosted.org/packages/be/a2/4272175d47c623ff78196f3c10e9dc7045c1b9caf3735bf041e65271eca4/zstandard-0.23.0-cp311-cp311-win_amd64.whl"
+        }
+      ],
+      "notices": [
+        {
+          "path": "licenses/packager/zstandard/0.23.0/zstandard-0.23.0.dist-info/LICENSE",
+          "sha256": "c15b28f8866500bd3d607c739e87710aa5c47627aa30a0573948414564ff1da2"
+        },
+        {
+          "path": "licenses/packager/zstandard/0.23.0/ZSTD-BSD-LICENSE",
+          "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+        }
+      ],
+      "binary_hashes": {
+        "zstandard/_cffi.cp311-win_amd64.pyd": "3ed00bb5876eafa617bebb213d2bc887b5637c53c4a849fcc2366084bf056787",
+        "zstandard/backend_c.cp311-win_amd64.pyd": "6ab611c4a24406d9d97f09d49d50142ab2734b69a2b0d9ea6489e4af90c4a2a4"
+      },
+      "obligations": "Build-only. Preserve original MIT/BSD notices. Zstandard uses its BSD option, not its alternative GPL option. No fees or NoteForge source disclosure.",
+      "status": "approved",
+      "scope": "packager",
+      "commercial_use": true,
+      "redistribution": true,
+      "modification": true,
+      "noteforge_source_disclosure": false,
+      "fees_required": false
     }
   ],
   "models": [

@@ -1,0 +1,54 @@
+"""Build a development candidate with audited Nuitka/MSVC; never publish a release."""
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    if sys.platform != "win32":
+        raise SystemExit("Windows x64 and MSVC are required")
+    subprocess.run([sys.executable, "scripts/check_licenses.py", "--installed", "--build"],
+                   cwd=ROOT, check=True)
+    output = ROOT / "dist/candidate"
+    output.mkdir(parents=True, exist_ok=True)
+    if (output / "main.dist").exists():
+        raise SystemExit("Candidate directory exists; choose a fresh checkout for a new build")
+    environment = os.environ.copy()
+    environment["PYTHONPATH"] = str(ROOT / "src")
+    arguments = [
+        sys.executable, "-m", "nuitka", "--standalone", "--msvc=latest", "--lto=no",
+        "--enable-plugin=tk-inter", "--disable-cache=ccache",
+        "--experimental=force-dependencies-pefile", "--windows-console-mode=attach",
+        "--output-filename=NoteForge.exe", f"--output-dir={output}",
+        f"--report={output / 'compilation-report.xml'}", "--report-diffable",
+        "--company-name=Bred Studio", "--product-name=NoteForge",
+        "--file-version=0.1.0.1", "--product-version=0.1.0.1",
+        "--file-description=NoteForge Alpha development candidate",
+        "--nofollow-import-to=pytest,ruff,pip,setuptools,meson,mesonpy,Cython,nuitka,"
+        "ordered_set,zstandard,sympy,onnxruntime.tools,onnxruntime.quantization",
+        "--noinclude-unittest-mode=nofollow", "--jobs=4", str(ROOT / "main.py"),
+    ]
+    # EOF denies every download prompt. pefile and disabled compiler caches avoid
+    # fetching Dependency Walker, MinGW or ccache, including on unattended runners.
+    subprocess.run(arguments, stdin=subprocess.DEVNULL, env=environment, cwd=ROOT, check=True)
+    package = output / "main.dist"
+    if not (package / "NoteForge.exe").is_file():
+        raise SystemExit("NoteForge.exe is missing")
+    for name in ("license_manifest.json", "model_approvals.json", "THIRD_PARTY_LICENSES.md",
+                 "LICENSE_AUDIT.md", "WORK_REPORT_RU.md"):
+        shutil.copyfile(ROOT / name, package / name)
+    shutil.copytree(ROOT / "licenses", package / "licenses")
+    files = sorted(path.relative_to(package).as_posix() for path in package.rglob("*")
+                   if path.is_file())
+    (output / "file-list.json").write_text(json.dumps(files, indent=2), encoding="utf-8")
+    print(package)
+
+
+if __name__ == "__main__":
+    main()

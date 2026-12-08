@@ -44,6 +44,10 @@ def parser():
                          default=model_directory("spleeter-4stems-onnx"))
     analyze.add_argument("--cache-directory", type=Path)
     commands.add_parser("gui", help="Открыть русский интерфейс студии")
+    probe = commands.add_parser("self-test", help="Проверить CPU, экспорт и GUI без сети")
+    probe.add_argument("--output", type=Path, required=True)
+    probe.add_argument("--model", type=Path, default=model_directory() / "oaf_drums.onnx")
+    probe.add_argument("--separator-directory", type=Path)
     return result
 
 
@@ -58,6 +62,12 @@ def main(argv=None):
         return run()
     args = parser().parse_args(arguments)
     try:
+        if args.command == "self-test":
+            from noteforge.selftest import run
+
+            print(json.dumps(run(args.output, args.model, args.separator_directory),
+                             ensure_ascii=False, indent=2))
+            return 0
         if args.command == "models":
             if args.action == "info":
                 entry = approved_model(model_id=args.name)

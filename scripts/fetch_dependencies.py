@@ -1,5 +1,6 @@
 """Download only audited Windows wheels; all content is verified before installation."""
 
+import argparse
 import hashlib
 import json
 import tempfile
@@ -18,15 +19,20 @@ def sha256_file(path):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--build", action="store_true")
+    args = parser.parse_args()
     manifest = json.loads((ROOT / "license_manifest.json").read_text(encoding="utf-8"))
     target = ROOT / ".tools" / "audited-wheels"
     target.mkdir(parents=True, exist_ok=True)
     for package in manifest["packages"]:
+        if package.get("scope") == "packager" and not args.build:
+            continue
         if package["status"] != "approved":
             raise SystemExit(f"Unapproved dependency: {package['name']}")
         for artifact in package["artifacts"]:
             name = artifact["filename"]
-            if Path(name).name != name or not name.endswith(".whl"):
+            if Path(name).name != name or not name.endswith((".whl", ".tar.gz")):
                 raise SystemExit("Unsafe artifact filename")
             path = target / name
             if path.exists():

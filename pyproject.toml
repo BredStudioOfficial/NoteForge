@@ -19,6 +19,7 @@ noteforge = "noteforge.main:main"
 
 [project.optional-dependencies]
 dev = ["pytest==8.3.5", "ruff==0.11.13"]
+build = ["Nuitka==2.7.12", "ordered-set==4.1.0", "zstandard==0.23.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -29,6 +30,7 @@ testpaths = ["tests"]
 [tool.ruff]
 target-version = "py311"
 line-length = 100
+extend-exclude = ["licenses"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]

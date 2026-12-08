@@ -65,4 +65,12 @@ PDF создаётся отдельным установленным MuseScore 4
 готовности: без реальных экспортных и упакованных проверок публикация запрещена.
 Правила публикации: [docs/RELEASING.md](docs/RELEASING.md).
 
+Инструменты упаковки устанавливаются отдельно после обычной установки среды:
+`python scripts/fetch_dependencies.py --build`, затем `python -m pip install
+--no-index --find-links .tools/audited-wheels --no-build-isolation --require-hashes
+-r requirements-build-windows.txt`. Проверка — `python scripts/check_licenses.py
+--installed --build`. Windows build создаёт внутренний кандидат через Nuitka/MSVC,
+отдельно проверяет EXE и хранит артефакт в Actions. Статус допуска и ограничения:
+[docs/PACKAGING_AUDIT_RU.md](docs/PACKAGING_AUDIT_RU.md).
+
 Открытая лицензия для NoteForge не предоставлена. Права принадлежат Bred Studio.

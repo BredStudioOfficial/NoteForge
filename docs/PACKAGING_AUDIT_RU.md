@@ -1,8 +1,9 @@
 # Проверка упаковщика — 8 декабря 2026
 
-Статус: упаковщик НЕ установлен и НЕ допущен; EXE не создан. Текущий барьер
-готовности остаётся закрытым. Запуск PyInstaller в build.ps1 — недостижимый
-старый шаблон; заменить после полного аудита выбранного инструмента.
+Статус: Nuitka 2.7.12 и его две закреплённые зависимости допущены как инструменты
+сборки и установлены. Аудит установленного окружения прошёл: 25 пакетов / 2 модели.
+Права на содержимое итогового Windows-каталога проверяются отдельно; барьер релиза
+остаётся закрытым. Старый шаблон PyInstaller заменён сборкой Nuitka/MSVC.
 
 Проверен исходный архив Nuitka 2.7.12 из PyPI:
 SHA-256 `ee28e5699005904e83250ad1b3192cf2c5b46bebbf4ae12f6fc5efa4a0368c16`.
@@ -35,3 +36,35 @@ freeze-core; у него есть cabarchive LGPL. cx_Freeze 8.4.0 также з
 добавить hash-lock и CI-контроль, затем собрать standalone и выполнить реальный
 offline smoke test вне установленного Python. Только после этого portable ZIP,
 SHA-256, проверка установщика и решение о предварительном релизе.
+
+
+## Завершённый допуск инструментов — 10:30
+
+- Nuitka 2.7.12: Apache-2.0, sdist SHA-256 выше. Все оригинальные LICENSE из архива,
+  встроенные уведомления SCons/six/Hedley/incbin/HACL и дополнительные полные лицензии
+  сохранены в licenses/packager/nuitka/2.7.12. pkg_resources — MIT Setuptools;
+  astunparse — BSD-3-Clause/PSF; CPython helpers — PSF; Hedley — CC0; incbin — Unlicense.
+- Вложенный tqdm — MPL-2.0/MIT (не только MIT). Это инструмент сборки, не модуль
+  приложения. Полная MPL-2.0 и уведомления сохранены, исходный snapshot доступен
+  в закреплённом sdist Nuitka; его код не изменяется NoteForge. MPL ограничена
+  соответствующими файлами и не требует раскрытия собственных файлов NoteForge.
+- ordered-set 4.1.0: MIT, полный MIT-LICENSE из соответствующего sdist (wheel сам
+  его не содержит, поэтому уведомление дополнено явно).
+- zstandard 0.23.0: BSD-3-Clause, сохранены лицензии Python binding и встроенного
+  Zstd. Для Zstd выбрана BSD-опция, альтернативная GPL-опция не используется.
+
+Точные hashes исходного архива/wheels/бинарного расширения/notices находятся в
+license_manifest.json и requirements-build-windows.txt. Эти зависимости отделены
+от обычной установки среды: fetch_dependencies.py --build, pip с --no-index,
+--no-build-isolation, --require-hashes. Ни MinGW, ни Dependency Walker, ни ccache
+не загружаются: --msvc=latest, --disable-cache=ccache,
+--experimental=force-dependencies-pefile и закрытый stdin компилятора.
+
+Nuitka без автоматически обновляемых зависимостей установлен локально из
+проверенного sdist, два wheel также hash-проверены. 9 тестов лицензионного барьера
+успешны; отдельный тест проверяет ресурсы Nuitka вне checkout. Self-test из исходников
+реально проверил CPU OAF, четыре Spleeter-графа, MIDI/MusicXML, SQLite и Tk.
+Это ещё не проверка EXE: выполняется Windows Actions-сборка и отдельный запуск EXE
+из временной директории с удалёнными PYTHONPATH/PYTHONHOME/venv/Tcl-путями и PATH,
+содержащим только System32. Python socket/DNS/urllib обращения во время self-test
+запрещены audit hook; ORT telemetry выключена. Это не сетевой firewall для native DLL.

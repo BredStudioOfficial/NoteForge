@@ -25,7 +25,7 @@ def main():
         "tests/test_musicxml_export.py",
         "tests/test_packaged_app.py",
         "scripts/smoke_package.py",
-        "NoteForge.spec",
+        "scripts/build_package.py",
     ):
         if not Path(name).is_file():
             missing.append(name)

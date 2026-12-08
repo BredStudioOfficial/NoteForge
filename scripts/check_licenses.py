@@ -25,6 +25,7 @@ ALLOWED = {
     "MIT AND Apache-2.0",
     "PSF-2.0",
     "TCL",
+    "Apache-2.0 AND LicenseRef-Nuitka-Bundled",
 }
 FORBIDDEN_NAMES = {"adtof", "adtof-pytorch", "demucs", "htdemucs", "soundfile", "libsndfile"}
 
@@ -59,6 +60,16 @@ def validate_manifest(root=ROOT):
             raise ValueError(f"Incompatible obligations: {name}")
         if not entry.get("source") or not entry.get("evidence") or not entry.get("notices"):
             raise ValueError(f"Missing license evidence: {name}")
+        if "bundled_components" in entry:
+            allowed = ALLOWED | {
+                "Zlib", "Unlicense", "Apache-2.0 AND MIT", "MPL-2.0 AND MIT",
+                "BSD-3-Clause AND PSF-2.0",
+            }
+            components = entry["bundled_components"]
+            if not isinstance(components, dict) or not components or any(
+                license_id not in allowed for license_id in components.values()
+            ):
+                raise ValueError(f"Unknown bundled license: {name}")
         for notice in entry["notices"]:
             path = (root / notice["path"]).resolve()
             if not path.is_relative_to(root.resolve()) or not path.is_file():
@@ -109,17 +120,24 @@ def validate_manifest(root=ROOT):
     return manifest, packages
 
 
-def validate_project(packages, installed=False, root=ROOT):
+def validate_project(packages, installed=False, root=ROOT, build=False):
     project = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
     roots = project["project"]["dependencies"] + project["project"]["optional-dependencies"]["dev"]
     roots += project["build-system"]["requires"]
-    for item in roots:
+    build_roots = project["project"]["optional-dependencies"].get("build", [])
+    validation_roots = roots + build_roots
+    if build:
+        roots += build_roots
+    for item in validation_roots:
         match = re.fullmatch(r"([A-Za-z0-9_.-]+)==([A-Za-z0-9.+-]+)", item)
         if not match or canonical(match[1]) not in packages:
             raise ValueError(f"Unreviewed or unpinned dependency: {item}")
         if packages[canonical(match[1])]["version"] != match[2]:
             raise ValueError(f"Version changed without review: {item}")
     lock = (root / "requirements-lock-windows.txt").read_text(encoding="utf-8")
+    build_lock = root / "requirements-build-windows.txt"
+    if project["project"]["optional-dependencies"].get("build"):
+        lock += "\n" + build_lock.read_text(encoding="utf-8")
     lock_entries = {}
     for line in lock.splitlines():
         if not line or line.startswith("#"):
@@ -136,7 +154,7 @@ def validate_project(packages, installed=False, root=ROOT):
         if not hashes or hashes != expected:
             raise ValueError(f"Unreviewed artifact hash: {name}")
         lock_entries[name] = entry
-    for item in roots:
+    for item in validation_roots:
         if canonical(item.split("==")[0]) not in lock_entries:
             raise ValueError(f"Missing locked root: {item}")
     # Discover unreviewed third-party imports as well as declared dependencies.
@@ -204,10 +222,11 @@ def validate_project(packages, installed=False, root=ROOT):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--installed", action="store_true")
+    parser.add_argument("--build", action="store_true")
     args = parser.parse_args()
     try:
         manifest, packages = validate_manifest()
-        validate_project(packages, args.installed)
+        validate_project(packages, args.installed, build=args.build)
     except (ValueError, KeyError, OSError, metadata.PackageNotFoundError) as error:
         raise SystemExit(f"License audit blocked: {error}") from error
     print(f"License audit passed: {len(packages)} packages, {len(manifest['models'])} models")

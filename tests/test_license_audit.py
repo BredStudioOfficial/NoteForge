@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 @pytest.fixture
 def audit_copy(tmp_path):
     for name in ("license_manifest.json", "model_approvals.json", "pyproject.toml",
-                 "requirements-lock-windows.txt"):
+                 "requirements-lock-windows.txt", "requirements-build-windows.txt"):
         shutil.copyfile(ROOT / name, tmp_path / name)
     # The Windows sandbox's temporary root is long; use short fixture paths.
     manifest_path = tmp_path / "license_manifest.json"
@@ -73,3 +73,19 @@ def test_unreviewed_dependency_cannot_be_added(audit_copy):
 def test_manifest_and_pins_are_consistent():
     _, packages = validate_manifest(ROOT)
     validate_project(packages, root=ROOT)
+
+
+def test_unapproved_packager_version_blocks_even_without_install(audit_copy):
+    _, packages = validate_manifest(audit_copy)
+    path = audit_copy / "pyproject.toml"
+    path.write_text(path.read_text().replace("Nuitka==2.7.12", "Nuitka==4.4.1"))
+    with pytest.raises(ValueError, match="Version changed"):
+        validate_project(packages, root=audit_copy)
+
+
+def test_unknown_bundled_packager_license_blocks(audit_copy):
+    modify_manifest(audit_copy, lambda d: next(
+        p for p in d["packages"] if p["name"] == "Nuitka"
+    )["bundled_components"].update(tqdm="UNKNOWN"))
+    with pytest.raises(ValueError, match="Unknown bundled"):
+        validate_manifest(audit_copy)
