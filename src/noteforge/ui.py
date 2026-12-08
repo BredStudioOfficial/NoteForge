@@ -427,7 +427,10 @@ class Studio(tk.Tk):
             messagebox.showerror("Проверьте параметры", str(error))
 
     def load_result(self, report, output, source_path=None):
+        self.player.close()
         self.report, self.output = report, Path(output)
+        seconds = int(report["duration_seconds"])
+        self.position_label.configure(text=f"0:00 / {seconds // 60}:{seconds % 60:02}")
         self.analysis_source = str(source_path) if source_path is not None else self.source.get()
         self.source.set(self.analysis_source)
         self.original = [DrumEvent(**event) for event in report["original_events"]]

@@ -10,13 +10,13 @@ from pathlib import Path
 from noteforge import __version__
 
 
-def main():
+def main(readiness_path="release-readiness.json"):
     audit = subprocess.run(
         [sys.executable, "scripts/check_licenses.py", "--installed"], check=False,
     )
     if audit.returncode:
         raise SystemExit("Release blocked: commercial license audit failed")
-    readiness = json.loads(Path("release-readiness.json").read_text(encoding="utf-8"))
+    readiness = json.loads(Path(readiness_path).read_text(encoding="utf-8"))
     required = ("prototype_verified", "redistribution_audited", "windows_package_verified")
     missing = [key for key in required if readiness.get(key) is not True]
     for name in (

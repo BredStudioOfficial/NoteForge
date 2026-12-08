@@ -65,7 +65,10 @@ def test_editor_undo_and_project_roundtrip_preserve_originals(
     monkeypatch.setattr(filedialog, "askopenfilename", lambda **_kwargs: str(project))
     studio.offset.set("0")
     studio.subdivision.set("8")
+    studio.player.path = tmp_path / "previous-project.wav"
     studio.open_project()
+    assert studio.player.path is None
+    assert studio.position_label.cget("text") == "0:00 / 0:04"
     assert studio.offset.get() == "0.125"
     assert studio.subdivision.get() == subdivision
     assert studio._quantized() == restored.quantized_events

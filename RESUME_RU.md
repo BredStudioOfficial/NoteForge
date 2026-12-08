@@ -62,3 +62,9 @@ noncommercial моделей. Запуск из исходников: .venv/Scri
 Многостраничный fixture: .tools/native-review/own-long-score.nforge (1024 своих
 события, без аудио); открыть через GUI EXE и экспортировать для визуальной проверки.
 Окно EXE 3883397 запущено, .tools/native-userdata-3883397 отдельный appdata.
+
+15:23: многостраничный PDF через EXE проверен (4 стр., SHA в acceptance doc).
+Новая локальная правка: load_result закрывает прошлую дорожку/сбрасывает таймер;
+release-gate тест использует собственный false-fixture вместо предположения, что
+боевой readiness всегда false. 8 targeted tests прошли, Ruff чист. Требуется
+commit/push/CI, затем дождаться build f301129 (48048580990), допуск/интеграция/тег.
