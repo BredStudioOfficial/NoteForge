@@ -18,8 +18,8 @@ htmlcov/
 Thumbs.db
 Desktop.ini
 # Builds and user data
-build/
-dist/
+/build/
+/dist/
 reports/
 *.log
 *.db
