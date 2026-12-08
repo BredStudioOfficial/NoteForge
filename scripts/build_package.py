@@ -45,8 +45,9 @@ def main():
     if not (package / "NoteForge.exe").is_file():
         raise SystemExit("NoteForge.exe is missing")
     for name in ("license_manifest.json", "model_approvals.json", "THIRD_PARTY_LICENSES.md",
-                 "LICENSE_AUDIT.md", "WORK_REPORT_RU.md"):
+                 "LICENSE_AUDIT.md", "WORK_REPORT_RU.md", "README.md"):
         shutil.copyfile(ROOT / name, package / name)
+    shutil.copyfile(ROOT / "docs/PORTABLE_RU.md", package / "PORTABLE_RU.md")
     shutil.copytree(ROOT / "licenses", package / "licenses")
     shutil.copytree(ROOT / "assets", package / "assets")
     files = sorted(path.relative_to(package).as_posix() for path in package.rglob("*")

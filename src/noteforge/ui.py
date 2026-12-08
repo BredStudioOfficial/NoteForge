@@ -583,6 +583,8 @@ class Studio(tk.Tk):
         self.player_action(action)
 
     def export(self, kind):
+        if kind == "pdf" and self.worker and self.worker.is_alive():
+            return messagebox.showinfo("Обработка", "Дождитесь завершения текущей операции.")
         if self.report is None:
             return messagebox.showinfo("Экспорт", "Сначала распознайте аудио или откройте проект.")
         extension = {"midi": ".mid", "xml": ".musicxml", "pdf": ".pdf"}[kind]
@@ -604,8 +606,9 @@ class Studio(tk.Tk):
                 temporary = data_root() / "preview.musicxml"
                 temporary.parent.mkdir(parents=True, exist_ok=True)
                 export_musicxml(events, temporary, grid, duration)
+                musescore = self.settings["musescore"]
                 self._run(
-                    lambda: render_pdf(temporary, path, self.settings["musescore"], self.token),
+                    lambda: render_pdf(temporary, path, musescore, self.token),
                     lambda value: os.startfile(value),
                 )
                 return

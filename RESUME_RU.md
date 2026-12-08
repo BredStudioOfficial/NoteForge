@@ -54,3 +54,11 @@ Native PDF через кнопку и повторное открытие чер
 self-test fixtures, diagnostics прошлых Actions. Они не входят в Git/дистрибутив.
 Публичного канала обновлений и встроенных GitHub-токенов нет. Никаких запрещённых
 noncommercial моделей. Запуск из исходников: .venv/Scripts/python main.py.
+
+Продолжение 15:20: ca7348b push/CI успешен (48047352396), build 48047352438
+выполняется. Native GUI reopening проекта и одноcтраничный PDF теперь проверены.
+Текущая правка — повторный PDF-export busy guard + snapshot пути MuseScore,
+документация Portable и tag build.ps1 без Candidate. 6 GUI-тестов/Ruff/audit прошли.
+Многостраничный fixture: .tools/native-review/own-long-score.nforge (1024 своих
+события, без аудио); открыть через GUI EXE и экспортировать для визуальной проверки.
+Окно EXE 3883397 запущено, .tools/native-userdata-3883397 отдельный appdata.

@@ -59,7 +59,11 @@ jobs:
           }
           if ($LASTEXITCODE -ne 0) { throw 'MSVC activation failed' }
           Get-Command cl | Select-Object Source
-          ./scripts/build.ps1 -Candidate
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            ./scripts/build.ps1
+          } else {
+            ./scripts/build.ps1 -Candidate
+          }
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ github.ref_type == 'tag' && 'windows-release' || 'windows-candidate' }}

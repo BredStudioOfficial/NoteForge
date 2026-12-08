@@ -142,3 +142,35 @@ def test_cancel_after_real_inference_progress_keeps_no_partial_result(studio, tm
     assert studio.status.get() == "Обработка отменена"
     assert studio.report is None
     assert list((tmp_path / "appdata/results").iterdir()) == []
+
+
+def test_repeated_pdf_export_keeps_running_renderer_input(studio, tmp_path, monkeypatch):
+    import threading
+
+    from noteforge.models import data_root
+
+    preview = data_root() / "preview.musicxml"
+    preview.parent.mkdir(parents=True, exist_ok=True)
+    preview.write_text("renderer input", encoding="utf-8")
+    entered, finish = threading.Event(), threading.Event()
+
+    def render():
+        entered.set()
+        finish.wait(timeout=5)
+        return preview.read_text(encoding="utf-8")
+
+    notices = []
+    monkeypatch.setattr(messagebox, "showinfo", lambda *args: notices.append(args))
+    monkeypatch.setattr(filedialog, "asksaveasfilename", lambda **kwargs: pytest.fail(
+        "A second export must not open a dialog or rewrite the renderer input"
+    ))
+    studio._run(render, lambda _: None)
+    assert entered.wait(timeout=5)
+    try:
+        studio.export("pdf")
+        assert notices
+        assert preview.read_text(encoding="utf-8") == "renderer input"
+    finally:
+        finish.set()
+        studio.worker.join(timeout=5)
+        studio.update()
