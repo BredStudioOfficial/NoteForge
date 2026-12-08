@@ -19,7 +19,10 @@ Get-FileHash .\NoteForge_0.1.0-alpha.1_Portable.zip -Algorithm SHA256
 3. Для PDF укажите в настройках отдельный MuseScore Studio 4.7.8. Допускается только
    проверенный MuseScore4.exe с SHA-256
    `287996d780d8707de3a85d4184618250ca989356272083cb0bb20a442c7234b7`.
-   Другая сборка будет отклонена. Подробности и источник — license_manifest.json,
+   Другая сборка будет отклонена. Использована официальная portable-сборка
+   `MuseScore-Studio-4.7.8.261202124-x86_64.paf.exe` из
+   https://github.com/musescore/MuseScore/releases/tag/v4.7.8.
+   Подробности и источник — license_manifest.json,
    external_programs. MuseScore не включён в ZIP. MIDI и MusicXML доступны без него.
 
 После установки моделей и внешних программ анализ выполняется локально на CPU,
