@@ -36,7 +36,16 @@ jobs:
         run: |
           set -euo pipefail
           version="${RELEASE_TAG#v}"
-          test -f "release/NoteForge_${version}_Portable.zip"
+          if [ "$version" = '0.1.0-alpha.1' ]; then
+            test -f "release/NoteForge_${version}_Portable.zip"
+          else
+            test -f "release/NoteForge_${version}_Setup.exe"
+            test -f release/INSTALLER_TEST_REPORT.json
+            if find release -maxdepth 1 -name '*.zip' | grep -q .; then
+              echo 'Alpha 2 release must not include internal or portable ZIP files.'
+              exit 1
+            fi
+          fi
           test -f release/WORK_REPORT_RU.md
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             echo 'Release already exists; review it manually before retrying.'

@@ -87,4 +87,6 @@ jobs:
             dist/candidate/package-inventory.json
             dist/candidate/smoke.json
             reports/package-tests.xml
+            dist/candidate/*_InternalCandidate.zip
+            reports/installer-payload.json
           if-no-files-found: warn

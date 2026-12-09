@@ -1,3 +1,33 @@
+# Alpha 2: NSIS Setup candidate — 9 декабря 2026, 11:15
+
+Подготовлены installer/NoteForge.nsi и scripts/build_installer.py. NSIS3.13
+Unicode/zlib, оригинальные licenses и hashes зарегистрированы. Компиляция с
+искусственным неработающим payload прошла без warnings: это ТОЛЬКО syntax/stub
+проверка, не рабочая установка. Нативного нового payload пока нет.
+
+Per-user, Win10/11x64, disk check, staged prepare-runtime, отдельные папки версий,
+повторный health check из конечного пути до ярлыков/registry, optional desktop,
+Start menu/uninstall. App marker просит закрыть приложение без принудительного
+завершения. Uninstall по точным Unicode-спискам, только пустые RMDir, data_root
+и неизвестные пользовательские файлы не удаляются. Реальные сценарии ещё нужны.
+
+9 installer/package/release-gate tests passed, Ruff чистый. Legacy6 UI tests
+прошли отдельно. Объединённый процесс снова воспроизвёл Tcl failure после
+первого root; используется уже проверенная CI изоляция GUI процессов.
+
+Native build48248834258 остановлен на license audit до сборки: Git преобразовал
+CRLF в LF в JSON-индексе MuseScore. Индекс теперь записан каноническими LF,
+его SHA пересчитан; следующий CI/build должен подтвердить исправление.
+
+Alpha2 build теперь создаёт Setup; InternalCandidate ZIP только diagnostics
+Actions, не пользовательский release. Release требует отчёт чистой Windows и
+SHA точного Setup; отсутствующий/чужой SHA/неполные проверки блокируют публикацию.
+Никакие readiness-флаги не выставлены. Alpha1/tag/assets не менялись.
+
+Следом настоящий native build/Setup и функциональные проверки, локальное
+восстановление FFmpeg, independent direct/separated/hybrid comparison,
+окончательный Windows UI review. Чистая Windows по-прежнему отдельный блокер.
+
 # Alpha 2: автоматическая подготовка runtime — 9 декабря 2026, 11:05
 
 CI48247578197 успешен: разделены процессы core/studio и legacy-editor, все

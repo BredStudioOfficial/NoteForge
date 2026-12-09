@@ -134,6 +134,18 @@ def validate_manifest(root=ROOT):
                     for name, checksum in files.items()
                 ):
                     raise ValueError("Invalid managed external file map")
+    for tool in manifest.get("installer_tools", []):
+        if (tool.get("name") != "nsis" or tool.get("version") != "3.13"
+                or tool.get("status") != "approved" or tool.get("license") != "Zlib"
+                or tool.get("compressor") != "zlib" or tool.get("fees_required") is not False
+                or tool.get("noteforge_source_disclosure") is not False
+                or not tool.get("selected_files") or not tool.get("notices")
+                or not tool.get("evidence")):
+            raise ValueError("Unapproved installer toolchain")
+        for notice in tool["notices"]:
+            path = (root / notice["path"]).resolve()
+            if not path.is_relative_to(root.resolve()) or digest(path) != notice["sha256"]:
+                raise ValueError("Changed installer license notice")
     for service in manifest.get("system_services", []):
         if (
             service.get("name") != "windows-pdf-api"

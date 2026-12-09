@@ -34,6 +34,8 @@ def main(readiness_path="release-readiness.json"):
     if readiness.get("installer_verified") is True:
         if not Path("installer/NoteForge.nsi").is_file():
             missing.append("installer/NoteForge.nsi")
+        if not Path("validation/INSTALLER_TEST_REPORT.json").is_file():
+            missing.append("validation/INSTALLER_TEST_REPORT.json")
     metadata = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
     if metadata["project"]["version"] != __version__.replace("-alpha.", "a"):
         missing.append("version mismatch")

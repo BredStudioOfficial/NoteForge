@@ -50,8 +50,12 @@ def main():
     for name in ("license_manifest.json", "model_approvals.json", "THIRD_PARTY_LICENSES.md",
                  "LICENSE_AUDIT.md", "WORK_REPORT_RU.md"):
         shutil.copyfile(ROOT / name, package / name)
-    shutil.copyfile(ROOT / "docs/PORTABLE_RU.md", package / "PORTABLE_RU.md")
-    shutil.copyfile(ROOT / "docs/PORTABLE_RU.md", package / "README.md")
+    guide = "PORTABLE_RU.md" if __version__ == "0.1.0-alpha.1" else "INSTALLATION_RU.md"
+    shutil.copyfile(ROOT / "docs" / guide, package / "README.md")
+    (package / "docs").mkdir()
+    for name in ("MANAGED_RENDERER_AUDIT_RU.md", "FFMPEG_COMPONENT_AUDIT_RU.md",
+                 "PACKAGING_AUDIT_RU.md", "INSTALLER_AUDIT_RU.md"):
+        shutil.copyfile(ROOT / "docs" / name, package / "docs" / name)
     shutil.copytree(ROOT / "licenses", package / "licenses")
     shutil.copytree(ROOT / "assets", package / "assets")
     shutil.copytree(ROOT / "resources", package / "resources")

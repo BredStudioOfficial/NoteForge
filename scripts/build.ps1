@@ -14,17 +14,19 @@ $env:NOTEFORGE_SMOKE_SEPARATOR = (Resolve-Path .tools/model_weights/spleeter).Pa
 Invoke-Python -m pytest tests/test_packaged_app.py --junitxml=reports/package-tests.xml
 $version = (Invoke-Python -c 'from noteforge import __version__; print(__version__)').Trim()
 New-Item -ItemType Directory -Force dist/release | Out-Null
-Compress-Archive -Path "$package/*" -DestinationPath "dist/release/NoteForge_${version}_Portable.zip"
-if (!$Candidate) {
-    $ready = Get-Content release-readiness.json -Raw | ConvertFrom-Json
-    if ($ready.installer_verified -eq $true) {
-        & iscc installer/NoteForge.iss "/DAppVersion=$version" "/Odist/release" "/FNoteForge_${version}_Setup"
-        if ($LASTEXITCODE -ne 0) { throw 'Inno Setup failed' }
-        if (!(Test-Path "dist/release/NoteForge_${version}_Setup.exe")) { throw 'Installer missing' }
-    }
+if ($version -eq '0.1.0-alpha.1') {
+    Compress-Archive -Path "$package/*" -DestinationPath "dist/release/NoteForge_${version}_Portable.zip"
+} else {
+    Invoke-Python scripts/build_installer.py $package --output "dist/release/NoteForge_${version}_Setup.exe"
+    # Keep the raw native package available solely as an internal diagnostic artifact.
+    Compress-Archive -Path "$package/*" -DestinationPath "dist/candidate/NoteForge_${version}_InternalCandidate.zip"
 }
 Copy-Item WORK_REPORT_RU.md dist/release/
 Copy-Item dist/candidate/smoke.json dist/release/PACKAGE_TEST_REPORT.json
+if (!$Candidate -and $version -ne '0.1.0-alpha.1') {
+    Invoke-Python scripts/verify_installer_acceptance.py "dist/release/NoteForge_${version}_Setup.exe" validation/INSTALLER_TEST_REPORT.json
+    Copy-Item validation/INSTALLER_TEST_REPORT.json dist/release/
+}
 $sums = Get-ChildItem dist/release -File | Where-Object Name -ne 'SHA256SUMS.txt' | Sort-Object Name | ForEach-Object {
     "{0}  {1}" -f (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $_.Name
 }

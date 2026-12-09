@@ -86,3 +86,10 @@ MSI и его содержимое не включены в Setup. Исполь�
 MusicXML/PDF-файлы. GPL и ссылка на соответствующие исходники сохраняются рядом
 с компонентом; исходные notices не удаляются. Полный аудит и закреплённые версии:
 docs/MANAGED_RENDERER_AUDIT_RU.md, license_manifest.json.
+
+## Установщик NSIS 3.13
+
+Copyright (C) 1999-2026 Contributors. Штатные Unicode zlib stub, Modern UI 2
+и системные плагины — Zlib/libpng. Полный исходный COPYING и MUI License
+сохранены в licenses/nsis/3.13. BZip2/LZMA-модули в Setup не используются.
+Компилятор применяется только при сборке. Подробнее: docs/INSTALLER_AUDIT_RU.md.

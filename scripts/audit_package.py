@@ -44,12 +44,20 @@ def audit_package(package, manifest, report_path):
     entries += manifest.get("platform_components", []) + manifest.get("external_programs", [])
     entries += manifest.get("system_services", [])
     entries += manifest.get("redistributed_programs", [])
+    entries += manifest.get("installer_tools", [])
     for entry in entries:
         for notice in entry.get("notices", []):
             path = (package / notice["path"]).resolve()
             if (not path.is_relative_to(package) or not path.is_file()
                     or sha256(path) != notice["sha256"]):
                 failures.append(f"Missing or altered package notice: {notice['path']}")
+    for entry in manifest.get("external_programs", []):
+        if "managed_install" in entry:
+            install = entry["managed_install"]
+            index = (package / install["file_map"]).resolve()
+            if (not index.is_relative_to(package) or not index.is_file()
+                    or sha256(index) != install["file_map_sha256"]):
+                failures.append("Missing or altered external component file map")
     for entry in manifest.get("redistributed_programs", []):
         for relative, expected in entry["bundle_files"].items():
             path = (package / "components/ffmpeg" / relative).resolve()
