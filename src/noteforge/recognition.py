@@ -2,6 +2,9 @@
 
 from bisect import bisect_left, bisect_right
 
+DEFAULT_RECOGNITION_PATH = "separated"
+DEFAULT_SELECTION_EVIDENCE = "docs/benchmarks/2026-12-09-alpha2-paths.json"
+
 
 def hybrid_events(direct, separated, tolerance=0.03, minimum_activation=0.8):
     if not 0 < tolerance <= 0.1 or not 0 <= minimum_activation <= 1:

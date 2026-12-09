@@ -1,0 +1,2706 @@
+{
+  "plan_sha256": "1e67dbe715ed5fcd4714d5d8159b7d79b91eb11a79216ba8a4cbb9e6cede318c",
+  "sample_count": 12,
+  "selection_and_policy_frozen_commit": "7c3be07",
+  "default_selected": "separated",
+  "micro_average": {
+    "direct": {
+      "tp": 571,
+      "fp": 102,
+      "fn": 1924,
+      "precision": 0.8484398216939079,
+      "recall": 0.22885771543086172,
+      "f1": 0.36047979797979796,
+      "duration_seconds": 309.3817006802721,
+      "total_seconds": 106.49555810000038,
+      "real_time_factor": 0.3442206111927005
+    },
+    "separated": {
+      "tp": 588,
+      "fp": 92,
+      "fn": 1907,
+      "precision": 0.8647058823529412,
+      "recall": 0.23567134268537074,
+      "f1": 0.3703937007874016,
+      "duration_seconds": 309.3817006802721,
+      "total_seconds": 104.67019760000039,
+      "real_time_factor": 0.3383205838284887
+    },
+    "hybrid": {
+      "tp": 573,
+      "fp": 102,
+      "fn": 1922,
+      "precision": 0.8488888888888889,
+      "recall": 0.22965931863727454,
+      "f1": 0.3615141955835962,
+      "duration_seconds": 309.3817006802721,
+      "total_seconds": 111.23618709999846,
+      "real_time_factor": 0.359543524569847
+    }
+  },
+  "records": [
+    {
+      "sample": "sample01",
+      "mode": "direct",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer8",
+          "session": "drummer8/eval_session",
+          "id": "drummer8/eval_session/7",
+          "style": "pop/groove7",
+          "bpm": "138",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "27.773968253968253",
+          "split": "test",
+          "midi_filename": "drummer8/eval_session/7_pop-groove7_138_beat_4-4_5.midi",
+          "audio_filename": "drummer8/eval_session/7_pop-groove7_138_beat_4-4_5.wav",
+          "kit_name": "Tight Prog"
+        },
+        "sha256": {
+          "sample.wav": "87a7b907c8ee808b0e0f678ce4bd6bf3732908e423ada5cb96ec288402d83e47",
+          "reference.mid": "51be318ac7be91b1201da89900a96f71dcd68da3cc7c298ac35ab6cfb9f2b66e"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "ca7e52a278a6816ef29d51ed74ded146535d267e41f02b6537deb721e4d0ff05",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 39,
+        "fp": 26,
+        "fn": 158,
+        "precision": 0.6,
+        "recall": 0.19796954314720813,
+        "f1": 0.29770992366412213,
+        "mean_absolute_time_error_seconds": 0.04736699871795653,
+        "classes": {
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 125
+          },
+          "kick": {
+            "tp": 19,
+            "fp": 19,
+            "fn": 21
+          },
+          "snare": {
+            "tp": 20,
+            "fp": 7,
+            "fn": 12
+          }
+        }
+      },
+      "duration_seconds": 27.773968253968253,
+      "total_seconds": 6.926231299999927,
+      "inference_seconds": 0.4200823000001037,
+      "fusion": null,
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample01",
+      "mode": "separated",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer8",
+          "session": "drummer8/eval_session",
+          "id": "drummer8/eval_session/7",
+          "style": "pop/groove7",
+          "bpm": "138",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "27.773968253968253",
+          "split": "test",
+          "midi_filename": "drummer8/eval_session/7_pop-groove7_138_beat_4-4_5.midi",
+          "audio_filename": "drummer8/eval_session/7_pop-groove7_138_beat_4-4_5.wav",
+          "kit_name": "Tight Prog"
+        },
+        "sha256": {
+          "sample.wav": "87a7b907c8ee808b0e0f678ce4bd6bf3732908e423ada5cb96ec288402d83e47",
+          "reference.mid": "51be318ac7be91b1201da89900a96f71dcd68da3cc7c298ac35ab6cfb9f2b66e"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "ca7e52a278a6816ef29d51ed74ded146535d267e41f02b6537deb721e4d0ff05",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 35,
+        "fp": 23,
+        "fn": 162,
+        "precision": 0.603448275862069,
+        "recall": 0.17766497461928935,
+        "f1": 0.27450980392156865,
+        "mean_absolute_time_error_seconds": 0.04605272339286492,
+        "classes": {
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 125
+          },
+          "kick": {
+            "tp": 16,
+            "fp": 17,
+            "fn": 24
+          },
+          "snare": {
+            "tp": 19,
+            "fp": 6,
+            "fn": 13
+          }
+        }
+      },
+      "duration_seconds": 27.773968253968253,
+      "total_seconds": 7.8250489000001835,
+      "inference_seconds": 0.4510750999997981,
+      "fusion": null,
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample01",
+      "mode": "hybrid",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer8",
+          "session": "drummer8/eval_session",
+          "id": "drummer8/eval_session/7",
+          "style": "pop/groove7",
+          "bpm": "138",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "27.773968253968253",
+          "split": "test",
+          "midi_filename": "drummer8/eval_session/7_pop-groove7_138_beat_4-4_5.midi",
+          "audio_filename": "drummer8/eval_session/7_pop-groove7_138_beat_4-4_5.wav",
+          "kit_name": "Tight Prog"
+        },
+        "sha256": {
+          "sample.wav": "87a7b907c8ee808b0e0f678ce4bd6bf3732908e423ada5cb96ec288402d83e47",
+          "reference.mid": "51be318ac7be91b1201da89900a96f71dcd68da3cc7c298ac35ab6cfb9f2b66e"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "ca7e52a278a6816ef29d51ed74ded146535d267e41f02b6537deb721e4d0ff05",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 39,
+        "fp": 26,
+        "fn": 158,
+        "precision": 0.6,
+        "recall": 0.19796954314720813,
+        "f1": 0.29770992366412213,
+        "mean_absolute_time_error_seconds": 0.04736699871795653,
+        "classes": {
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 125
+          },
+          "kick": {
+            "tp": 19,
+            "fp": 19,
+            "fn": 21
+          },
+          "snare": {
+            "tp": 20,
+            "fp": 7,
+            "fn": 12
+          }
+        }
+      },
+      "duration_seconds": 27.773968253968253,
+      "total_seconds": 8.186739799999486,
+      "inference_seconds": 0.8126998000007006,
+      "fusion": {
+        "policy": "retain-direct-add-separated-high-activation-without-nearby-conflict",
+        "matching_seconds": 0.03,
+        "minimum_addition_activation": 0.8,
+        "direct_count": 65,
+        "separated_count": 58,
+        "added": 0,
+        "duplicate_candidates": 56,
+        "ambiguous_class_candidates": 0,
+        "weak_candidates": 2
+      },
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample02",
+      "mode": "direct",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer7",
+          "session": "drummer7/session2",
+          "id": "drummer7/session2/53",
+          "style": "rock",
+          "bpm": "135",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "28.625396825396827",
+          "split": "test",
+          "midi_filename": "drummer7/session2/53_rock_135_beat_4-4_2.midi",
+          "audio_filename": "drummer7/session2/53_rock_135_beat_4-4_2.wav",
+          "kit_name": "Fat Rock (Power Toms)"
+        },
+        "sha256": {
+          "sample.wav": "1970b32dece96bbf415c1c62d1186d4ea4650ed52df354459d0d65b01a4ae818",
+          "reference.mid": "ddf98d219ee2370bb162c689737836723b21df476a74e6c672fd74ed8748f40f"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "f69a4ce0b064105dd96535a5990719af0d7f973066200cb4af072c447a23335b",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 125,
+        "fp": 0,
+        "fn": 158,
+        "precision": 1.0,
+        "recall": 0.4416961130742049,
+        "f1": 0.6127450980392156,
+        "mean_absolute_time_error_seconds": 0.005005093600009935,
+        "classes": {
+          "crash": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 13
+          },
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 30
+          },
+          "kick": {
+            "tp": 53,
+            "fp": 0,
+            "fn": 25
+          },
+          "ride": {
+            "tp": 17,
+            "fp": 0,
+            "fn": 50
+          },
+          "ride_bell_cowbell": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 4
+          },
+          "snare": {
+            "tp": 48,
+            "fp": 0,
+            "fn": 35
+          },
+          "tom": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 1
+          }
+        }
+      },
+      "duration_seconds": 28.625396825396827,
+      "total_seconds": 7.660787800000435,
+      "inference_seconds": 0.41868479999993724,
+      "fusion": null,
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample02",
+      "mode": "separated",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer7",
+          "session": "drummer7/session2",
+          "id": "drummer7/session2/53",
+          "style": "rock",
+          "bpm": "135",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "28.625396825396827",
+          "split": "test",
+          "midi_filename": "drummer7/session2/53_rock_135_beat_4-4_2.midi",
+          "audio_filename": "drummer7/session2/53_rock_135_beat_4-4_2.wav",
+          "kit_name": "Fat Rock (Power Toms)"
+        },
+        "sha256": {
+          "sample.wav": "1970b32dece96bbf415c1c62d1186d4ea4650ed52df354459d0d65b01a4ae818",
+          "reference.mid": "ddf98d219ee2370bb162c689737836723b21df476a74e6c672fd74ed8748f40f"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "f69a4ce0b064105dd96535a5990719af0d7f973066200cb4af072c447a23335b",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 116,
+        "fp": 0,
+        "fn": 167,
+        "precision": 1.0,
+        "recall": 0.4098939929328622,
+        "f1": 0.5814536340852131,
+        "mean_absolute_time_error_seconds": 0.005362914008631724,
+        "classes": {
+          "crash": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 13
+          },
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 30
+          },
+          "kick": {
+            "tp": 45,
+            "fp": 0,
+            "fn": 33
+          },
+          "ride": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 57
+          },
+          "ride_bell_cowbell": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 5
+          },
+          "snare": {
+            "tp": 56,
+            "fp": 0,
+            "fn": 27
+          },
+          "tom": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 2
+          }
+        }
+      },
+      "duration_seconds": 28.625396825396827,
+      "total_seconds": 6.964873400000215,
+      "inference_seconds": 0.44544089999999414,
+      "fusion": null,
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample02",
+      "mode": "hybrid",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer7",
+          "session": "drummer7/session2",
+          "id": "drummer7/session2/53",
+          "style": "rock",
+          "bpm": "135",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "28.625396825396827",
+          "split": "test",
+          "midi_filename": "drummer7/session2/53_rock_135_beat_4-4_2.midi",
+          "audio_filename": "drummer7/session2/53_rock_135_beat_4-4_2.wav",
+          "kit_name": "Fat Rock (Power Toms)"
+        },
+        "sha256": {
+          "sample.wav": "1970b32dece96bbf415c1c62d1186d4ea4650ed52df354459d0d65b01a4ae818",
+          "reference.mid": "ddf98d219ee2370bb162c689737836723b21df476a74e6c672fd74ed8748f40f"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "f69a4ce0b064105dd96535a5990719af0d7f973066200cb4af072c447a23335b",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 126,
+        "fp": 0,
+        "fn": 157,
+        "precision": 1.0,
+        "recall": 0.4452296819787986,
+        "f1": 0.6161369193154034,
+        "mean_absolute_time_error_seconds": 0.00499014543651812,
+        "classes": {
+          "crash": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 13
+          },
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 30
+          },
+          "kick": {
+            "tp": 53,
+            "fp": 0,
+            "fn": 25
+          },
+          "ride": {
+            "tp": 17,
+            "fp": 0,
+            "fn": 50
+          },
+          "ride_bell_cowbell": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 4
+          },
+          "snare": {
+            "tp": 49,
+            "fp": 0,
+            "fn": 34
+          },
+          "tom": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 1
+          }
+        }
+      },
+      "duration_seconds": 28.625396825396827,
+      "total_seconds": 9.753789099999267,
+      "inference_seconds": 1.840806899999734,
+      "fusion": {
+        "policy": "retain-direct-add-separated-high-activation-without-nearby-conflict",
+        "matching_seconds": 0.03,
+        "minimum_addition_activation": 0.8,
+        "direct_count": 125,
+        "separated_count": 116,
+        "added": 1,
+        "duplicate_candidates": 98,
+        "ambiguous_class_candidates": 4,
+        "weak_candidates": 13
+      },
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample03",
+      "mode": "direct",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer3",
+          "session": "drummer3/session2",
+          "id": "drummer3/session2/10",
+          "style": "rock",
+          "bpm": "100",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "21.3078231292517",
+          "split": "test",
+          "midi_filename": "drummer3/session2/10_rock_100_beat_4-4_51.midi",
+          "audio_filename": "drummer3/session2/10_rock_100_beat_4-4_51.wav",
+          "kit_name": "808 Simple"
+        },
+        "sha256": {
+          "sample.wav": "123072f57abc2cadebfc26c828450ebb81b8cb8e1601bde03c433c0d10b8d0c4",
+          "reference.mid": "81d79605d31325700eae008e86b0cb1b2d470d80add2a1d7e1ca19585ce997fc"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "912a0ade2c1caa8a05e3606c6e870464b946bda1601420f90b804e02a9494f75",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 33,
+        "fp": 0,
+        "fn": 80,
+        "precision": 1.0,
+        "recall": 0.2920353982300885,
+        "f1": 0.452054794520548,
+        "mean_absolute_time_error_seconds": 0.006818181818183987,
+        "classes": {
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 74
+          },
+          "kick": {
+            "tp": 17,
+            "fp": 0,
+            "fn": 2
+          },
+          "snare": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 4
+          }
+        }
+      },
+      "duration_seconds": 21.3078231292517,
+      "total_seconds": 9.59495539999989,
+      "inference_seconds": 0.37384019999990414,
+      "fusion": null,
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample03",
+      "mode": "separated",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer3",
+          "session": "drummer3/session2",
+          "id": "drummer3/session2/10",
+          "style": "rock",
+          "bpm": "100",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "21.3078231292517",
+          "split": "test",
+          "midi_filename": "drummer3/session2/10_rock_100_beat_4-4_51.midi",
+          "audio_filename": "drummer3/session2/10_rock_100_beat_4-4_51.wav",
+          "kit_name": "808 Simple"
+        },
+        "sha256": {
+          "sample.wav": "123072f57abc2cadebfc26c828450ebb81b8cb8e1601bde03c433c0d10b8d0c4",
+          "reference.mid": "81d79605d31325700eae008e86b0cb1b2d470d80add2a1d7e1ca19585ce997fc"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "912a0ade2c1caa8a05e3606c6e870464b946bda1601420f90b804e02a9494f75",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 36,
+        "fp": 0,
+        "fn": 77,
+        "precision": 1.0,
+        "recall": 0.3185840707964602,
+        "f1": 0.4832214765100671,
+        "mean_absolute_time_error_seconds": 0.007361111111112817,
+        "classes": {
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 74
+          },
+          "kick": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 1
+          },
+          "snare": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 2
+          }
+        }
+      },
+      "duration_seconds": 21.3078231292517,
+      "total_seconds": 7.161708399999952,
+      "inference_seconds": 0.44718990000001213,
+      "fusion": null,
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample03",
+      "mode": "hybrid",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer3",
+          "session": "drummer3/session2",
+          "id": "drummer3/session2/10",
+          "style": "rock",
+          "bpm": "100",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "21.3078231292517",
+          "split": "test",
+          "midi_filename": "drummer3/session2/10_rock_100_beat_4-4_51.midi",
+          "audio_filename": "drummer3/session2/10_rock_100_beat_4-4_51.wav",
+          "kit_name": "808 Simple"
+        },
+        "sha256": {
+          "sample.wav": "123072f57abc2cadebfc26c828450ebb81b8cb8e1601bde03c433c0d10b8d0c4",
+          "reference.mid": "81d79605d31325700eae008e86b0cb1b2d470d80add2a1d7e1ca19585ce997fc"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "912a0ade2c1caa8a05e3606c6e870464b946bda1601420f90b804e02a9494f75",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 34,
+        "fp": 0,
+        "fn": 79,
+        "precision": 1.0,
+        "recall": 0.3008849557522124,
+        "f1": 0.46258503401360546,
+        "mean_absolute_time_error_seconds": 0.006911764705884347,
+        "classes": {
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 74
+          },
+          "kick": {
+            "tp": 17,
+            "fp": 0,
+            "fn": 2
+          },
+          "snare": {
+            "tp": 17,
+            "fp": 0,
+            "fn": 3
+          }
+        }
+      },
+      "duration_seconds": 21.3078231292517,
+      "total_seconds": 10.466480000000047,
+      "inference_seconds": 0.8246429000009812,
+      "fusion": {
+        "policy": "retain-direct-add-separated-high-activation-without-nearby-conflict",
+        "matching_seconds": 0.03,
+        "minimum_addition_activation": 0.8,
+        "direct_count": 33,
+        "separated_count": 36,
+        "added": 1,
+        "duplicate_candidates": 32,
+        "ambiguous_class_candidates": 0,
+        "weak_candidates": 3
+      },
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample04",
+      "mode": "direct",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer5",
+          "session": "drummer5/eval_session",
+          "id": "drummer5/eval_session/1",
+          "style": "funk/groove1",
+          "bpm": "138",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "27.826077097505667",
+          "split": "test",
+          "midi_filename": "drummer5/eval_session/1_funk-groove1_138_beat_4-4_24.midi",
+          "audio_filename": "drummer5/eval_session/1_funk-groove1_138_beat_4-4_24.wav",
+          "kit_name": "Heavy Metal"
+        },
+        "sha256": {
+          "sample.wav": "5cf1545bc54a47880ae3a00e1a41e08154c015d213a4a542d3571ae716876399",
+          "reference.mid": "3fcb42fbf887a85113c9f880f61d21c7c44fb5d2e25f05b1c845a84a1ba2a135"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "e4524f0ad40c9a6b722d83659cb19fe10b90066196c5b790ae08f406bd6a21ab",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 38,
+        "fp": 0,
+        "fn": 334,
+        "precision": 1.0,
+        "recall": 0.10215053763440861,
+        "f1": 0.1853658536585366,
+        "mean_absolute_time_error_seconds": 0.006861080646935708,
+        "classes": {
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 64
+          },
+          "kick": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 66
+          },
+          "ride": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 123
+          },
+          "snare": {
+            "tp": 30,
+            "fp": 0,
+            "fn": 81
+          }
+        }
+      },
+      "duration_seconds": 27.826077097505667,
+      "total_seconds": 12.914808399999856,
+      "inference_seconds": 0.5510326000003261,
+      "fusion": null,
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample04",
+      "mode": "separated",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer5",
+          "session": "drummer5/eval_session",
+          "id": "drummer5/eval_session/1",
+          "style": "funk/groove1",
+          "bpm": "138",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "27.826077097505667",
+          "split": "test",
+          "midi_filename": "drummer5/eval_session/1_funk-groove1_138_beat_4-4_24.midi",
+          "audio_filename": "drummer5/eval_session/1_funk-groove1_138_beat_4-4_24.wav",
+          "kit_name": "Heavy Metal"
+        },
+        "sha256": {
+          "sample.wav": "5cf1545bc54a47880ae3a00e1a41e08154c015d213a4a542d3571ae716876399",
+          "reference.mid": "3fcb42fbf887a85113c9f880f61d21c7c44fb5d2e25f05b1c845a84a1ba2a135"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "e4524f0ad40c9a6b722d83659cb19fe10b90066196c5b790ae08f406bd6a21ab",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 36,
+        "fp": 0,
+        "fn": 336,
+        "precision": 1.0,
+        "recall": 0.0967741935483871,
+        "f1": 0.17647058823529413,
+        "mean_absolute_time_error_seconds": 0.0050864320023213,
+        "classes": {
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 64
+          },
+          "kick": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 63
+          },
+          "ride": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 124
+          },
+          "snare": {
+            "tp": 26,
+            "fp": 0,
+            "fn": 85
+          }
+        }
+      },
+      "duration_seconds": 27.826077097505667,
+      "total_seconds": 11.982936100000188,
+      "inference_seconds": 0.5358456000003571,
+      "fusion": null,
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample04",
+      "mode": "hybrid",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer5",
+          "session": "drummer5/eval_session",
+          "id": "drummer5/eval_session/1",
+          "style": "funk/groove1",
+          "bpm": "138",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "27.826077097505667",
+          "split": "test",
+          "midi_filename": "drummer5/eval_session/1_funk-groove1_138_beat_4-4_24.midi",
+          "audio_filename": "drummer5/eval_session/1_funk-groove1_138_beat_4-4_24.wav",
+          "kit_name": "Heavy Metal"
+        },
+        "sha256": {
+          "sample.wav": "5cf1545bc54a47880ae3a00e1a41e08154c015d213a4a542d3571ae716876399",
+          "reference.mid": "3fcb42fbf887a85113c9f880f61d21c7c44fb5d2e25f05b1c845a84a1ba2a135"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "e4524f0ad40c9a6b722d83659cb19fe10b90066196c5b790ae08f406bd6a21ab",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 38,
+        "fp": 0,
+        "fn": 334,
+        "precision": 1.0,
+        "recall": 0.10215053763440861,
+        "f1": 0.1853658536585366,
+        "mean_absolute_time_error_seconds": 0.006861080646935708,
+        "classes": {
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 64
+          },
+          "kick": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 66
+          },
+          "ride": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 123
+          },
+          "snare": {
+            "tp": 30,
+            "fp": 0,
+            "fn": 81
+          }
+        }
+      },
+      "duration_seconds": 27.826077097505667,
+      "total_seconds": 11.549217200000385,
+      "inference_seconds": 1.0342313000001013,
+      "fusion": {
+        "policy": "retain-direct-add-separated-high-activation-without-nearby-conflict",
+        "matching_seconds": 0.03,
+        "minimum_addition_activation": 0.8,
+        "direct_count": 38,
+        "separated_count": 36,
+        "added": 0,
+        "duplicate_candidates": 25,
+        "ambiguous_class_candidates": 1,
+        "weak_candidates": 10
+      },
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample05",
+      "mode": "direct",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer8",
+          "session": "drummer8/eval_session",
+          "id": "drummer8/eval_session/1",
+          "style": "funk/groove1",
+          "bpm": "138",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "27.773968253968253",
+          "split": "test",
+          "midi_filename": "drummer8/eval_session/1_funk-groove1_138_beat_4-4_4.midi",
+          "audio_filename": "drummer8/eval_session/1_funk-groove1_138_beat_4-4_4.wav",
+          "kit_name": "Speed Metal"
+        },
+        "sha256": {
+          "sample.wav": "0c992be704a858254e2ef02e91a06c9872638936c586ed6ced1ab4298d28860b",
+          "reference.mid": "c4221b7b1efd4330dea01a49bf772b75cbfa6c2de65d4629e8a64f11ecd77929"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "a06d058c29bebe0c6b7dfff617a8a3289f2b7bc8921a330bff123647e12734aa",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 118,
+        "fp": 3,
+        "fn": 179,
+        "precision": 0.9752066115702479,
+        "recall": 0.39730639730639733,
+        "f1": 0.5645933014354066,
+        "mean_absolute_time_error_seconds": 0.0028256262535179674,
+        "classes": {
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 127
+          },
+          "kick": {
+            "tp": 50,
+            "fp": 0,
+            "fn": 6
+          },
+          "snare": {
+            "tp": 68,
+            "fp": 0,
+            "fn": 46
+          },
+          "tom": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0
+          }
+        }
+      },
+      "duration_seconds": 27.773968253968253,
+      "total_seconds": 11.175229399999807,
+      "inference_seconds": 0.46337750000020606,
+      "fusion": null,
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample05",
+      "mode": "separated",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer8",
+          "session": "drummer8/eval_session",
+          "id": "drummer8/eval_session/1",
+          "style": "funk/groove1",
+          "bpm": "138",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "27.773968253968253",
+          "split": "test",
+          "midi_filename": "drummer8/eval_session/1_funk-groove1_138_beat_4-4_4.midi",
+          "audio_filename": "drummer8/eval_session/1_funk-groove1_138_beat_4-4_4.wav",
+          "kit_name": "Speed Metal"
+        },
+        "sha256": {
+          "sample.wav": "0c992be704a858254e2ef02e91a06c9872638936c586ed6ced1ab4298d28860b",
+          "reference.mid": "c4221b7b1efd4330dea01a49bf772b75cbfa6c2de65d4629e8a64f11ecd77929"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "a06d058c29bebe0c6b7dfff617a8a3289f2b7bc8921a330bff123647e12734aa",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 121,
+        "fp": 0,
+        "fn": 176,
+        "precision": 1.0,
+        "recall": 0.4074074074074074,
+        "f1": 0.5789473684210525,
+        "mean_absolute_time_error_seconds": 0.0029449118629338955,
+        "classes": {
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 127
+          },
+          "kick": {
+            "tp": 47,
+            "fp": 0,
+            "fn": 9
+          },
+          "snare": {
+            "tp": 74,
+            "fp": 0,
+            "fn": 40
+          }
+        }
+      },
+      "duration_seconds": 27.773968253968253,
+      "total_seconds": 13.278366399999868,
+      "inference_seconds": 0.5116964000008011,
+      "fusion": null,
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample05",
+      "mode": "hybrid",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer8",
+          "session": "drummer8/eval_session",
+          "id": "drummer8/eval_session/1",
+          "style": "funk/groove1",
+          "bpm": "138",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "27.773968253968253",
+          "split": "test",
+          "midi_filename": "drummer8/eval_session/1_funk-groove1_138_beat_4-4_4.midi",
+          "audio_filename": "drummer8/eval_session/1_funk-groove1_138_beat_4-4_4.wav",
+          "kit_name": "Speed Metal"
+        },
+        "sha256": {
+          "sample.wav": "0c992be704a858254e2ef02e91a06c9872638936c586ed6ced1ab4298d28860b",
+          "reference.mid": "c4221b7b1efd4330dea01a49bf772b75cbfa6c2de65d4629e8a64f11ecd77929"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "a06d058c29bebe0c6b7dfff617a8a3289f2b7bc8921a330bff123647e12734aa",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 118,
+        "fp": 3,
+        "fn": 179,
+        "precision": 0.9752066115702479,
+        "recall": 0.39730639730639733,
+        "f1": 0.5645933014354066,
+        "mean_absolute_time_error_seconds": 0.0028256262535179674,
+        "classes": {
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 127
+          },
+          "kick": {
+            "tp": 50,
+            "fp": 0,
+            "fn": 6
+          },
+          "snare": {
+            "tp": 68,
+            "fp": 0,
+            "fn": 46
+          },
+          "tom": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 0
+          }
+        }
+      },
+      "duration_seconds": 27.773968253968253,
+      "total_seconds": 10.465113899999778,
+      "inference_seconds": 1.0979036999997334,
+      "fusion": {
+        "policy": "retain-direct-add-separated-high-activation-without-nearby-conflict",
+        "matching_seconds": 0.03,
+        "minimum_addition_activation": 0.8,
+        "direct_count": 121,
+        "separated_count": 121,
+        "added": 0,
+        "duplicate_candidates": 108,
+        "ambiguous_class_candidates": 0,
+        "weak_candidates": 13
+      },
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample06",
+      "mode": "direct",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer7",
+          "session": "drummer7/session2",
+          "id": "drummer7/session2/114",
+          "style": "jazz/fusion",
+          "bpm": "96",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "20.140068027210884",
+          "split": "test",
+          "midi_filename": "drummer7/session2/114_jazz-fusion_96_beat_4-4_14.midi",
+          "audio_filename": "drummer7/session2/114_jazz-fusion_96_beat_4-4_14.wav",
+          "kit_name": "ClassicMetal (80s-90s)"
+        },
+        "sha256": {
+          "sample.wav": "020cf80087b5c4d362fa351a7ef1c1dfa47f098bce94317a4ae98d967cbfa4d1",
+          "reference.mid": "fc7de50676eb623a65501d38be63ae0c4ebd91ed5491c9866658b6b842c1fc34"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "63dbd830db3febaa71a6bd9f4d54c9b973da192ee21b0b0df780ed8f1e90226e",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 40,
+        "fp": 3,
+        "fn": 87,
+        "precision": 0.9302325581395349,
+        "recall": 0.31496062992125984,
+        "f1": 0.47058823529411764,
+        "mean_absolute_time_error_seconds": 0.00497656249999937,
+        "classes": {
+          "crash": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 2
+          },
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 76
+          },
+          "kick": {
+            "tp": 13,
+            "fp": 0,
+            "fn": 1
+          },
+          "ride": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "snare": {
+            "tp": 14,
+            "fp": 0,
+            "fn": 7
+          },
+          "tom": {
+            "tp": 12,
+            "fp": 3,
+            "fn": 0
+          }
+        }
+      },
+      "duration_seconds": 20.140068027210884,
+      "total_seconds": 6.277597100000094,
+      "inference_seconds": 0.3251264999998966,
+      "fusion": null,
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample06",
+      "mode": "separated",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer7",
+          "session": "drummer7/session2",
+          "id": "drummer7/session2/114",
+          "style": "jazz/fusion",
+          "bpm": "96",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "20.140068027210884",
+          "split": "test",
+          "midi_filename": "drummer7/session2/114_jazz-fusion_96_beat_4-4_14.midi",
+          "audio_filename": "drummer7/session2/114_jazz-fusion_96_beat_4-4_14.wav",
+          "kit_name": "ClassicMetal (80s-90s)"
+        },
+        "sha256": {
+          "sample.wav": "020cf80087b5c4d362fa351a7ef1c1dfa47f098bce94317a4ae98d967cbfa4d1",
+          "reference.mid": "fc7de50676eb623a65501d38be63ae0c4ebd91ed5491c9866658b6b842c1fc34"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "63dbd830db3febaa71a6bd9f4d54c9b973da192ee21b0b0df780ed8f1e90226e",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 42,
+        "fp": 1,
+        "fn": 85,
+        "precision": 0.9767441860465116,
+        "recall": 0.33070866141732286,
+        "f1": 0.4941176470588235,
+        "mean_absolute_time_error_seconds": 0.005085565476190054,
+        "classes": {
+          "crash": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 2
+          },
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 76
+          },
+          "kick": {
+            "tp": 14,
+            "fp": 0,
+            "fn": 0
+          },
+          "ride": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "snare": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 3
+          },
+          "tom": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 3
+          }
+        }
+      },
+      "duration_seconds": 20.140068027210884,
+      "total_seconds": 5.881750499999725,
+      "inference_seconds": 0.34065650000047754,
+      "fusion": null,
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample06",
+      "mode": "hybrid",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer7",
+          "session": "drummer7/session2",
+          "id": "drummer7/session2/114",
+          "style": "jazz/fusion",
+          "bpm": "96",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "20.140068027210884",
+          "split": "test",
+          "midi_filename": "drummer7/session2/114_jazz-fusion_96_beat_4-4_14.midi",
+          "audio_filename": "drummer7/session2/114_jazz-fusion_96_beat_4-4_14.wav",
+          "kit_name": "ClassicMetal (80s-90s)"
+        },
+        "sha256": {
+          "sample.wav": "020cf80087b5c4d362fa351a7ef1c1dfa47f098bce94317a4ae98d967cbfa4d1",
+          "reference.mid": "fc7de50676eb623a65501d38be63ae0c4ebd91ed5491c9866658b6b842c1fc34"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "63dbd830db3febaa71a6bd9f4d54c9b973da192ee21b0b0df780ed8f1e90226e",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 40,
+        "fp": 3,
+        "fn": 87,
+        "precision": 0.9302325581395349,
+        "recall": 0.31496062992125984,
+        "f1": 0.47058823529411764,
+        "mean_absolute_time_error_seconds": 0.00497656249999937,
+        "classes": {
+          "crash": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 2
+          },
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 76
+          },
+          "kick": {
+            "tp": 13,
+            "fp": 0,
+            "fn": 1
+          },
+          "ride": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "snare": {
+            "tp": 14,
+            "fp": 0,
+            "fn": 7
+          },
+          "tom": {
+            "tp": 12,
+            "fp": 3,
+            "fn": 0
+          }
+        }
+      },
+      "duration_seconds": 20.140068027210884,
+      "total_seconds": 5.8140910000001895,
+      "inference_seconds": 0.6610664999998335,
+      "fusion": {
+        "policy": "retain-direct-add-separated-high-activation-without-nearby-conflict",
+        "matching_seconds": 0.03,
+        "minimum_addition_activation": 0.8,
+        "direct_count": 43,
+        "separated_count": 43,
+        "added": 0,
+        "duplicate_candidates": 37,
+        "ambiguous_class_candidates": 2,
+        "weak_candidates": 4
+      },
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample07",
+      "mode": "direct",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer7",
+          "session": "drummer7/eval_session",
+          "id": "drummer7/eval_session/7",
+          "style": "pop/groove7",
+          "bpm": "138",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "27.765260770975058",
+          "split": "test",
+          "midi_filename": "drummer7/eval_session/7_pop-groove7_138_beat_4-4_6.midi",
+          "audio_filename": "drummer7/eval_session/7_pop-groove7_138_beat_4-4_6.wav",
+          "kit_name": "Compact Lite (w/ Tambourine HH)"
+        },
+        "sha256": {
+          "sample.wav": "76d92aae81c396f97d63eeaab92b4e80248a7f8524acaea1df6bfc5315adfeed",
+          "reference.mid": "0134c0b44b76e221c940ecf70ea2c22a949ca941801003ab480184ba38525cbf"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "fa23ffed3cc65a82454b50d47dbe03c207584b7b75efe68aaa3f9d909271a1c6",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 3,
+        "fp": 32,
+        "fn": 196,
+        "precision": 0.08571428571428572,
+        "recall": 0.01507537688442211,
+        "f1": 0.02564102564102564,
+        "mean_absolute_time_error_seconds": 0.049521901388892786,
+        "classes": {
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 127
+          },
+          "kick": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 40
+          },
+          "snare": {
+            "tp": 3,
+            "fp": 26,
+            "fn": 29
+          },
+          "tom": {
+            "tp": 0,
+            "fp": 6,
+            "fn": 0
+          }
+        }
+      },
+      "duration_seconds": 27.765260770975058,
+      "total_seconds": 9.326674299999468,
+      "inference_seconds": 0.46747340000001714,
+      "fusion": null,
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample07",
+      "mode": "separated",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer7",
+          "session": "drummer7/eval_session",
+          "id": "drummer7/eval_session/7",
+          "style": "pop/groove7",
+          "bpm": "138",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "27.765260770975058",
+          "split": "test",
+          "midi_filename": "drummer7/eval_session/7_pop-groove7_138_beat_4-4_6.midi",
+          "audio_filename": "drummer7/eval_session/7_pop-groove7_138_beat_4-4_6.wav",
+          "kit_name": "Compact Lite (w/ Tambourine HH)"
+        },
+        "sha256": {
+          "sample.wav": "76d92aae81c396f97d63eeaab92b4e80248a7f8524acaea1df6bfc5315adfeed",
+          "reference.mid": "0134c0b44b76e221c940ecf70ea2c22a949ca941801003ab480184ba38525cbf"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "fa23ffed3cc65a82454b50d47dbe03c207584b7b75efe68aaa3f9d909271a1c6",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 5,
+        "fp": 28,
+        "fn": 194,
+        "precision": 0.15151515151515152,
+        "recall": 0.02512562814070352,
+        "f1": 0.04310344827586207,
+        "mean_absolute_time_error_seconds": 0.04958161333333564,
+        "classes": {
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 127
+          },
+          "kick": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 40
+          },
+          "snare": {
+            "tp": 5,
+            "fp": 28,
+            "fn": 27
+          }
+        }
+      },
+      "duration_seconds": 27.765260770975058,
+      "total_seconds": 9.44801170000028,
+      "inference_seconds": 0.4898471000005884,
+      "fusion": null,
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample07",
+      "mode": "hybrid",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer7",
+          "session": "drummer7/eval_session",
+          "id": "drummer7/eval_session/7",
+          "style": "pop/groove7",
+          "bpm": "138",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "27.765260770975058",
+          "split": "test",
+          "midi_filename": "drummer7/eval_session/7_pop-groove7_138_beat_4-4_6.midi",
+          "audio_filename": "drummer7/eval_session/7_pop-groove7_138_beat_4-4_6.wav",
+          "kit_name": "Compact Lite (w/ Tambourine HH)"
+        },
+        "sha256": {
+          "sample.wav": "76d92aae81c396f97d63eeaab92b4e80248a7f8524acaea1df6bfc5315adfeed",
+          "reference.mid": "0134c0b44b76e221c940ecf70ea2c22a949ca941801003ab480184ba38525cbf"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "fa23ffed3cc65a82454b50d47dbe03c207584b7b75efe68aaa3f9d909271a1c6",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 3,
+        "fp": 32,
+        "fn": 196,
+        "precision": 0.08571428571428572,
+        "recall": 0.01507537688442211,
+        "f1": 0.02564102564102564,
+        "mean_absolute_time_error_seconds": 0.049521901388892786,
+        "classes": {
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 127
+          },
+          "kick": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 40
+          },
+          "snare": {
+            "tp": 3,
+            "fp": 26,
+            "fn": 29
+          },
+          "tom": {
+            "tp": 0,
+            "fp": 6,
+            "fn": 0
+          }
+        }
+      },
+      "duration_seconds": 27.765260770975058,
+      "total_seconds": 9.04584479999994,
+      "inference_seconds": 0.8927696000000651,
+      "fusion": {
+        "policy": "retain-direct-add-separated-high-activation-without-nearby-conflict",
+        "matching_seconds": 0.03,
+        "minimum_addition_activation": 0.8,
+        "direct_count": 35,
+        "separated_count": 33,
+        "added": 0,
+        "duplicate_candidates": 29,
+        "ambiguous_class_candidates": 1,
+        "weak_candidates": 3
+      },
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample08",
+      "mode": "direct",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer5",
+          "session": "drummer5/eval_session",
+          "id": "drummer5/eval_session/7",
+          "style": "pop/groove7",
+          "bpm": "138",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "27.826099773242632",
+          "split": "test",
+          "midi_filename": "drummer5/eval_session/7_pop-groove7_138_beat_4-4_13.midi",
+          "audio_filename": "drummer5/eval_session/7_pop-groove7_138_beat_4-4_13.wav",
+          "kit_name": "Jazz Funk"
+        },
+        "sha256": {
+          "sample.wav": "215cadcd51afff46e9774d4335c26d4dd1f462fe299b4f659abc84f47f2b6ef3",
+          "reference.mid": "1c603ff0da2ec90c4e82178d2ed51a8ed84027c4c89bd7e55d815716ad885bb9"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "736ce6ed062895bd4883cd70981682600ef4c60ee81763d256f3b907f8d4786f",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 4,
+        "fp": 14,
+        "fn": 261,
+        "precision": 0.2222222222222222,
+        "recall": 0.01509433962264151,
+        "f1": 0.028268551236749116,
+        "mean_absolute_time_error_seconds": 0.03446796250000217,
+        "classes": {
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 131
+          },
+          "kick": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 34
+          },
+          "snare": {
+            "tp": 4,
+            "fp": 13,
+            "fn": 96
+          },
+          "tom": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        }
+      },
+      "duration_seconds": 27.826099773242632,
+      "total_seconds": 9.122377100000449,
+      "inference_seconds": 0.465187199999491,
+      "fusion": null,
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample08",
+      "mode": "separated",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer5",
+          "session": "drummer5/eval_session",
+          "id": "drummer5/eval_session/7",
+          "style": "pop/groove7",
+          "bpm": "138",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "27.826099773242632",
+          "split": "test",
+          "midi_filename": "drummer5/eval_session/7_pop-groove7_138_beat_4-4_13.midi",
+          "audio_filename": "drummer5/eval_session/7_pop-groove7_138_beat_4-4_13.wav",
+          "kit_name": "Jazz Funk"
+        },
+        "sha256": {
+          "sample.wav": "215cadcd51afff46e9774d4335c26d4dd1f462fe299b4f659abc84f47f2b6ef3",
+          "reference.mid": "1c603ff0da2ec90c4e82178d2ed51a8ed84027c4c89bd7e55d815716ad885bb9"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "736ce6ed062895bd4883cd70981682600ef4c60ee81763d256f3b907f8d4786f",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 13,
+        "fp": 38,
+        "fn": 252,
+        "precision": 0.2549019607843137,
+        "recall": 0.04905660377358491,
+        "f1": 0.08227848101265824,
+        "mean_absolute_time_error_seconds": 0.027258498237180493,
+        "classes": {
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 131
+          },
+          "kick": {
+            "tp": 1,
+            "fp": 6,
+            "fn": 33
+          },
+          "snare": {
+            "tp": 12,
+            "fp": 32,
+            "fn": 88
+          }
+        }
+      },
+      "duration_seconds": 27.826099773242632,
+      "total_seconds": 8.703806100000293,
+      "inference_seconds": 0.47868040000048495,
+      "fusion": null,
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample08",
+      "mode": "hybrid",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer5",
+          "session": "drummer5/eval_session",
+          "id": "drummer5/eval_session/7",
+          "style": "pop/groove7",
+          "bpm": "138",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "27.826099773242632",
+          "split": "test",
+          "midi_filename": "drummer5/eval_session/7_pop-groove7_138_beat_4-4_13.midi",
+          "audio_filename": "drummer5/eval_session/7_pop-groove7_138_beat_4-4_13.wav",
+          "kit_name": "Jazz Funk"
+        },
+        "sha256": {
+          "sample.wav": "215cadcd51afff46e9774d4335c26d4dd1f462fe299b4f659abc84f47f2b6ef3",
+          "reference.mid": "1c603ff0da2ec90c4e82178d2ed51a8ed84027c4c89bd7e55d815716ad885bb9"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "736ce6ed062895bd4883cd70981682600ef4c60ee81763d256f3b907f8d4786f",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 4,
+        "fp": 14,
+        "fn": 261,
+        "precision": 0.2222222222222222,
+        "recall": 0.01509433962264151,
+        "f1": 0.028268551236749116,
+        "mean_absolute_time_error_seconds": 0.03446796250000217,
+        "classes": {
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 131
+          },
+          "kick": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 34
+          },
+          "snare": {
+            "tp": 4,
+            "fp": 13,
+            "fn": 96
+          },
+          "tom": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        }
+      },
+      "duration_seconds": 27.826099773242632,
+      "total_seconds": 9.97961529999975,
+      "inference_seconds": 0.958226900000227,
+      "fusion": {
+        "policy": "retain-direct-add-separated-high-activation-without-nearby-conflict",
+        "matching_seconds": 0.03,
+        "minimum_addition_activation": 0.8,
+        "direct_count": 18,
+        "separated_count": 51,
+        "added": 0,
+        "duplicate_candidates": 17,
+        "ambiguous_class_candidates": 0,
+        "weak_candidates": 34
+      },
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample09",
+      "mode": "direct",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer7",
+          "session": "drummer7/session2",
+          "id": "drummer7/session2/93",
+          "style": "hiphop",
+          "bpm": "75",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "25.85251700680272",
+          "split": "test",
+          "midi_filename": "drummer7/session2/93_hiphop_75_beat_4-4_19.midi",
+          "audio_filename": "drummer7/session2/93_hiphop_75_beat_4-4_19.wav",
+          "kit_name": "Raw Dnb (Layered Hybrid)"
+        },
+        "sha256": {
+          "sample.wav": "43a012486879bf458d855fa6d63224ab6923b678b56ecc109b1366d3097baa71",
+          "reference.mid": "361fe7312bb1c6296c6b3f36abdf13a4e2b56d3e6c9888175cd39e4721b475c1"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "801cd0b055c229622fb96ec7d40354dc38b4ef694c2144b7990b8714e5fc41f1",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 65,
+        "fp": 1,
+        "fn": 152,
+        "precision": 0.9848484848484849,
+        "recall": 0.2995391705069124,
+        "f1": 0.45936395759717313,
+        "mean_absolute_time_error_seconds": 0.005820512820513225,
+        "classes": {
+          "crash": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 2
+          },
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 141
+          },
+          "kick": {
+            "tp": 36,
+            "fp": 0,
+            "fn": 4
+          },
+          "snare": {
+            "tp": 27,
+            "fp": 1,
+            "fn": 5
+          },
+          "tom": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "duration_seconds": 25.85251700680272,
+      "total_seconds": 8.805771899999854,
+      "inference_seconds": 0.4353564000002734,
+      "fusion": null,
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample09",
+      "mode": "separated",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer7",
+          "session": "drummer7/session2",
+          "id": "drummer7/session2/93",
+          "style": "hiphop",
+          "bpm": "75",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "25.85251700680272",
+          "split": "test",
+          "midi_filename": "drummer7/session2/93_hiphop_75_beat_4-4_19.midi",
+          "audio_filename": "drummer7/session2/93_hiphop_75_beat_4-4_19.wav",
+          "kit_name": "Raw Dnb (Layered Hybrid)"
+        },
+        "sha256": {
+          "sample.wav": "43a012486879bf458d855fa6d63224ab6923b678b56ecc109b1366d3097baa71",
+          "reference.mid": "361fe7312bb1c6296c6b3f36abdf13a4e2b56d3e6c9888175cd39e4721b475c1"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "801cd0b055c229622fb96ec7d40354dc38b4ef694c2144b7990b8714e5fc41f1",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 68,
+        "fp": 1,
+        "fn": 149,
+        "precision": 0.9855072463768116,
+        "recall": 0.31336405529953915,
+        "f1": 0.4755244755244756,
+        "mean_absolute_time_error_seconds": 0.005784313725490643,
+        "classes": {
+          "crash": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 2
+          },
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 141
+          },
+          "kick": {
+            "tp": 37,
+            "fp": 0,
+            "fn": 3
+          },
+          "snare": {
+            "tp": 29,
+            "fp": 1,
+            "fn": 3
+          },
+          "tom": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "duration_seconds": 25.85251700680272,
+      "total_seconds": 9.065178599999854,
+      "inference_seconds": 0.4176584000006187,
+      "fusion": null,
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample09",
+      "mode": "hybrid",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer7",
+          "session": "drummer7/session2",
+          "id": "drummer7/session2/93",
+          "style": "hiphop",
+          "bpm": "75",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "25.85251700680272",
+          "split": "test",
+          "midi_filename": "drummer7/session2/93_hiphop_75_beat_4-4_19.midi",
+          "audio_filename": "drummer7/session2/93_hiphop_75_beat_4-4_19.wav",
+          "kit_name": "Raw Dnb (Layered Hybrid)"
+        },
+        "sha256": {
+          "sample.wav": "43a012486879bf458d855fa6d63224ab6923b678b56ecc109b1366d3097baa71",
+          "reference.mid": "361fe7312bb1c6296c6b3f36abdf13a4e2b56d3e6c9888175cd39e4721b475c1"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "801cd0b055c229622fb96ec7d40354dc38b4ef694c2144b7990b8714e5fc41f1",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 65,
+        "fp": 1,
+        "fn": 152,
+        "precision": 0.9848484848484849,
+        "recall": 0.2995391705069124,
+        "f1": 0.45936395759717313,
+        "mean_absolute_time_error_seconds": 0.005820512820513225,
+        "classes": {
+          "crash": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 2
+          },
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 141
+          },
+          "kick": {
+            "tp": 36,
+            "fp": 0,
+            "fn": 4
+          },
+          "snare": {
+            "tp": 27,
+            "fp": 1,
+            "fn": 5
+          },
+          "tom": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "duration_seconds": 25.85251700680272,
+      "total_seconds": 9.340021799999704,
+      "inference_seconds": 0.9048947000001135,
+      "fusion": {
+        "policy": "retain-direct-add-separated-high-activation-without-nearby-conflict",
+        "matching_seconds": 0.03,
+        "minimum_addition_activation": 0.8,
+        "direct_count": 66,
+        "separated_count": 69,
+        "added": 0,
+        "duplicate_candidates": 66,
+        "ambiguous_class_candidates": 0,
+        "weak_candidates": 3
+      },
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample10",
+      "mode": "direct",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer3",
+          "session": "drummer3/session1",
+          "id": "drummer3/session1/14",
+          "style": "rock",
+          "bpm": "120",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "24.0",
+          "split": "test",
+          "midi_filename": "drummer3/session1/14_rock_120_beat_4-4_58.midi",
+          "audio_filename": "drummer3/session1/14_rock_120_beat_4-4_58.wav",
+          "kit_name": "Custom3"
+        },
+        "sha256": {
+          "sample.wav": "3a14dc5f8f5db0c776a63599c279d6e0e568af986c96b6500358d233a2d9e482",
+          "reference.mid": "b30b8a59fd9fd6dd0fc68bdc50a17023aca52332a800a9220334fe15b522fac3"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "fd1acd14996ce5355c5f439583fe7ec3cce32e3480f9938da1efec0d99fd0b58",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 13,
+        "fp": 0,
+        "fn": 37,
+        "precision": 1.0,
+        "recall": 0.26,
+        "f1": 0.41269841269841273,
+        "mean_absolute_time_error_seconds": 0.006282051282055987,
+        "classes": {
+          "crash": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 35
+          },
+          "snare": {
+            "tp": 13,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "duration_seconds": 24.0,
+      "total_seconds": 8.117605600000388,
+      "inference_seconds": 0.41222300000026735,
+      "fusion": null,
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample10",
+      "mode": "separated",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer3",
+          "session": "drummer3/session1",
+          "id": "drummer3/session1/14",
+          "style": "rock",
+          "bpm": "120",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "24.0",
+          "split": "test",
+          "midi_filename": "drummer3/session1/14_rock_120_beat_4-4_58.midi",
+          "audio_filename": "drummer3/session1/14_rock_120_beat_4-4_58.wav",
+          "kit_name": "Custom3"
+        },
+        "sha256": {
+          "sample.wav": "3a14dc5f8f5db0c776a63599c279d6e0e568af986c96b6500358d233a2d9e482",
+          "reference.mid": "b30b8a59fd9fd6dd0fc68bdc50a17023aca52332a800a9220334fe15b522fac3"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "fd1acd14996ce5355c5f439583fe7ec3cce32e3480f9938da1efec0d99fd0b58",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 10,
+        "fp": 0,
+        "fn": 40,
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.33333333333333337,
+        "mean_absolute_time_error_seconds": 0.006645833333337414,
+        "classes": {
+          "crash": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 35
+          },
+          "snare": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 3
+          }
+        }
+      },
+      "duration_seconds": 24.0,
+      "total_seconds": 8.778271299999687,
+      "inference_seconds": 0.41565859999991517,
+      "fusion": null,
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample10",
+      "mode": "hybrid",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer3",
+          "session": "drummer3/session1",
+          "id": "drummer3/session1/14",
+          "style": "rock",
+          "bpm": "120",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "24.0",
+          "split": "test",
+          "midi_filename": "drummer3/session1/14_rock_120_beat_4-4_58.midi",
+          "audio_filename": "drummer3/session1/14_rock_120_beat_4-4_58.wav",
+          "kit_name": "Custom3"
+        },
+        "sha256": {
+          "sample.wav": "3a14dc5f8f5db0c776a63599c279d6e0e568af986c96b6500358d233a2d9e482",
+          "reference.mid": "b30b8a59fd9fd6dd0fc68bdc50a17023aca52332a800a9220334fe15b522fac3"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "fd1acd14996ce5355c5f439583fe7ec3cce32e3480f9938da1efec0d99fd0b58",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 13,
+        "fp": 0,
+        "fn": 37,
+        "precision": 1.0,
+        "recall": 0.26,
+        "f1": 0.41269841269841273,
+        "mean_absolute_time_error_seconds": 0.006282051282055987,
+        "classes": {
+          "crash": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 35
+          },
+          "snare": {
+            "tp": 13,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "duration_seconds": 24.0,
+      "total_seconds": 9.66772889999993,
+      "inference_seconds": 0.8455300999994506,
+      "fusion": {
+        "policy": "retain-direct-add-separated-high-activation-without-nearby-conflict",
+        "matching_seconds": 0.03,
+        "minimum_addition_activation": 0.8,
+        "direct_count": 13,
+        "separated_count": 10,
+        "added": 0,
+        "duplicate_candidates": 10,
+        "ambiguous_class_candidates": 0,
+        "weak_candidates": 0
+      },
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample11",
+      "mode": "direct",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer7",
+          "session": "drummer7/session3",
+          "id": "drummer7/session3/117",
+          "style": "rock",
+          "bpm": "95",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "22.700657596371883",
+          "split": "test",
+          "midi_filename": "drummer7/session3/117_rock_95_beat_4-4_22.midi",
+          "audio_filename": "drummer7/session3/117_rock_95_beat_4-4_22.wav",
+          "kit_name": "Dry & Heavy (Folk Rock)"
+        },
+        "sha256": {
+          "sample.wav": "ba0086f0ef24c2f27114d770d8baebe67b0e293eac2d6de0f9d7d7405bccea40",
+          "reference.mid": "6ee47d966d9560b927dd0709bb6fdd4c0213d6f606a7bfa5c7a0218e81d69cb4"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "756d3533cc28339ee92b2fb55e45bf2d8347d85e0a1f492b56759c57619814f1",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 60,
+        "fp": 18,
+        "fn": 105,
+        "precision": 0.7692307692307693,
+        "recall": 0.36363636363636365,
+        "f1": 0.4938271604938272,
+        "mean_absolute_time_error_seconds": 0.005014107187488738,
+        "classes": {
+          "crash": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 71
+          },
+          "kick": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 16
+          },
+          "ride": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "snare": {
+            "tp": 27,
+            "fp": 0,
+            "fn": 14
+          },
+          "tom": {
+            "tp": 17,
+            "fp": 18,
+            "fn": 0
+          }
+        }
+      },
+      "duration_seconds": 22.700657596371883,
+      "total_seconds": 6.966602600000442,
+      "inference_seconds": 0.35257070000079693,
+      "fusion": null,
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample11",
+      "mode": "separated",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer7",
+          "session": "drummer7/session3",
+          "id": "drummer7/session3/117",
+          "style": "rock",
+          "bpm": "95",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "22.700657596371883",
+          "split": "test",
+          "midi_filename": "drummer7/session3/117_rock_95_beat_4-4_22.midi",
+          "audio_filename": "drummer7/session3/117_rock_95_beat_4-4_22.wav",
+          "kit_name": "Dry & Heavy (Folk Rock)"
+        },
+        "sha256": {
+          "sample.wav": "ba0086f0ef24c2f27114d770d8baebe67b0e293eac2d6de0f9d7d7405bccea40",
+          "reference.mid": "6ee47d966d9560b927dd0709bb6fdd4c0213d6f606a7bfa5c7a0218e81d69cb4"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "756d3533cc28339ee92b2fb55e45bf2d8347d85e0a1f492b56759c57619814f1",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 67,
+        "fp": 1,
+        "fn": 98,
+        "precision": 0.9852941176470589,
+        "recall": 0.40606060606060607,
+        "f1": 0.5751072961373391,
+        "mean_absolute_time_error_seconds": 0.005971126741281904,
+        "classes": {
+          "crash": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1
+          },
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 71
+          },
+          "kick": {
+            "tp": 17,
+            "fp": 0,
+            "fn": 15
+          },
+          "ride": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "snare": {
+            "tp": 34,
+            "fp": 1,
+            "fn": 7
+          },
+          "tom": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 2
+          }
+        }
+      },
+      "duration_seconds": 22.700657596371883,
+      "total_seconds": 7.313524600000164,
+      "inference_seconds": 0.37590019999970536,
+      "fusion": null,
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample11",
+      "mode": "hybrid",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer7",
+          "session": "drummer7/session3",
+          "id": "drummer7/session3/117",
+          "style": "rock",
+          "bpm": "95",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "22.700657596371883",
+          "split": "test",
+          "midi_filename": "drummer7/session3/117_rock_95_beat_4-4_22.midi",
+          "audio_filename": "drummer7/session3/117_rock_95_beat_4-4_22.wav",
+          "kit_name": "Dry & Heavy (Folk Rock)"
+        },
+        "sha256": {
+          "sample.wav": "ba0086f0ef24c2f27114d770d8baebe67b0e293eac2d6de0f9d7d7405bccea40",
+          "reference.mid": "6ee47d966d9560b927dd0709bb6fdd4c0213d6f606a7bfa5c7a0218e81d69cb4"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "756d3533cc28339ee92b2fb55e45bf2d8347d85e0a1f492b56759c57619814f1",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 60,
+        "fp": 18,
+        "fn": 105,
+        "precision": 0.7692307692307693,
+        "recall": 0.36363636363636365,
+        "f1": 0.4938271604938272,
+        "mean_absolute_time_error_seconds": 0.005014107187488738,
+        "classes": {
+          "crash": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 71
+          },
+          "kick": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 16
+          },
+          "ride": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "snare": {
+            "tp": 27,
+            "fp": 0,
+            "fn": 14
+          },
+          "tom": {
+            "tp": 17,
+            "fp": 18,
+            "fn": 0
+          }
+        }
+      },
+      "duration_seconds": 22.700657596371883,
+      "total_seconds": 7.570099200000186,
+      "inference_seconds": 0.7179521999996723,
+      "fusion": {
+        "policy": "retain-direct-add-separated-high-activation-without-nearby-conflict",
+        "matching_seconds": 0.03,
+        "minimum_addition_activation": 0.8,
+        "direct_count": 78,
+        "separated_count": 68,
+        "added": 0,
+        "duplicate_candidates": 55,
+        "ambiguous_class_candidates": 7,
+        "weak_candidates": 6
+      },
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample12",
+      "mode": "direct",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer1",
+          "session": "drummer1/eval_session",
+          "id": "drummer1/eval_session/7",
+          "style": "pop/groove7",
+          "bpm": "138",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "27.789863945578233",
+          "split": "test",
+          "midi_filename": "drummer1/eval_session/7_pop-groove7_138_beat_4-4_11.midi",
+          "audio_filename": "drummer1/eval_session/7_pop-groove7_138_beat_4-4_11.wav",
+          "kit_name": "Studio (Live Room)"
+        },
+        "sha256": {
+          "sample.wav": "361699f25c0bbae3ea3bc9e9763e3bba6909980e07625f1faade818156c30787",
+          "reference.mid": "d9c49d19191a462a8c7c79943e6b07eaebb99fdba8c915ede316831675331718"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "b8f695a31985f02c7ada75370f9a9073d0eb6f73bfaed4e488ecafa87cdea72f",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 33,
+        "fp": 5,
+        "fn": 177,
+        "precision": 0.868421052631579,
+        "recall": 0.15714285714285714,
+        "f1": 0.2661290322580645,
+        "mean_absolute_time_error_seconds": 0.02575240719697962,
+        "classes": {
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 128
+          },
+          "kick": {
+            "tp": 28,
+            "fp": 0,
+            "fn": 19
+          },
+          "snare": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 30
+          },
+          "tom": {
+            "tp": 0,
+            "fp": 5,
+            "fn": 0
+          }
+        }
+      },
+      "duration_seconds": 27.789863945578233,
+      "total_seconds": 9.60691719999977,
+      "inference_seconds": 0.46539710000070045,
+      "fusion": null,
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample12",
+      "mode": "separated",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer1",
+          "session": "drummer1/eval_session",
+          "id": "drummer1/eval_session/7",
+          "style": "pop/groove7",
+          "bpm": "138",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "27.789863945578233",
+          "split": "test",
+          "midi_filename": "drummer1/eval_session/7_pop-groove7_138_beat_4-4_11.midi",
+          "audio_filename": "drummer1/eval_session/7_pop-groove7_138_beat_4-4_11.wav",
+          "kit_name": "Studio (Live Room)"
+        },
+        "sha256": {
+          "sample.wav": "361699f25c0bbae3ea3bc9e9763e3bba6909980e07625f1faade818156c30787",
+          "reference.mid": "d9c49d19191a462a8c7c79943e6b07eaebb99fdba8c915ede316831675331718"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "b8f695a31985f02c7ada75370f9a9073d0eb6f73bfaed4e488ecafa87cdea72f",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 39,
+        "fp": 0,
+        "fn": 171,
+        "precision": 1.0,
+        "recall": 0.18571428571428572,
+        "f1": 0.3132530120481928,
+        "mean_absolute_time_error_seconds": 0.02613389086539617,
+        "classes": {
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 128
+          },
+          "kick": {
+            "tp": 22,
+            "fp": 0,
+            "fn": 25
+          },
+          "snare": {
+            "tp": 17,
+            "fp": 0,
+            "fn": 18
+          }
+        }
+      },
+      "duration_seconds": 27.789863945578233,
+      "total_seconds": 8.266721599999983,
+      "inference_seconds": 0.45457970000006753,
+      "fusion": null,
+      "unsupported_reference_event_count": 0
+    },
+    {
+      "sample": "sample12",
+      "mode": "hybrid",
+      "provenance": {
+        "dataset": "E-GMD",
+        "version": "1.0.0",
+        "license": "CC-BY-4.0",
+        "archive": "https://storage.googleapis.com/magentadata/datasets/e-gmd/v1.0.0/e-gmd-v1.0.0.zip",
+        "sample": {
+          "drummer": "drummer1",
+          "session": "drummer1/eval_session",
+          "id": "drummer1/eval_session/7",
+          "style": "pop/groove7",
+          "bpm": "138",
+          "beat_type": "beat",
+          "time_signature": "4-4",
+          "duration": "27.789863945578233",
+          "split": "test",
+          "midi_filename": "drummer1/eval_session/7_pop-groove7_138_beat_4-4_11.midi",
+          "audio_filename": "drummer1/eval_session/7_pop-groove7_138_beat_4-4_11.wav",
+          "kit_name": "Studio (Live Room)"
+        },
+        "sha256": {
+          "sample.wav": "361699f25c0bbae3ea3bc9e9763e3bba6909980e07625f1faade818156c30787",
+          "reference.mid": "d9c49d19191a462a8c7c79943e6b07eaebb99fdba8c915ede316831675331718"
+        },
+        "attribution": "Google LLC; Callender, Hawthorne, Engel (2020).",
+        "distributed": false
+      },
+      "mixed_sha256": "b8f695a31985f02c7ada75370f9a9073d0eb6f73bfaed4e488ecafa87cdea72f",
+      "mix_gain": 1,
+      "metrics": {
+        "tolerance_seconds": 0.05,
+        "tp": 33,
+        "fp": 5,
+        "fn": 177,
+        "precision": 0.868421052631579,
+        "recall": 0.15714285714285714,
+        "f1": 0.2661290322580645,
+        "mean_absolute_time_error_seconds": 0.02575240719697962,
+        "classes": {
+          "hihat": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 128
+          },
+          "kick": {
+            "tp": 28,
+            "fp": 0,
+            "fn": 19
+          },
+          "snare": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 30
+          },
+          "tom": {
+            "tp": 0,
+            "fp": 5,
+            "fn": 0
+          }
+        }
+      },
+      "duration_seconds": 27.789863945578233,
+      "total_seconds": 9.397446099999797,
+      "inference_seconds": 0.8872731000001295,
+      "fusion": {
+        "policy": "retain-direct-add-separated-high-activation-without-nearby-conflict",
+        "matching_seconds": 0.03,
+        "minimum_addition_activation": 0.8,
+        "direct_count": 38,
+        "separated_count": 39,
+        "added": 0,
+        "duplicate_candidates": 26,
+        "ambiguous_class_candidates": 3,
+        "weak_candidates": 10
+      },
+      "unsupported_reference_event_count": 0
+    }
+  ],
+  "hardware": "Intel Core i5-13420H; 4 inference threads, CPU only",
+  "warning": "Synthetic accompaniment; E-GMD test split, not independent of dataset family or real commercial mixes. No representative accuracy claim.",
+  "tolerance_seconds": 0.05,
+  "audio_or_transcription_events_distributed": false
+}

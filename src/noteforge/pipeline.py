@@ -15,7 +15,11 @@ from noteforge.audio import decoded_audio, waveform
 from noteforge.core import CancellationToken, MusicalGrid
 from noteforge.export import export_midi, export_musicxml
 from noteforge.models import approved_model, sha256_file
-from noteforge.recognition import hybrid_events
+from noteforge.recognition import (
+    DEFAULT_RECOGNITION_PATH,
+    DEFAULT_SELECTION_EVIDENCE,
+    hybrid_events,
+)
 from noteforge.rhythm import estimate_tempo, quantize
 from noteforge.transcription import OafDrumTranscriber
 
@@ -25,7 +29,7 @@ def analyze(
     subdivision=16, offset_seconds=0, threads=4, segment_seconds=30,
     threshold=0.5, token=None, progress=None, ffmpeg=None, ffprobe=None,
     input_mode="isolated-drums", separation_model_dir=None, cache_dir=None, notation_program=None,
-    recognition_path="separated",
+    recognition_path=DEFAULT_RECOGNITION_PATH,
 ):
     token = token or CancellationToken()
     source, output = Path(source).resolve(), Path(output).resolve()
@@ -152,6 +156,7 @@ def analyze(
             "schema_version": 1, "application_version": __version__,
             "mode": input_mode, "source_sha256": source_hash,
             "recognition_path": recognition_path if input_mode == "mix" else "direct",
+            "recognition_selection_evidence": DEFAULT_SELECTION_EVIDENCE,
             "fusion": fusion_report,
             "source_metadata": {
                 "title": tags.get("title", source.stem),
