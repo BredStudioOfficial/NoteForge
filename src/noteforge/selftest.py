@@ -72,7 +72,7 @@ def run(output, model_path, separator_directory=None):
     repository.save(project, output / "project.nforge")
     if repository.load(output / "project.nforge") != project:
         raise RuntimeError("SQLite project roundtrip failed")
-    from noteforge.ui import Studio
+    from noteforge.studio import Studio
 
     app = Studio()
     try:

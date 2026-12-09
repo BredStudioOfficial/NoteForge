@@ -23,7 +23,7 @@ def analyze(
     source, output, model_path, *, bpm=None, beats=4, beat_type=4,
     subdivision=16, offset_seconds=0, threads=4, segment_seconds=30,
     threshold=0.5, token=None, progress=None, ffmpeg=None, ffprobe=None,
-    input_mode="isolated-drums", separation_model_dir=None, cache_dir=None,
+    input_mode="isolated-drums", separation_model_dir=None, cache_dir=None, notation_program=None,
 ):
     token = token or CancellationToken()
     source, output = Path(source).resolve(), Path(output).resolve()
@@ -57,7 +57,7 @@ def analyze(
                 if separation_model_dir is None:
                     raise ValueError("Укажите папку проверенных моделей Spleeter")
                 separation_model = approved_model(model_id="spleeter-4stems-onnx")
-                stereo, _ = stack.enter_context(decoded_audio(
+                stereo, metadata = stack.enter_context(decoded_audio(
                     source, token, ffmpeg, ffprobe, temporary, channels=2,
                 ))
                 shutil.copyfile(stereo, temporary / "original.wav")
@@ -74,7 +74,7 @@ def analyze(
                     temporary / "drums.wav", token, ffmpeg, ffprobe, temporary,
                 ))
             else:
-                audio_path, _ = stack.enter_context(decoded_audio(
+                audio_path, metadata = stack.enter_context(decoded_audio(
                     source, token, ffmpeg, ffprobe, temporary,
                 ))
                 shutil.copyfile(audio_path, temporary / "drums.wav")
@@ -122,9 +122,21 @@ def analyze(
         if subdivision is not None:
             export_midi(quantized, temporary / "quantized.mid", grid, True, duration)
         export_musicxml(quantized, temporary / "score.musicxml", grid, duration)
+        if notation_program:
+            from noteforge.rendering import render_pdf
+
+            if progress:
+                progress("Создание нотной партитуры", 0)
+            render_pdf(temporary / "score.musicxml", temporary / "score.pdf",
+                       notation_program, token)
+        tags = {str(k).lower(): v for k, v in metadata.get("format", {}).get("tags", {}).items()}
         report = {
             "schema_version": 1, "application_version": __version__,
             "mode": input_mode, "source_sha256": source_hash,
+            "source_metadata": {
+                "title": tags.get("title", source.stem),
+                "artist": tags.get("artist", ""),
+            },
             "separation": separation_report,
             "separation_model": {
                 "name": separation_model["name"], "revision": separation_model["revision"],

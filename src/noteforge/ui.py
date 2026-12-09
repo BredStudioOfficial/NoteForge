@@ -257,6 +257,37 @@ class Studio(tk.Tk):
         notebook.add(event_page, text="События")
         notebook.add(note_page, text="Партитура")
         notebook.add(log_page, text="Обработка")
+        self.build_event_editor(event_page)
+        ttk.Label(
+            note_page,
+            text="MusicXML и PDF создаёт профессиональный нотный движок.",
+            style="Muted.TLabel",
+        ).pack(anchor="w", pady=8)
+        ttk.Button(
+            note_page, text="Сформировать и открыть PDF", command=lambda: self.export("pdf")
+        ).pack(
+            anchor="w",
+            pady=8,
+        )
+        ttk.Label(
+            note_page,
+            text="Сохраните MusicXML для дальнейшего редактирования в MuseScore.\n"
+            "Совпавшие при квантовании удары отображаются форшлагами.\n"
+            "Исходные события сохраняются отдельно и не меняются.",
+            style="Muted.TLabel",
+            wraplength=650,
+        ).pack(anchor="w", pady=14)
+        self.build_log(log_page)
+        footer = ttk.Frame(self, padding=(22, 4, 22, 12))
+        footer.pack(side="bottom", fill="x", before=body)
+        self.progress = ttk.Progressbar(footer, maximum=100)
+        self.progress.pack(fill="x", pady=(0, 7))
+        ttk.Label(footer, textvariable=self.elapsed, style="Muted.TLabel").pack(side="right")
+        ttk.Label(footer, textvariable=self.status, style="Muted.TLabel", wraplength=1100).pack(
+            anchor="w"
+        )
+
+    def build_event_editor(self, event_page):
         table = ttk.Frame(event_page)
         table.pack(fill="both", expand=True)
         self.tree = ttk.Treeview(
@@ -305,25 +336,8 @@ class Studio(tk.Tk):
             ttk.Button(controls, text=label, command=action).pack(side="left", padx=2)
         self.event_summary = ttk.Label(controls, text="Нет событий", style="Muted.TLabel")
         self.event_summary.pack(side="right")
-        ttk.Label(
-            note_page,
-            text="MusicXML и PDF создаёт профессиональный нотный движок.",
-            style="Muted.TLabel",
-        ).pack(anchor="w", pady=8)
-        ttk.Button(
-            note_page, text="Сформировать и открыть PDF", command=lambda: self.export("pdf")
-        ).pack(
-            anchor="w",
-            pady=8,
-        )
-        ttk.Label(
-            note_page,
-            text="Сохраните MusicXML для дальнейшего редактирования в MuseScore.\n"
-            "Совпавшие при квантовании удары отображаются форшлагами.\n"
-            "Исходные события сохраняются отдельно и не меняются.",
-            style="Muted.TLabel",
-            wraplength=650,
-        ).pack(anchor="w", pady=14)
+
+    def build_log(self, log_page):
         self.log = tk.Text(
             log_page,
             background=PANEL,
@@ -335,14 +349,6 @@ class Studio(tk.Tk):
             state="disabled",
         )
         self.log.pack(fill="both", expand=True)
-        footer = ttk.Frame(self, padding=(22, 4, 22, 12))
-        footer.pack(side="bottom", fill="x", before=body)
-        self.progress = ttk.Progressbar(footer, maximum=100)
-        self.progress.pack(fill="x", pady=(0, 7))
-        ttk.Label(footer, textvariable=self.elapsed, style="Muted.TLabel").pack(side="right")
-        ttk.Label(footer, textvariable=self.status, style="Muted.TLabel", wraplength=1100).pack(
-            anchor="w"
-        )
 
     def open_audio(self):
         path = filedialog.askopenfilename(

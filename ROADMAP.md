@@ -1,5 +1,10 @@
 # Дорожная карта
 
+Текущий приоритет — Alpha 2: один установщик, автоматические компоненты/repair,
+новые home/process/result и embedded score, независимое сравнение recognition paths.
+Новый UI/score прототип работает на реальных моделях; installer/чистая Windows
+ещё не подтверждены. Все барьеры готовности остаются закрыты.
+
 Выполнены: приватный GitHub/main/develop и CI; коммерческий лицензионный реестр;
 CPU OAF/Spleeter, кэш stems, CLI, MIDI/MusicXML, внешний MuseScore PDF; русский GUI,
 SQLite-проекты, проигрыватель, редактор/undo/redo; замеры F1/скорости/памяти.

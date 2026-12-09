@@ -106,3 +106,26 @@ def waveform(path, points=1000, token=None):
             block = np.frombuffer(raw, dtype="<i2").astype(np.float32) / 32768
             result.append([float(np.min(block)), float(np.max(block))])
     return result
+
+
+def inspect_audio(path, *, token=None, ffmpeg=None, ffprobe=None):
+    """Read real metadata/waveform before recognition, without loading a neural model."""
+    from noteforge.rhythm import estimate_tempo
+
+    token = token or CancellationToken()
+    with decoded_audio(path, token, ffmpeg, ffprobe) as (decoded, metadata):
+        bins = waveform(decoded, token=token)
+        energy = []
+        with wave.open(str(decoded), "rb") as audio:
+            duration = audio.getnframes() / audio.getframerate()
+            while raw := audio.readframes(441):
+                token.check()
+                samples = np.frombuffer(raw, dtype="<i2").astype(np.float32)
+                energy.append(float(np.mean(np.abs(samples))))
+        envelope = np.maximum(0, np.diff(energy, prepend=0))
+        maximum = float(envelope.max(initial=0))
+        bpm = estimate_tempo((envelope / maximum)[:, None]) if maximum else None
+        tags = {str(k).lower(): v for k, v in metadata.get("format", {}).get("tags", {}).items()}
+        return {"title": tags.get("title") or Path(path).stem,
+                "artist": tags.get("artist") or "Исполнитель не указан",
+                "duration_seconds": duration, "estimated_bpm": bpm, "waveform": bins}

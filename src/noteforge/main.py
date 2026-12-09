@@ -57,7 +57,7 @@ def main(argv=None):
             stream.reconfigure(encoding="utf-8", errors="replace")
     arguments = list(argv) if argv is not None else sys.argv[1:]
     if not arguments or arguments == ["gui"]:
-        from noteforge.ui import run
+        from noteforge.studio import run
 
         return run()
     args = parser().parse_args(arguments)
