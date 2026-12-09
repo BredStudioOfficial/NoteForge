@@ -13,7 +13,14 @@
     "models_preinstalled": null,
     "developer_configuration": null
   },
+  "download_launch": {
+    "browser_download": null,
+    "internet_zone_before_launch": null,
+    "manual_unblock": null,
+    "security_settings_changed": null
+  },
   "checks": {
+    "downloaded_installer_launch": false,
     "installation": false,
     "launch_shortcut": false,
     "real_audio_analysis": false,
