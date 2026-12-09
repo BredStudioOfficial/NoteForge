@@ -64,6 +64,8 @@ def main():
     environment["NOTEFORGE_FFMPEG_SOURCE"] = str(source)
     environment["NOTEFORGE_FFMPEG_OUTPUT"] = str(output)
     environment["NOTEFORGE_MAKE"] = str(make)
+    # These are semicolon-separated Windows SDK/MSVC paths, not POSIX path lists.
+    environment["MSYS2_ENV_CONV_EXCL"] = "INCLUDE;LIB;LIBPATH"
     environment["PATH"] += ";C:/msys64/usr/bin"
     subprocess.run([make, "--version"], env=environment, check=True)
     subprocess.run([bash, "--noprofile", "--norc", "scripts/build_ffmpeg.sh"],

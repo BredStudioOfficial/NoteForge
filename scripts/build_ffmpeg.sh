@@ -2,6 +2,9 @@
 set -euo pipefail
 cd "$(cygpath -u "$NOTEFORGE_FFMPEG_SOURCE")"
 prefix="$(cygpath -u "$NOTEFORGE_FFMPEG_OUTPUT")"
+printf '%s\n' '#include <ctype.h>' '#include <windows.h>' \
+  'int main(void) { return isalpha(65) ? 0 : 1; }' > ../msvc-environment-test.c
+cl.exe -nologo -MD -c ../msvc-environment-test.c -Fo../msvc-environment-test.obj
 ./configure --toolchain=msvc --arch=x86_64 --target-os=win32 \
   --prefix="$prefix" --disable-everything --disable-autodetect --disable-network \
   --disable-gpl --disable-nonfree --disable-version3 --disable-x86asm \
