@@ -66,7 +66,11 @@ def main():
     environment["NOTEFORGE_MAKE"] = str(make)
     # These are semicolon-separated Windows SDK/MSVC paths, not POSIX path lists.
     environment["MSYS2_ENV_CONV_EXCL"] = "INCLUDE;LIB;LIBPATH"
-    environment["PATH"] += ";C:/msys64/usr/bin"
+    # Do not mix Git-for-Windows MSYS DLLs/sed/sh with the MSYS2 make process.
+    # Keep MSVC's link.exe ahead of the unrelated MSYS utility with that name.
+    compiler_directory = str(Path(shutil.which("cl")).parent)
+    environment["PATH"] = os.pathsep.join([compiler_directory, str(bash.parent),
+                                           environment["PATH"]])
     subprocess.run([make, "--version"], env=environment, check=True)
     subprocess.run([bash, "--noprofile", "--norc", "scripts/build_ffmpeg.sh"],
                    cwd=ROOT, env=environment, check=True)
