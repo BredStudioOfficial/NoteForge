@@ -1,0 +1,24 @@
+{
+  "repository": "https://github.com/BredStudioOfficial/NoteForge",
+  "visibility": "public",
+  "build_run_id": 48291685595,
+  "build_commit": "a13efda60f6b7fca2ccf3c14f265b7c0d23b3622",
+  "workflow_conclusion": "success",
+  "artifact_url": "https://github.com/BredStudioOfficial/NoteForge/actions/runs/48291685595/artifacts/16277339110",
+  "artifact_name": "windows-candidate",
+  "installer_filename": "NoteForge_0.1.0-alpha.2_Setup.exe",
+  "installer_size": 59735384,
+  "installer_sha256": "4fe4f2e76ac3f0e65626eae82f47d111ff75a98d5097c955c1ade51de942f4e4",
+  "local_checksum_verification": true,
+  "ci": {
+    "passed": 72,
+    "skipped": 15,
+    "failures": 0,
+    "native_uninstall_probe_passed": 2,
+    "packaged_app_smoke_passed": true
+  },
+  "clean_windows_accepted": false,
+  "release_created": false,
+  "external_pc_status": "Owner has a second PC; awaiting actual installation results",
+  "notes": "Test candidate only. No Portable ZIP in user artifact. GitHub Actions download requires sign-in; repository itself is public."
+}
