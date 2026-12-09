@@ -46,6 +46,14 @@ jobs:
           python -m pip install --no-cache-dir --no-index --find-links .tools/audited-wheels --no-build-isolation --require-hashes -r requirements-build-windows.txt
           if ($LASTEXITCODE -ne 0) { throw 'Packager installation failed' }
       - run: python scripts/check_licenses.py --installed --build
+      - name: Verify native uninstall and project preservation before packaging
+        if: github.ref_type != 'tag'
+        shell: pwsh
+        run: |
+          $env:NOTEFORGE_NSIS = python -c "from scripts.build_installer import nsis_toolchain; print(nsis_toolchain())"
+          if ($LASTEXITCODE -ne 0) { throw 'Approved NSIS preparation failed' }
+          python -m pytest tests/test_nsis_uninstall.py --junitxml=reports/installer-uninstall-tests.xml
+          if ($LASTEXITCODE -ne 0) { throw 'Native uninstall verification failed' }
       - name: Verify prototype and redistribution readiness
         if: github.ref_type == 'tag'
         run: python scripts/check_release_ready.py
@@ -93,4 +101,5 @@ jobs:
             reports/package-tests.xml
             dist/candidate/*_InternalCandidate.zip
             reports/installer-payload.json
+            reports/installer-uninstall-tests.xml
           if-no-files-found: warn

@@ -11,6 +11,7 @@ ManifestLongPathAware true
 !include "x64.nsh"
 !include "WinVer.nsh"
 ${UnStrStr}
+${UnStrRep}
 !ifndef APP_VERSION
   !error "APP_VERSION required"
 !endif
@@ -166,64 +167,10 @@ Function LaunchNoteForge
   Exec '"$PayloadFolder\NoteForge.exe"'
 FunctionEnd
 
-; Paths are data from our per-version file lists. Refuse absolute paths,
-; traversal, drive/stream names, and never recursively delete a directory.
-Function un.SafeRelative
-  ${UnStrStr} $0 $RelativePath ".."
-  StrCmp $0 "" 0 invalid
-  ${UnStrStr} $0 $RelativePath ":"
-  StrCmp $0 "" 0 invalid
-  StrCpy $0 $RelativePath 1
-  StrCmp $0 "\" invalid
-  StrCmp $0 "/" invalid
-  StrCmp $RelativePath "" invalid
-  Push 1
-  Return
-  invalid:
-  Push 0
-FunctionEnd
-
-Function un.RemoveVersion
-  ClearErrors
-  FileOpen $FileHandle "$PayloadFolder\install-files.txt" r
-  IfErrors done_files
-  loop_files:
-    ClearErrors
-    FileReadUTF16LE $FileHandle $RelativePath
-    IfErrors close_files
-    ${TrimNewLines} $RelativePath $RelativePath
-    Call un.SafeRelative
-    Pop $0
-    ${If} $0 == 1
-      Delete "$PayloadFolder\$RelativePath"
-    ${EndIf}
-    Goto loop_files
-  close_files:
-  FileClose $FileHandle
-  done_files:
-  ClearErrors
-  FileOpen $FileHandle "$PayloadFolder\install-dirs.txt" r
-  IfErrors done_dirs
-  loop_dirs:
-    ClearErrors
-    FileReadUTF16LE $FileHandle $RelativePath
-    IfErrors close_dirs
-    ${TrimNewLines} $RelativePath $RelativePath
-    Call un.SafeRelative
-    Pop $0
-    ${If} $0 == 1
-      RMDir "$PayloadFolder\$RelativePath"
-    ${EndIf}
-    Goto loop_dirs
-  close_dirs:
-  FileClose $FileHandle
-  done_dirs:
-  Delete "$PayloadFolder\install-files.txt"
-  Delete "$PayloadFolder\install-dirs.txt"
-  RMDir "$PayloadFolder"
-FunctionEnd
+!include "UninstallFiles.nsh"
 
 Section "Uninstall"
+  StrCpy $UninstallFailed 0
   FindFirst $FolderHandle $FolderName "$INSTDIR\versions\*"
   version_loop:
     StrCmp $FolderName "" version_done
@@ -242,6 +189,11 @@ Section "Uninstall"
     Goto version_loop
   version_done:
   FindClose $FolderHandle
+  ${If} $UninstallFailed != 0
+    MessageBox MB_OK|MB_ICONEXCLAMATION "Не удалось удалить занятые файлы. Закройте NoteForge и повторите удаление. Ваши проекты сохранены." /SD IDOK
+    SetErrorLevel 1
+    Abort
+  ${EndIf}
   RMDir "$INSTDIR\versions"
   Delete "$SMPROGRAMS\Bred Studio\NoteForge.lnk"
   Delete "$SMPROGRAMS\Bred Studio\Удалить NoteForge.lnk"
