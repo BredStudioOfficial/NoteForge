@@ -33,8 +33,8 @@ def prepare(token, progress=None, paths=None):
     if progress:
         progress("Проверяем компоненты", None)
     if runtime_issues(paths):
-        if shutil.disk_usage(directory).free < 1024**3:
-            raise OSError("Для подготовки компонентов требуется 1 ГБ свободного места")
+        if shutil.disk_usage(directory).free < 2 * 1024**3:
+            raise OSError("Для подготовки компонентов требуется 2 ГБ свободного места")
         restore_runtime(
             paths,
             token=token,

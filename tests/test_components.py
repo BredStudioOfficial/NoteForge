@@ -39,6 +39,19 @@ def test_download_failure_preserves_previous_and_removes_partial(tmp_path, monke
     assert not list(tmp_path.glob("*.part"))
 
 
+def test_verified_download_cache_needs_no_network(tmp_path, monkeypatch):
+    target = tmp_path / "approved.msi"
+    target.write_bytes(b"authored approved fixture")
+    artifact = {"size": target.stat().st_size, "sha256": sha256_file(target)}
+    monkeypatch.setattr("urllib.request.urlopen", lambda *a, **k: pytest.fail("Network used"))
+    observed = []
+    assert (
+        download_verified(artifact, target, CancellationToken(), lambda *v: observed.append(v))
+        == target
+    )
+    assert observed == [(artifact["size"], artifact["size"])]
+
+
 def test_renderer_file_map_rejects_escape_and_damaged_dependency(tmp_path):
     parent = tmp_path / "component"
     parent.mkdir()
@@ -84,6 +97,7 @@ def test_audio_recovers_offline_and_bad_archive_preserves_existing_files(tmp_pat
     reason="Real verified publisher MSI and Windows Installer required",
 )
 def test_original_msi_preparation_hashes_pdf_and_preserved_previous(tmp_path, monkeypatch):
+    monkeypatch.setenv("NOTEFORGE_DATA_DIR", str(tmp_path / "runtime"))
     cache = Path(".tools/alpha2-audit/MuseScore-Studio-4.7.8.261202124-x86_64.msi").resolve()
     if not cache.is_file():
         pytest.skip("Pinned publisher MSI is not cached")
@@ -91,6 +105,7 @@ def test_original_msi_preparation_hashes_pdf_and_preserved_previous(tmp_path, mo
     def cached(artifact, destination, token, progress):
         assert sha256_file(cache) == artifact["sha256"]
         assert cache.stat().st_size == artifact["size"]
+        Path(destination).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(cache, destination)
         return destination
 

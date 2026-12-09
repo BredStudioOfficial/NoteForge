@@ -91,8 +91,8 @@ Section "NoteForge и необходимые компоненты" Main
   ${GetRoot} "$INSTDIR" $0
   ${DriveSpace} "$0\" "/D=F /S=M" $1
   ${If} ${Errors}
-  ${OrIf} $1 < 1200
-    MessageBox MB_OK|MB_ICONSTOP "Для установки требуется не менее 1,2 ГБ свободного места." /SD IDOK
+  ${OrIf} $1 < 2048
+    MessageBox MB_OK|MB_ICONSTOP "Для установки требуется не менее 2 ГБ свободного места." /SD IDOK
     SetErrorLevel 1
     Abort
   ${EndIf}

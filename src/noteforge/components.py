@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import logging
 import os
 import shutil
 import subprocess
@@ -11,7 +12,7 @@ import uuid
 import zipfile
 from pathlib import Path
 
-from noteforge.models import resource_root, sha256_file
+from noteforge.models import data_root, resource_root, sha256_file
 
 
 def verify_audio(directory, entry):
@@ -116,6 +117,17 @@ def download_verified(artifact, destination, token, progress=None):
     destination = Path(destination)
     destination.parent.mkdir(parents=True, exist_ok=True)
     token.check()
+    if (
+        destination.is_file()
+        and destination.stat().st_size == artifact["size"]
+        and sha256_file(destination) == artifact["sha256"]
+    ):
+        if progress:
+            progress(artifact["size"], artifact["size"])
+        return destination
+    logging.getLogger("noteforge.components").info(
+        "Downloading approved %s", artifact.get("filename")
+    )
     descriptor, temporary = tempfile.mkstemp(dir=destination.parent, suffix=".part")
     try:
         with os.fdopen(descriptor, "wb") as stream:
@@ -148,18 +160,30 @@ def install_renderer(destination, token, progress=None):
     destination = Path(destination).resolve()
     destination.parent.mkdir(parents=True, exist_ok=True)
     # The compressed download, expanded publisher payload and rollback need space.
-    if shutil.disk_usage(destination.parent).free < artifact["size"] + 700 * 1024**2:
+    if shutil.disk_usage(destination.parent).free < artifact["size"] + 1000 * 1024**2:
         raise OSError("Недостаточно места для установки нотного движка")
-    with tempfile.TemporaryDirectory(prefix="noteforge-renderer-", dir=destination.parent) as temp:
+    # Windows Installer rejects some paths around MAX_PATH, even though the
+    # application itself supports Unicode/long paths. Extract in a short OS temp
+    # directory, then copy the verified image beside its final destination.
+    with tempfile.TemporaryDirectory(prefix="nf-") as temp:
         folder = Path(temp)
-        installer = download_verified(artifact, folder / "publisher.msi", token, progress)
+        installer = download_verified(
+            artifact,
+            data_root() / "downloads" / (artifact["sha256"] + ".msi"),
+            token,
+            progress,
+        )
         target = folder / "prepared"
         # Administrative image extraction writes only to the staging directory;
         # it neither registers MuseScore nor installs another global application.
         # MSI properties require quotes around the value rather than the whole token.
         system = Path(os.environ.get("SystemRoot", "C:/Windows"))
         executable = system / "System32/msiexec.exe"
-        command = f'"{executable}" /a "{installer}" /qn /norestart TARGETDIR="{target}"'
+        log = data_root() / "logs" / ("renderer-msi-" + uuid.uuid4().hex + ".log")
+        log.parent.mkdir(parents=True, exist_ok=True)
+        command = (
+            f'"{executable}" /a "{installer}" /qn /norestart TARGETDIR="{target}" /l*v "{log}"'
+        )
         process = subprocess.Popen(
             command,
             executable=str(executable),
@@ -175,6 +199,7 @@ def install_renderer(destination, token, progress=None):
             process.wait()
             raise RuntimeError("Установка нотного движка превысила время ожидания") from None
         token.check()
+        logging.getLogger("noteforge.components").info("Renderer MSI exit code: %s", code)
         if code:
             raise RuntimeError("Не удалось установить нотный движок")
         verify_renderer(target, files, token)
@@ -187,13 +212,17 @@ def install_renderer(destination, token, progress=None):
             entry["managed_install"]["source_url"] + "\n", encoding="utf-8"
         )
         # Keep the previous directory intact, including any unexpected user files.
-        backup = destination.with_name(destination.name + ".previous-" + uuid.uuid4().hex)
-        if destination.exists():
-            destination.replace(backup)
-        try:
-            target.replace(destination)
-        except OSError:
-            if backup.exists():
-                backup.replace(destination)
-            raise
+        with tempfile.TemporaryDirectory(prefix="nf-", dir=destination.parent) as local:
+            promoted = Path(local) / "ready"
+            shutil.copytree(target, promoted)
+            verify_renderer(promoted, files, token)
+            backup = destination.with_name(destination.name + ".previous-" + uuid.uuid4().hex)
+            if destination.exists():
+                destination.replace(backup)
+            try:
+                promoted.replace(destination)
+            except OSError:
+                if backup.exists():
+                    backup.replace(destination)
+                raise
     return destination / "MuseScore 4/bin/MuseScore4.exe"
