@@ -1,5 +1,6 @@
 """Verified original-publisher download and transactional external tool preparation."""
 
+import hashlib
 import json
 import os
 import shutil
@@ -7,9 +8,68 @@ import subprocess
 import tempfile
 import urllib.request
 import uuid
+import zipfile
 from pathlib import Path
 
 from noteforge.models import resource_root, sha256_file
+
+
+def verify_audio(directory, entry):
+    directory = Path(directory).resolve()
+    for relative, expected in entry["bundle_files"].items():
+        path = (directory / relative).resolve()
+        if (
+            not path.is_relative_to(directory)
+            or not path.is_file()
+            or sha256_file(path) != expected
+        ):
+            raise ValueError("Аудиокомпонент требует восстановления")
+
+
+def repair_audio(root, entry, token):
+    """Repair from an embedded, pinned local archive without private GitHub access."""
+    root = Path(root).resolve()
+    destination = root / "components/ffmpeg"
+    try:
+        verify_audio(destination, entry)
+        return
+    except (OSError, ValueError):
+        pass
+    archive = (root / entry["repair_archive"]["path"]).resolve()
+    if (
+        not archive.is_relative_to(root)
+        or not archive.is_file()
+        or sha256_file(archive) != entry["repair_archive"]["sha256"]
+    ):
+        raise ValueError("Резервный компонент повреждён. Повторите установку NoteForge.")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="noteforge-audio-", dir=destination.parent) as temp:
+        prepared = Path(temp) / "prepared"
+        prepared.mkdir()
+        with zipfile.ZipFile(archive) as source:
+            names = source.namelist()
+            if len(names) != len(set(names)) or set(names) != set(entry["bundle_files"]):
+                raise ValueError("Состав резервного компонента не совпадает")
+            for name in names:
+                token.check()
+                target = (prepared / name).resolve()
+                if not target.is_relative_to(prepared.resolve()):
+                    raise ValueError("Недопустимый путь резервного компонента")
+                data = source.read(name)
+                if hashlib.sha256(data).hexdigest() != entry["bundle_files"][name]:
+                    raise ValueError("Контрольная сумма резервного файла не совпадает")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+        token.check()
+        backup = destination.with_name(destination.name + ".previous-" + uuid.uuid4().hex)
+        if destination.exists():
+            destination.replace(backup)
+        try:
+            prepared.replace(destination)
+        except OSError:
+            if backup.exists():
+                backup.replace(destination)
+            raise
 
 
 def renderer_approval():

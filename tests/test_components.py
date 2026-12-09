@@ -2,11 +2,12 @@ import hashlib
 import io
 import os
 import shutil
+import zipfile
 from pathlib import Path
 
 import pytest
 
-from noteforge.components import download_verified, install_renderer, verify_renderer
+from noteforge.components import download_verified, install_renderer, repair_audio, verify_renderer
 from noteforge.core import CancellationToken, CancelledError, DrumEvent, MusicalGrid
 from noteforge.export import export_musicxml
 from noteforge.models import sha256_file
@@ -49,6 +50,33 @@ def test_renderer_file_map_rejects_escape_and_damaged_dependency(tmp_path):
     dependency.write_bytes(b"broken")
     with pytest.raises(ValueError, match="восстановления"):
         verify_renderer(parent, {"needed.dll": hashlib.sha256(b"expected").hexdigest()})
+
+
+def test_audio_recovers_offline_and_bad_archive_preserves_existing_files(tmp_path, monkeypatch):
+    target = tmp_path / "components/ffmpeg"
+    target.mkdir(parents=True)
+    (target / "user-project.nforge").write_bytes(b"keep")
+    archive = tmp_path / "repair.zip"
+    with zipfile.ZipFile(archive, "w") as stream:
+        stream.writestr("bin/ffmpeg.exe", b"verified authored executable fixture")
+    entry = {
+        "bundle_files": {
+            "bin/ffmpeg.exe": hashlib.sha256(b"verified authored executable fixture").hexdigest()
+        },
+        "repair_archive": {"path": "repair.zip", "sha256": "0" * 64},
+    }
+    with pytest.raises(ValueError, match="Резервный компонент повреждён"):
+        repair_audio(tmp_path, entry, CancellationToken())
+    assert (target / "user-project.nforge").read_bytes() == b"keep"
+    entry["repair_archive"]["sha256"] = sha256_file(archive)
+    monkeypatch.setattr("urllib.request.urlopen", lambda *a, **k: pytest.fail("Network used"))
+    repair_audio(tmp_path, entry, CancellationToken())
+    assert (target / "bin/ffmpeg.exe").read_bytes() == b"verified authored executable fixture"
+    previous = next((tmp_path / "components").glob("ffmpeg.previous-*"))
+    assert (previous / "user-project.nforge").read_bytes() == b"keep"
+    # A healthy component is not recopied, even if recovery media becomes missing.
+    archive.unlink()
+    repair_audio(tmp_path, entry, CancellationToken())
 
 
 @pytest.mark.skipif(

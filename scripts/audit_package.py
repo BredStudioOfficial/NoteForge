@@ -59,6 +59,12 @@ def audit_package(package, manifest, report_path):
                     or sha256(index) != install["file_map_sha256"]):
                 failures.append("Missing or altered external component file map")
     for entry in manifest.get("redistributed_programs", []):
+        repair = entry.get("repair_archive")
+        if repair:
+            archive = (package / repair["path"]).resolve()
+            if (not archive.is_relative_to(package) or not archive.is_file()
+                    or sha256(archive) != repair["sha256"]):
+                failures.append("Missing or altered component recovery archive")
         for relative, expected in entry["bundle_files"].items():
             path = (package / "components/ffmpeg" / relative).resolve()
             if (not path.is_relative_to(package) or not path.is_file() or sha256(path) != expected):

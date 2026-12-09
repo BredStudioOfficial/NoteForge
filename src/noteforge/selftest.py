@@ -1,6 +1,7 @@
 """Real, network-free acceptance probe, also runnable inside the Windows executable."""
 
 import ctypes
+import gc
 import json
 import os
 import sys
@@ -81,6 +82,8 @@ def run(output, model_path, separator_directory=None):
         tk_version = app.tk.call("info", "patchlevel")
     finally:
         app.destroy()
+        app = None
+        gc.collect()
     separation = None
     if separator_directory:
         from noteforge.separation import SpleeterSeparator

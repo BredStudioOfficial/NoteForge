@@ -165,6 +165,13 @@ def validate_manifest(root=ROOT):
                     or digest(path) != notice["sha256"]):
                 raise ValueError("Changed system-service notice")
     for program in manifest.get("redistributed_programs", []):
+        repair = program.get("repair_archive")
+        if repair and (
+            repair.get("path") != "resources/ffmpeg-repair.zip"
+            or not re.fullmatch(r"[0-9a-f]{64}", repair.get("sha256", ""))
+            or not isinstance(repair.get("size"), int) or repair["size"] <= 0
+        ):
+            raise ValueError("Invalid local recovery archive approval")
         if (
             program.get("name") != "ffmpeg-audio"
             or program.get("license") != "LGPL-2.1-or-later"

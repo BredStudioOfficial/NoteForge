@@ -39,7 +39,7 @@ def prepare(token, progress=None, paths=None):
             paths,
             token=token,
             progress=lambda received, total: progress(
-                f"Загружено {received / 1048576:.1f} из {total / 1048576:.1f} МБ",
+                f"Подготовлено {received / 1048576:.1f} из {total / 1048576:.1f} МБ",
                 received / max(1, total),
             )
             if progress

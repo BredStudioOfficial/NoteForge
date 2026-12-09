@@ -5,7 +5,13 @@ import os
 import shutil
 from pathlib import Path
 
-from noteforge.components import install_renderer, renderer_approval, verify_renderer
+from noteforge.components import (
+    install_renderer,
+    renderer_approval,
+    repair_audio,
+    verify_audio,
+    verify_renderer,
+)
 from noteforge.models import (
     approved_model,
     data_root,
@@ -69,16 +75,10 @@ def runtime_issues(paths):
         if not audio:
             issues.append("Чтение аудио")
         else:
-            folder = resource_root() / "components/ffmpeg"
-            for relative, expected_hash in audio["binary_hashes"].items():
-                path = (folder / relative).resolve()
-                if (
-                    not path.is_relative_to(folder.resolve())
-                    or not path.is_file()
-                    or sha256_file(path) != expected_hash
-                ):
-                    issues.append("Чтение аудио")
-                    break
+            try:
+                verify_audio(resource_root() / "components/ffmpeg", audio)
+            except (OSError, ValueError):
+                issues.append("Чтение аудио")
     system = Path(os.environ.get("SystemRoot", "C:/Windows"))
     if not (system / "System32/WindowsPowerShell/v1.0/powershell.exe").is_file():
         issues.append("Просмотр нот")
@@ -104,6 +104,12 @@ def renderer_ready(program):
 
 def restore_runtime(paths, *, token, progress=None):
     """Restore approved models and the independent publisher-provided score engine."""
+    if is_packaged():
+        manifest = json.loads(
+            (resource_root() / "license_manifest.json").read_text(encoding="utf-8")
+        )
+        audio = next(e for e in manifest["redistributed_programs"] if e["name"] == "ffmpeg-audio")
+        repair_audio(resource_root(), audio, token)
     ids = (("oaf-drums-onnx", "oaf"), ("spleeter-4stems-onnx", "spleeter"))
     sizes = {
         name: sum(a["size"] for a in approved_model(model_id=name)["artifacts"]) for name, _ in ids

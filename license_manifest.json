@@ -1705,7 +1705,12 @@
           "sha256": "e6dc72d5665a1ebd6dcc841de59278dad4ca77ecc47b03f1064a55c3e9ea8bb8"
         }
       ],
-      "obligations": "Independent ffmpeg/ffprobe executables only; full matching unmodified source, build recipe and LGPL accompany the component. Microsoft CRT is unchanged and separately covered by the existing CPython Windows runtime approval. No restriction on component modification/reverse engineering is added by NoteForge."
+      "obligations": "Independent ffmpeg/ffprobe executables only; full matching unmodified source, build recipe and LGPL accompany the component. Microsoft CRT is unchanged and separately covered by the existing CPython Windows runtime approval. No restriction on component modification/reverse engineering is added by NoteForge.",
+      "repair_archive": {
+        "path": "resources/ffmpeg-repair.zip",
+        "sha256": "bd59b06aa3cef5ce6fccc191c69c00cf69d90d9772fabfc1add7f01fd469b990",
+        "size": 15602352
+      }
     }
   ],
   "installer_tools": [
