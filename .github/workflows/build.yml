@@ -50,8 +50,11 @@ jobs:
         if: github.ref_type == 'tag'
         run: python scripts/check_release_ready.py
       - run: python main.py models download
+        if: github.ref_type != 'tag'
       - run: python main.py models download --name spleeter-4stems-onnx
+        if: github.ref_type != 'tag'
       - name: Build and verify Windows development candidate with MSVC
+        if: github.ref_type != 'tag'
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -66,11 +69,12 @@ jobs:
           }
           if ($LASTEXITCODE -ne 0) { throw 'MSVC activation failed' }
           Get-Command cl | Select-Object Source
-          if ($env:GITHUB_REF_TYPE -eq 'tag') {
-            ./scripts/build.ps1
-          } else {
-            ./scripts/build.ps1 -Candidate
-          }
+          ./scripts/build.ps1 -Candidate
+      - name: Promote the exact clean-Windows-accepted installer
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m scripts.promote_candidate
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ github.ref_type == 'tag' && 'windows-release' || 'windows-candidate' }}

@@ -1,0 +1,39 @@
+{
+  "version": "0.1.0-alpha.2",
+  "passed": false,
+  "clean_windows": false,
+  "installer_sha256": null,
+  "build_run_id": null,
+  "source_commit": null,
+  "environment": {
+    "windows_build": null,
+    "python_preinstalled": null,
+    "ffmpeg_preinstalled": null,
+    "musescore_preinstalled": null,
+    "models_preinstalled": null,
+    "developer_configuration": null
+  },
+  "checks": {
+    "installation": false,
+    "launch_shortcut": false,
+    "real_audio_analysis": false,
+    "playback": false,
+    "embedded_pdf": false,
+    "pdf_export": false,
+    "midi_export": false,
+    "musicxml_export": false,
+    "offline": false,
+    "project_roundtrip": false,
+    "reinstall": false,
+    "upgrade": false,
+    "uninstall_preserves_projects": false,
+    "download_failure": false,
+    "cancelled_installation": false,
+    "corrupt_component_repair": false,
+    "insufficient_disk_space": false,
+    "cyrillic_paths": false,
+    "cpu_without_gpu": false
+  },
+  "evidence": [],
+  "note": "Template only. Fill from actual clean-Windows tests; never use developer-host tests as clean acceptance."
+}
