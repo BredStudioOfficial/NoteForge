@@ -15,10 +15,21 @@ licenses/ffmpeg/9.1. Профиль сборки: только WAV/MP3/FLAC/M4A/
 линкуются с FFmpeg: только независимые процессы ffmpeg/ffprobe и обычные аудиофайлы.
 
 Собирается MSVC на лицензированном hosted Windows-2022 (правила MSVC из аудита
-Alpha 1 сохраняются). Предустановленные MSYS2 bash/GNU make — независимые инструменты
-сборки; их бинарники в приложение не включаются. Новые инструменты автоматически
-не устанавливаются. Нет дополнительной платы за использование FFmpeg/GNU tools
+Alpha 1 сохраняются). MSYS2 bash и GNU make — независимые инструменты
+сборки; их бинарники в приложение не включаются. Нет дополнительной платы за FFmpeg/GNU tools
 и нет раскрытия исходников NoteForge вследствие запуска отдельной программы.
+
+Первый run 48239803184 остановился до компиляции: MSYS2 GNU Make отсутствовал.
+Выбран официальный MSYS2 make4.4.1-3 x86_64, SHA-256
+`af0bdba17f06fe037f0194069adaa31a8fe45f1a11381501896aea1fae37bd5d`,
+https://repo.msys2.org/msys/x86_64/make-4.4.1-3-x86_64.pkg.tar.zst.
+Проверен хеш из https://packages.msys2.org/packages/make, GPLv3 сохранена полностью
+в licenses/build-tools/make/4.4.1/COPYING. Исходники GNU Make4.4.1:
+https://ftp.gnu.org/gnu/make/make-4.4.1.tar.gz, SHA-256
+`dd16fb1d67bfab79a72f5e8390735c49e3e8e70b4945a15ab1f81ddb78658fb3`;
+MSYS2 source recipe: https://mirror.msys2.org/msys/sources/make-4.4.1-3.src.tar.zst.
+Системный Windows tar извлекает только usr/bin/make.exe после SHA-проверки архива,
+без установки глобального пакета и без обновления compiler/toolchain.
 
 Полный соответствующий исходный архив, оригинальные лицензии и BUILD_RECIPE.sh
 сопровождают результат сборки. Источники не меняются. Динамические библиотеки

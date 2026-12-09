@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "9.1"
 SOURCE_SHA256 = "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433"
+MAKE_SHA256 = "af0bdba17f06fe037f0194069adaa31a8fe45f1a11381501896aea1fae37bd5d"
 
 
 def sha256(path):
@@ -24,11 +25,22 @@ def main():
     if sys.platform != "win32" or not shutil.which("cl"):
         raise SystemExit("An activated Windows MSVC x64 environment is required")
     bash = Path("C:/msys64/usr/bin/bash.exe")
-    make = bash.parent / "make.exe"
-    if not bash.is_file() or not make.is_file():
-        raise SystemExit("Preinstalled MSYS2 bash/make required; no tools auto-installed")
+    if not bash.is_file():
+        raise SystemExit("Preinstalled MSYS2 bash required")
     work = ROOT / ".tools/ffmpeg-build"
     work.mkdir(parents=True, exist_ok=True)
+    tool_package = work / "make-4.4.1-3-x86_64.pkg.tar.zst"
+    with urllib.request.urlopen("https://repo.msys2.org/msys/x86_64/" + tool_package.name,
+                                timeout=60) as response:
+        tool_package.write_bytes(response.read(2 * 1024 * 1024))
+    if sha256(tool_package) != MAKE_SHA256:
+        raise SystemExit("GNU Make package checksum mismatch")
+    tool_directory = work / "build-tools"
+    tool_directory.mkdir(exist_ok=True)
+    tar = Path(os.environ["SystemRoot"]) / "System32/tar.exe"
+    subprocess.run([tar, "-xf", tool_package, "-C", tool_directory, "usr/bin/make.exe"],
+                   check=True)
+    make = tool_directory / "usr/bin/make.exe"
     archive_path = work / f"ffmpeg-{VERSION}.tar.xz"
     if not archive_path.exists():
         with urllib.request.urlopen(f"https://ffmpeg.org/releases/{archive_path.name}",
@@ -51,7 +63,9 @@ def main():
     environment = os.environ.copy()
     environment["NOTEFORGE_FFMPEG_SOURCE"] = str(source)
     environment["NOTEFORGE_FFMPEG_OUTPUT"] = str(output)
+    environment["NOTEFORGE_MAKE"] = str(make)
     environment["PATH"] += ";C:/msys64/usr/bin"
+    subprocess.run([make, "--version"], env=environment, check=True)
     subprocess.run([bash, "--noprofile", "--norc", "scripts/build_ffmpeg.sh"],
                    cwd=ROOT, env=environment, check=True)
     binary = output / "bin"

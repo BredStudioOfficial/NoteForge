@@ -13,5 +13,6 @@ prefix="$(cygpath -u "$NOTEFORGE_FFMPEG_OUTPUT")"
   --enable-parser=mpegaudio,flac,aac,vorbis,opus \
   --enable-filter=aresample,aformat,anull \
   --enable-encoder=pcm_s16le --enable-muxer=wav
-make -j4
-make install
+makecmd="$(cygpath -u "$NOTEFORGE_MAKE")"
+"$makecmd" -j4
+"$makecmd" install
