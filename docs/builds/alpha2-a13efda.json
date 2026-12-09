@@ -18,7 +18,13 @@
     "packaged_app_smoke_passed": true
   },
   "clean_windows_accepted": false,
-  "release_created": false,
+  "release_created": true,
   "external_pc_status": "Owner has a second PC; awaiting actual installation results",
-  "notes": "Test candidate only. No Portable ZIP in user artifact. GitHub Actions download requires sign-in; repository itself is public."
+  "notes": "Owner explicitly authorized publication as a test Pre-release before clean-Windows acceptance. Exact verified installer; no readiness flags changed.",
+  "release_url": "https://github.com/BredStudioOfficial/NoteForge/releases/tag/v0.1.0-alpha.2",
+  "release_id": 475131675,
+  "release_prerelease": true,
+  "release_publication_authorized_by_owner": true,
+  "installer_download_url": "https://github.com/BredStudioOfficial/NoteForge/releases/download/v0.1.0-alpha.2/NoteForge_0.1.0-alpha.2_Setup.exe",
+  "anonymous_installer_download_verified": true
 }

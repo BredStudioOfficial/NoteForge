@@ -1,3 +1,27 @@
+# Alpha 2 опубликована в Releases — 09.12.2026 16:13
+
+По прямому указанию владельца опубликован тестовый Pre-release
+NoteForge 0.1.0 Alpha 2, тегv0.1.0-alpha.2 наa13efda60f6b7fca2ccf3c14f265b7c0d23b3622.
+https://github.com/BredStudioOfficial/NoteForge/releases/tag/v0.1.0-alpha.2
+Прямой Setup:
+https://github.com/BredStudioOfficial/NoteForge/releases/download/v0.1.0-alpha.2/NoteForge_0.1.0-alpha.2_Setup.exe
+
+GitHubRelease475131675: draft=false,prerelease=true. Все4asset загружены и
+проверены по размеру и серверномуSHA256digest: Setup,SHA256SUMS,WORK_REPORT_RU,
+PACKAGE_TEST_REPORT. SHA Setup4fe4f2e76ac3f0e65626eae82f47d111ff75a98d5097c955c1ade51de942f4e4,
+59735384байта. Анонимный GET Setup вернул200, размер совпадает, заголовок MZ;
+вход GitHub для этого прямого скачивания не требуется.
+
+Это отдельное разрешение владельца на тестовую публикацию до полной приёмки
+на втором чистом ПК. Не записывать clean_windows_accepted=true и не менять
+release-readiness false: проверка не выполнялась. Автоматический барьер не ослаблен.
+Release notes и свежий внешний WORK_REPORT явно указывают этот статус.
+Alpha1/tag/assets не изменялись. Исходный Setup не пересобирался и не менялся.
+
+Инструкция для второгоПК обновлена на Releases/прямойSetup; Actions больше не
+является основным способом получения этой версии. Ждём фактический результат
+установки/подготовки/GUI/нот на отдельномПК, затем остальные сценарии приёмки.
+
 # Готовая сборка для второго ПК — 09.12.2026 15:49
 
 Репозиторий Public: https://github.com/BredStudioOfficial/NoteForge.
