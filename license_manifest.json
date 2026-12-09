@@ -1614,5 +1614,74 @@
         }
       ]
     }
+  ],
+  "redistributed_programs": [
+    {
+      "name": "ffmpeg-audio",
+      "version": "9.1",
+      "status": "approved",
+      "license": "LGPL-2.1-or-later",
+      "integration": "separate-process",
+      "commercial_use": true,
+      "redistribution": true,
+      "source_included": true,
+      "source_modified": false,
+      "fees_required": false,
+      "noteforge_source_disclosure": false,
+      "gpl_enabled": false,
+      "nonfree_enabled": false,
+      "network_enabled": false,
+      "source_filename": "ffmpeg-9.1.tar.xz",
+      "source_sha256": "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433",
+      "source": "https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz",
+      "evidence": [
+        "https://ffmpeg.org/legal.html",
+        "https://github.com/BredStudioOfficial/NoteForge/actions/runs/48243161827",
+        "docs/FFMPEG_COMPONENT_AUDIT_RU.md"
+      ],
+      "build_run_id": 48243161827,
+      "binary_hashes": {
+        "bin/avcodec-63.dll": "e04b0c2b825cf9e69baef3a570bcbca3234c41a707f686cac463c1693bef3345",
+        "bin/avfilter-12.dll": "7204889b9cd7349bb2714c97716dbdf8b9297c949403ec845d5e393fd6091c8c",
+        "bin/avformat-63.dll": "9e19594d899a73cc0a2323e26ea1f424a241e166ce4d26059a86bd5e1457d100",
+        "bin/avutil-61.dll": "adc196342bebd98c815507f24ce951ee3ec30d1f7524dfaceabeb3688599df87",
+        "bin/ffmpeg.exe": "729cb0a5e9ad7feceba2066c690201b11d72fac55ef3c7afefe371a1a4123df8",
+        "bin/ffprobe.exe": "908fe6a777481a5ef5c1b8bc0887a8cc5cb23ffd9b26c8164fe97a36f3cd4b26",
+        "bin/swresample-7.dll": "4b7b3f9f67e55607ae4c98cb5a4371526bdf7c8333a43e9d8225069a83241a44",
+        "bin/vcruntime140.dll": "d66c3b47091ceb3f8d3cc165a43d285ae919211a0c0fcb74491ee574d8d464f8",
+        "bin/vcruntime140_1.dll": "1758085a61527b427c4380f0c976d29a8bee889f2ac480c356a3f166433bf70e"
+      },
+      "bundle_files": {
+        "BUILD_RECIPE.sh": "c91fd30ee58c000bd15f48c84686c20d665b51bc9749d9572ecfd409f88757a9",
+        "ffmpeg-9.1.tar.xz": "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433",
+        "bin/avcodec-63.dll": "e04b0c2b825cf9e69baef3a570bcbca3234c41a707f686cac463c1693bef3345",
+        "bin/avfilter-12.dll": "7204889b9cd7349bb2714c97716dbdf8b9297c949403ec845d5e393fd6091c8c",
+        "bin/avformat-63.dll": "9e19594d899a73cc0a2323e26ea1f424a241e166ce4d26059a86bd5e1457d100",
+        "bin/avutil-61.dll": "adc196342bebd98c815507f24ce951ee3ec30d1f7524dfaceabeb3688599df87",
+        "bin/ffmpeg.exe": "729cb0a5e9ad7feceba2066c690201b11d72fac55ef3c7afefe371a1a4123df8",
+        "bin/ffprobe.exe": "908fe6a777481a5ef5c1b8bc0887a8cc5cb23ffd9b26c8164fe97a36f3cd4b26",
+        "bin/swresample-7.dll": "4b7b3f9f67e55607ae4c98cb5a4371526bdf7c8333a43e9d8225069a83241a44",
+        "bin/vcruntime140.dll": "d66c3b47091ceb3f8d3cc165a43d285ae919211a0c0fcb74491ee574d8d464f8",
+        "bin/vcruntime140_1.dll": "1758085a61527b427c4380f0c976d29a8bee889f2ac480c356a3f166433bf70e",
+        "licenses/COPYING.LGPLv2.1": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
+        "licenses/CREDITS": "28ecc96d495fa5ad48c76739a8f8d2c8980548d7a171585a6eb3f27a9ac8e4a2",
+        "licenses/LICENSE.md": "e6dc72d5665a1ebd6dcc841de59278dad4ca77ecc47b03f1064a55c3e9ea8bb8"
+      },
+      "notices": [
+        {
+          "path": "licenses/ffmpeg/9.1/COPYING.LGPLv2.1",
+          "sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30"
+        },
+        {
+          "path": "licenses/ffmpeg/9.1/CREDITS",
+          "sha256": "28ecc96d495fa5ad48c76739a8f8d2c8980548d7a171585a6eb3f27a9ac8e4a2"
+        },
+        {
+          "path": "licenses/ffmpeg/9.1/LICENSE.md",
+          "sha256": "e6dc72d5665a1ebd6dcc841de59278dad4ca77ecc47b03f1064a55c3e9ea8bb8"
+        }
+      ],
+      "obligations": "Independent ffmpeg/ffprobe executables only; full matching unmodified source, build recipe and LGPL accompany the component. Microsoft CRT is unchanged and separately covered by the existing CPython Windows runtime approval. No restriction on component modification/reverse engineering is added by NoteForge."
+    }
   ]
 }

@@ -21,7 +21,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.11'
+          python-version: '3.11.0'
       - name: Validate commercial licenses before installation
         run: python scripts/check_licenses.py
       - name: Download approved NumPy built with MSVC

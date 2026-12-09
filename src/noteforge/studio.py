@@ -10,9 +10,10 @@ from datetime import datetime
 from pathlib import Path
 from tkinter import filedialog, ttk
 
+from noteforge import __version__
 from noteforge.audio import inspect_audio
 from noteforge.export import export_musicxml
-from noteforge.models import data_root
+from noteforge.models import data_root, resource_root
 from noteforge.pipeline import analyze
 from noteforge.rendering import render_pdf
 from noteforge.runtime import restore_runtime, runtime_issues, runtime_paths
@@ -225,8 +226,10 @@ class Studio(EditorStudio):
         self.content.pack(fill="both", expand=True)
         self.screens = {name: ttk.Frame(self.content) for name in ("home", "process", "result")}
         home = self.screens["home"]
-        ttk.Label(home, textvariable=self.song_title, style="Hero.TLabel").pack(pady=(35, 10))
-        ttk.Label(home, textvariable=self.song_artist, style="Sub.TLabel").pack(pady=(0, 22))
+        home_title = ttk.Label(home, textvariable=self.song_title, style="Hero.TLabel")
+        home_title.pack(pady=(16, 6))
+        home_artist = ttk.Label(home, textvariable=self.song_artist, style="Sub.TLabel")
+        home_artist.pack(pady=(0, 12))
         drop = tk.Canvas(home, background=PANEL, highlightthickness=0, height=180)
         self.drop_area = drop
         drop.pack(fill="x", padx=75, pady=10)
@@ -262,13 +265,20 @@ class Studio(EditorStudio):
 
         drop.bind("<Configure>", drop_art)
         self._draw_drop = drop_art
+
+        def resize_home(event):
+            drop.configure(height=max(80, min(180, event.height - 330)))
+            home_title.configure(wraplength=max(400, event.width - 100))
+            home_artist.configure(wraplength=max(400, event.width - 100))
+
+        home.bind("<Configure>", resize_home)
         drop.bind("<Button-1>", lambda _: self.open_audio())
-        Action(home, "Выбрать композицию", self.open_audio, width=240).pack(pady=12)
-        ttk.Label(home, textvariable=self.song_info, style="Sub.TLabel").pack(pady=8)
+        Action(home, "Выбрать композицию", self.open_audio, width=240).pack(pady=7)
+        ttk.Label(home, textvariable=self.song_info, style="Sub.TLabel").pack(pady=4)
         self.analyze_button = Action(
             home, "Распознать", self.start_analysis, primary=True, width=260
         )
-        self.analyze_button.pack(pady=(15, 5))
+        self.analyze_button.pack(pady=(8, 4))
         ttk.Label(home, text="Барабаны  ·  Локальная обработка", style="Muted.TLabel").pack(pady=6)
         process = self.screens["process"]
         ttk.Label(process, textvariable=self.song_title, style="Hero.TLabel").pack(pady=(70, 18))
@@ -604,6 +614,36 @@ class Studio(EditorStudio):
         ).pack(pady=10)
         Action(body, "Расширенные настройки", self.advanced_settings, width=300).pack(pady=10)
         Action(body, "Диагностика", self.diagnostics.deiconify, width=300).pack(pady=10)
+        Action(body, "О программе и лицензии", self.about, width=300).pack(pady=10)
+
+    def about(self):
+        dialog = tk.Toplevel(self)
+        dialog.title("О программе — NoteForge")
+        dialog.configure(background=BG)
+        dialog.geometry("820x600")
+        body = ttk.Frame(dialog, padding=20)
+        body.pack(fill="both", expand=True)
+        ttk.Label(body, text=f"NoteForge {__version__} · Bred Studio", style="Title.TLabel").pack(
+            anchor="w", pady=(0, 15)
+        )
+        text = tk.Text(
+            body,
+            background=PANEL,
+            foreground=TEXT,
+            wrap="word",
+            borderwidth=0,
+            font=("Segoe UI", 10),
+            padx=15,
+            pady=15,
+        )
+        scroll = ttk.Scrollbar(body, orient="vertical", command=text.yview)
+        text.configure(yscrollcommand=scroll.set)
+        scroll.pack(side="right", fill="y")
+        text.pack(fill="both", expand=True)
+        text.insert(
+            "1.0", (resource_root() / "THIRD_PARTY_LICENSES.md").read_text(encoding="utf-8")
+        )
+        text.configure(state="disabled")
 
     def advanced_settings(self):
         dialog = tk.Toplevel(self)

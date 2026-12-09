@@ -59,3 +59,21 @@ This product includes software developed by the OpenSSL Project for use in the
 OpenSSL Toolkit (http://www.openssl.org/).
 This product includes cryptographic software written by Eric Young (eay@cryptsoft.com).
 This product includes software written by Tim Hudson (tjh@cryptsoft.com).
+
+
+## FFmpeg audio component 9.1 (Alpha 2)
+
+NoteForge запускает отдельные ffmpeg/ffprobe; не линкуется с их библиотеками.
+This software uses libraries from the FFmpeg project under LGPLv2.1 or later.
+Copyright (c) 2000-2026 the FFmpeg developers.
+Исходники соответствуют binaries и включены полностью, без изменения:
+components/ffmpeg/ffmpeg-9.1.tar.xz. Там же BUILD_RECIPE.sh и оригинальные лицензии.
+Исходный источник: https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz.
+Включены только разрешённые аудиодекодеры; network/GPL/nonfree отключены.
+Права на FFmpeg принадлежат его авторам. NoteForge не ограничивает исследование,
+модификацию или замену независимого компонента под его собственными условиями;
+автоматическая проверка целостности относится к поддерживаемому профилю установки.
+Microsoft CRT из исходного CPython-пакета поставляется без изменений под ранее
+сохранёнными Windows-условиями; он не перелицензируется под LGPL.
+GNU Make 4.4.1 (GPLv3+) используется только отдельной программой на build runner,
+не входит в устанавливаемый пакет. Полный текст лицензии сохранён отдельно.

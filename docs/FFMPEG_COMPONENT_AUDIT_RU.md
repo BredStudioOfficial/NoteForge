@@ -59,3 +59,21 @@ FFmpeg остаются заменяемыми, имена не скрывают
 запуск с System32-only PATH, записать hashes в реестр компонентов и пройти
 чистую установку. Это не заменяет оценку применимых к распространению патентных
 прав в соответствующей юрисдикции; платные кодеки/библиотеки не подключаются.
+
+
+## Допуск проверенного аудиокомпонента
+
+Build48243161827 успешен. Все SHA-256 BUILD_REPORT проверены после скачивания.
+PE imports всех9 native-файлов: только собственные FFmpeg DLL, ранее проверенный
+vcruntime140 и Windows Kernel32/Shell32/Bcrypt/UCRT. GCC/MinGW/сетевых/codec DLL нет.
+Полная конфигурация -buildconf корректна (исправление MSYSPATH подтверждено).
+WAV/MP3/FLAC/M4A/OGG с кириллицей реально декодированы в PCM16 44100 mono по4с,
+из постороннего cwd с PATH только System32. ffprobe также работает.
+
+В license_manifest.json добавлен строго ограниченный redistributed_programs entry:
+9 native binaries и14 файлов bundle, включая полный source archive/recipe/licenses.
+Stage копирует только эти файлы после проверки всех hashes до первой записи.
+*.lib, headers и примеры внутреннего build artifact в приложение не копируются.
+Package audit теперь проверяет также bundle/source/notice hashes. MS CRT остаётся
+покрыт отдельными исходными CPython Windows условиями, не LGPL.
+Это допуск аудиокомпонента, не допуск Alpha2 installer/чистой Windows.

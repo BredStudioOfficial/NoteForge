@@ -23,6 +23,7 @@ def audit_copy(tmp_path):
     entries = manifest["packages"] + manifest["models"]
     entries += manifest.get("platform_components", []) + manifest.get("external_programs", [])
     entries += manifest.get("system_services", [])
+    entries += manifest.get("redistributed_programs", [])
     for entry in entries:
         for notice in entry["notices"]:
             target = f"licenses/{count}.txt"

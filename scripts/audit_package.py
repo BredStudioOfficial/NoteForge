@@ -20,6 +20,10 @@ def audit_package(package, manifest, report_path):
     for entry in manifest.get("platform_components", []):
         if entry.get("status") == "approved":
             owners.update({artifact["sha256"]: entry["name"] for artifact in entry["artifacts"]})
+    for entry in manifest.get("redistributed_programs", []):
+        if entry.get("status") == "approved":
+            for value in entry["binary_hashes"].values():
+                owners.setdefault(value, entry["name"])
     inventory, failures = [], []
     for path in sorted(package.rglob("*")):
         if not path.is_file():
@@ -39,12 +43,18 @@ def audit_package(package, manifest, report_path):
     entries = manifest["packages"] + manifest.get("models", [])
     entries += manifest.get("platform_components", []) + manifest.get("external_programs", [])
     entries += manifest.get("system_services", [])
+    entries += manifest.get("redistributed_programs", [])
     for entry in entries:
         for notice in entry.get("notices", []):
             path = (package / notice["path"]).resolve()
             if (not path.is_relative_to(package) or not path.is_file()
                     or sha256(path) != notice["sha256"]):
                 failures.append(f"Missing or altered package notice: {notice['path']}")
+    for entry in manifest.get("redistributed_programs", []):
+        for relative, expected in entry["bundle_files"].items():
+            path = (package / "components/ffmpeg" / relative).resolve()
+            if (not path.is_relative_to(package) or not path.is_file() or sha256(path) != expected):
+                failures.append(f"Missing or altered component file: {relative}")
     if not (package / "NoteForge.exe").is_file():
         failures.append("NoteForge.exe is missing")
     report_path = Path(report_path)

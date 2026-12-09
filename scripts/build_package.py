@@ -55,6 +55,9 @@ def main():
     shutil.copytree(ROOT / "licenses", package / "licenses")
     shutil.copytree(ROOT / "assets", package / "assets")
     shutil.copytree(ROOT / "resources", package / "resources")
+    from stage_components import stage_package_components
+
+    stage_package_components(package)
     files = sorted(path.relative_to(package).as_posix() for path in package.rglob("*")
                    if path.is_file())
     (output / "file-list.json").write_text(json.dumps(files, indent=2), encoding="utf-8")

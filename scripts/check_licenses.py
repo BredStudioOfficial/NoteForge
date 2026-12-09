@@ -136,6 +136,34 @@ def validate_manifest(root=ROOT):
             if (not path.is_relative_to(root.resolve()) or not path.is_file()
                     or digest(path) != notice["sha256"]):
                 raise ValueError("Changed system-service notice")
+    for program in manifest.get("redistributed_programs", []):
+        if (
+            program.get("name") != "ffmpeg-audio"
+            or program.get("license") != "LGPL-2.1-or-later"
+            or program.get("status") != "approved"
+            or program.get("integration") != "separate-process"
+            or program.get("source_included") is not True
+            or program.get("source_modified") is not False
+            or program.get("gpl_enabled") is not False
+            or program.get("nonfree_enabled") is not False
+            or program.get("network_enabled") is not False
+            or program.get("fees_required") is not False
+            or program.get("noteforge_source_disclosure") is not False
+            or not program.get("evidence") or not program.get("binary_hashes")
+            or not program.get("bundle_files") or not program.get("notices")
+        ):
+            raise ValueError("Unreviewed redistributed program")
+        for relative, expected in program["bundle_files"].items():
+            if (Path(relative).is_absolute() or ".." in Path(relative).parts
+                    or not re.fullmatch(r"[0-9a-f]{64}", expected)):
+                raise ValueError("Unsafe component bundle file")
+        if program["bundle_files"].get(program["source_filename"]) != program["source_sha256"]:
+            raise ValueError("Missing corresponding component source")
+        for notice in program["notices"]:
+            path = (root / notice["path"]).resolve()
+            if (not path.is_relative_to(root.resolve()) or not path.is_file()
+                    or digest(path) != notice["sha256"]):
+                raise ValueError("Changed redistributed-program notice")
     return manifest, packages
 
 

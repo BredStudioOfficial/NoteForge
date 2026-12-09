@@ -20,6 +20,13 @@ jobs:
         with:
           python-version: '3.11.0'
       - run: python scripts/check_licenses.py
+      - name: Fetch approved minimal audio component
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: ffmpeg-audio-candidate
+          run-id: 48243161827
+          github-token: ${{ github.token }}
+          path: .tools/managed-build/ffmpeg
       - name: Download approved numerical dependency
         uses: actions/download-artifact@v8.0.2
         with:
