@@ -41,11 +41,15 @@ jobs:
         run: python main.py models download
       - name: Fetch and verify the commercially approved separator
         run: python main.py models download --name spleeter-4stems-onnx
-      - run: python -m pytest tests/ --junitxml=reports/pytest.xml
+      - name: Core and studio tests
+        run: python -m pytest tests/ --ignore=tests/test_ui.py --junitxml=reports/pytest.xml
+      - name: Legacy editor integration in its own GUI process
+        if: success() || failure()
+        run: python -m pytest tests/test_ui.py --junitxml=reports/pytest-editor.xml
       - name: Test report
         if: always()
         uses: actions/upload-artifact@v7.0.2
         with:
           name: test-report-${{ matrix.os }}
-          path: reports/pytest.xml
+          path: reports/pytest*.xml
           if-no-files-found: warn
