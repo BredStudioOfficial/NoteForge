@@ -1,0 +1,48 @@
+name: Reviewed FFmpeg audio component
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feature/**', 'fix/**']
+    paths: ['scripts/build_ffmpeg.py', 'scripts/build_ffmpeg.sh', '.github/workflows/ffmpeg-component.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11.0'
+      - name: Activate hosted MSVC and build approved source
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $vswhere = "${env:ProgramFiles(x86)}/Microsoft Visual Studio/Installer/vswhere.exe"
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'MSVC not installed' }
+          $vcvars = Join-Path $vs 'VC/Auxiliary/Build/vcvars64.bat'
+          cmd /c "`"$vcvars`" && set" | ForEach-Object {
+            if ($_ -match '^([^=]+)=(.*)$') { Set-Item -Path "Env:$($matches[1])" -Value $matches[2] }
+          }
+          if ($LASTEXITCODE -ne 0) { throw 'MSVC activation failed' }
+          python scripts/build_ffmpeg.py
+          if ($LASTEXITCODE -ne 0) { throw 'FFmpeg build failed' }
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ffmpeg-audio-candidate
+          path: dist/ffmpeg/**
+          if-no-files-found: error
+      - name: Build diagnostics
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ffmpeg-build-diagnostics
+          path: |
+            .tools/ffmpeg-build/ffmpeg-9.1/ffbuild/config.log
+            .tools/ffmpeg-build/ffmpeg-9.1/config.h
+            .tools/ffmpeg-build/ffmpeg-9.1/ffbuild/config.mak
+          if-no-files-found: warn
