@@ -4,11 +4,12 @@ import math
 import os
 import queue
 import shutil
+import tempfile
 import time
 import tkinter as tk
 from datetime import datetime
 from pathlib import Path
-from tkinter import filedialog, ttk
+from tkinter import filedialog, messagebox, ttk
 
 from noteforge import __version__
 from noteforge.audio import inspect_audio
@@ -281,7 +282,13 @@ class Studio(EditorStudio):
         self.analyze_button.pack(pady=(8, 4))
         ttk.Label(home, text="Барабаны  ·  Локальная обработка", style="Muted.TLabel").pack(pady=6)
         process = self.screens["process"]
-        ttk.Label(process, textvariable=self.song_title, style="Hero.TLabel").pack(pady=(70, 18))
+        ttk.Label(
+            process,
+            textvariable=self.song_title,
+            style="Hero.TLabel",
+            wraplength=640,
+            justify="center",
+        ).pack(pady=(25, 18))
         ttk.Label(process, textvariable=self.display_stage, style="Sub.TLabel").pack(pady=12)
         self.progress = ttk.Progressbar(process, maximum=100, length=600)
         self.progress.pack(fill="x", padx=100, pady=25)
@@ -296,8 +303,13 @@ class Studio(EditorStudio):
         result = self.screens["result"]
         title = ttk.Frame(result)
         title.pack(fill="x", pady=(0, 8))
-        ttk.Label(title, textvariable=self.song_title, style="Title.TLabel").pack(side="left")
         Action(title, "Другая композиция", lambda: self.show("home"), width=210).pack(side="right")
+        result_title = ttk.Label(title, textvariable=self.song_title, style="Title.TLabel")
+        result_title.pack(side="left", fill="x", expand=True)
+        title.bind(
+            "<Configure>",
+            lambda event: result_title.configure(wraplength=max(240, event.width - 250)),
+        )
         ttk.Label(result, textvariable=self.song_artist, style="Muted.TLabel").pack(anchor="w")
         ttk.Label(result, textvariable=self.song_info, style="Sub.TLabel").pack(anchor="w", pady=5)
         self.wave = tk.Canvas(result, height=80, background=PANEL, highlightthickness=0)
@@ -432,8 +444,8 @@ class Studio(EditorStudio):
 
         def prepared(info):
             self.preview = {**info, "path": self.source.get()}
-            self.song_title.set(info["title"])
-            self.song_artist.set(info["artist"])
+            self.song_title.set(self._display_text(info["title"]))
+            self.song_artist.set(self._display_text(info["artist"], 100))
             self.song_info.set(self._info(info))
             self._draw_drop()
 
@@ -452,6 +464,11 @@ class Studio(EditorStudio):
         self.song_artist.set("Перетащите музыкальный файл WAV, MP3, FLAC, M4A или OGG")
 
     @staticmethod
+    def _display_text(value, limit=70):
+        value = " ".join(str(value).split())
+        return value if len(value) <= limit else value[: limit - 1] + "…"
+
+    @staticmethod
     def _info(info):
         seconds = int(info["duration_seconds"])
         bpm = info.get("grid", {}).get("bpm") or info.get("estimated_bpm")
@@ -467,8 +484,8 @@ class Studio(EditorStudio):
         try:
             grid = self._grid()
             threads = int(self.threads.get())
-            if not 1 <= threads <= 128:
-                raise ValueError("Число потоков должно быть от 1 до 128")
+            if not 1 <= threads <= 64:
+                raise ValueError("Число потоков должно быть от 1 до 64")
             self._quantized()
         except ValueError:
             self.error_text.set("Проверьте значения в расширенных настройках")
@@ -512,8 +529,12 @@ class Studio(EditorStudio):
     def load_result(self, report, output, source_path=None):
         super().load_result(report, output, source_path)
         metadata = report.get("source_metadata", {})
-        self.song_title.set(metadata.get("title") or Path(self.analysis_source).stem or "Партия")
-        self.song_artist.set(metadata.get("artist") or "Исполнитель не указан")
+        self.song_title.set(
+            self._display_text(metadata.get("title") or Path(self.analysis_source).stem or "Партия")
+        )
+        self.song_artist.set(
+            self._display_text(metadata.get("artist") or "Исполнитель не указан", 100)
+        )
         self.song_info.set(self._info(report))
         self.score_dirty = False
         self.current_pdf = self.output / "score.pdf"
@@ -581,7 +602,26 @@ class Studio(EditorStudio):
             return self.regenerate_score(lambda: self.export("pdf"))
         path = filedialog.asksaveasfilename(defaultextension=".pdf", initialfile="Партитура.pdf")
         if path and Path(path).resolve() != self.current_pdf.resolve():
-            shutil.copyfile(self.current_pdf, path)
+            self._copy_result_file(self.current_pdf, path)
+
+    def _copy_result_file(self, source, destination):
+        temporary = None
+        try:
+            descriptor, name = tempfile.mkstemp(dir=Path(destination).parent, suffix=".part")
+            os.close(descriptor)
+            temporary = Path(name)
+            shutil.copyfile(source, temporary)
+            temporary.replace(destination)
+        except OSError:
+            self.logger.exception("Export copy failed")
+            messagebox.showerror(
+                "Не удалось сохранить файл",
+                "Проверьте свободное место и доступ к выбранной папке. "
+                "Предыдущий файл сохранён. Подробности есть в диагностике.",
+            )
+        finally:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
 
     def export_audio(self, backing):
         if not self.output:
@@ -594,7 +634,7 @@ class Studio(EditorStudio):
             defaultextension=".wav", initialfile="Минусовка.wav" if backing else "Барабаны.wav"
         )
         if path and Path(path).resolve() != source.resolve():
-            shutil.copyfile(source, path)
+            self._copy_result_file(source, path)
 
     def settings_dialog(self):
         dialog = tk.Toplevel(self)
@@ -661,7 +701,19 @@ class Studio(EditorStudio):
             row = ttk.Frame(body)
             row.pack(fill="x", pady=6)
             ttk.Label(row, text=label, width=24).pack(side="left")
-            ttk.Entry(row, textvariable=variable).pack(side="left")
+            choices = (
+                {
+                    "Размер": ["4/4", "3/4", "6/8", "7/8"],
+                    "Квантование": ["4", "8", "16", "32", "Выкл."],
+                    "Режим входа": ["Полный микс", "Только барабаны"],
+                }
+            ).get(label)
+            control = (
+                ttk.Combobox(row, textvariable=variable, values=choices, state="readonly")
+                if choices
+                else ttk.Entry(row, textvariable=variable)
+            )
+            control.pack(side="left")
         Action(body, "Готово", dialog.destroy).pack(pady=12)
 
     def cancel_operation(self):
