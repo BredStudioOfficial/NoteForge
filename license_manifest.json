@@ -1582,6 +1582,17 @@
         {
           "filename": "MuseScore-Studio-4.7.8.261202124-x86_64.paf.exe",
           "sha256": "1dde31d45c4cd4322cc51314260dbcfb8399f5ec0a33d02b517b1d54b519515b"
+        },
+        {
+          "filename": "MuseScore4.exe",
+          "variant": "managed-msi",
+          "sha256": "ef83cd9d83b8f0c6311f4236283c4a61b8402c8f9ab06299c20fd036bf6493ae"
+        },
+        {
+          "filename": "MuseScore-Studio-4.7.8.261202124-x86_64.msi",
+          "sha256": "1c0e0b3d25c5ca67aaffef0e6930a04c52e1e2c75c94170902bcff8b33c12dad",
+          "size": 134897664,
+          "url": "https://github.com/musescore/MuseScore/releases/download/v4.7.8/MuseScore-Studio-4.7.8.261202124-x86_64.msi"
         }
       ],
       "notices": [
@@ -1590,7 +1601,20 @@
           "sha256": "73e75f61f0dfce4fd83ad1f3f45d1d6f9ea8cdfd21a92d7a9216d47e5b3bbb88"
         }
       ],
-      "obligations": "Not distributed with NoteForge. Separate executable, documented CLI, standard MusicXML/PDF files only; no linking or source reuse. Any future redistribution requires its own GPL compliance audit."
+      "obligations": "Separate original publisher download into an independent managed directory. Preserve unchanged publisher payload, GPL and third-party notices, provide source link. Standard MusicXML/PDF CLI files only; no linking or source reuse. Original installer is not redistributed inside NoteForge Setup. NoteForge source license remains unchanged.",
+      "managed_install": {
+        "status": "approved",
+        "delivery": "original-publisher-download",
+        "silent_arguments": [
+          "/a",
+          "/qn",
+          "/norestart"
+        ],
+        "file_map": "resources/musescore-4.7.8-files.json",
+        "file_map_sha256": "7331e9f1af3a482597f662c9498a3ddb8da4dafad9ae4259093cf9e1b6e53940",
+        "source_url": "https://github.com/musescore/MuseScore/tree/v4.7.8",
+        "method": "windows-installer-administrative-image"
+      }
     }
   ],
   "system_services": [

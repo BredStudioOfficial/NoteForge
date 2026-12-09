@@ -31,6 +31,9 @@ def audit_copy(tmp_path):
             notice["path"] = target
             count += 1
     manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    (tmp_path / "resources").mkdir()
+    shutil.copyfile(ROOT / "resources/musescore-4.7.8-files.json",
+                    tmp_path / "resources/musescore-4.7.8-files.json")
     return tmp_path
 
 

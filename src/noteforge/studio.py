@@ -16,11 +16,11 @@ from noteforge.export import export_musicxml
 from noteforge.models import data_root, resource_root
 from noteforge.pipeline import analyze
 from noteforge.rendering import render_pdf
-from noteforge.runtime import restore_runtime, runtime_issues, runtime_paths
+from noteforge.runtime import runtime_issues, runtime_paths
 from noteforge.score_view import ScoreViewer
 from noteforge.ui import ACCENT, BG, MUTED, PANEL, TEXT
 from noteforge.ui import Studio as EditorStudio
-from noteforge.windows_ui import FileDrop, enable_dpi
+from noteforge.windows_ui import FileDrop, app_running_marker, enable_dpi
 
 
 class Action(tk.Canvas):
@@ -388,10 +388,7 @@ class Studio(EditorStudio):
     def _components_checked(self, issues):
         self.app_ready = not issues
         if issues:
-            self.error_text.set("Нужно восстановить компоненты: " + ", ".join(issues))
-            self.retry_button.set_text("Восстановить")
-            self.retry_button.pack(side="left", padx=6)
-            self.show("process")
+            self.repair_components()
         self._button_state()
 
     def repair_components(self):
@@ -401,10 +398,12 @@ class Studio(EditorStudio):
         self.display_stage.set("Подготовка приложения")
 
         def work():
-            return restore_runtime(
-                self.settings,
-                token=self.token,
-                progress=lambda done, total: self.messages.put(("download", done, total)),
+            from noteforge.bootstrap import prepare
+
+            return prepare(
+                self.token,
+                paths=self.settings,
+                progress=lambda stage, value: self.messages.put(("progress", stage, value)),
             )
 
         def ready(_):
@@ -702,13 +701,19 @@ class Studio(EditorStudio):
                     "Экспорт": "Создание нотной партитуры",
                 }
                 self.display_stage.set(stages.get(item[1], item[1]))
-                self.progress["value"] = item[2] * 100
+                if item[2] is None:
+                    self.progress.configure(mode="indeterminate")
+                    self.progress.start(16)
+                else:
+                    self.progress.stop()
+                    self.progress.configure(mode="determinate", value=item[2] * 100)
             elif item[0] == "download":
                 self.display_stage.set(
                     f"Подготовка приложения · {item[1] / 1048576:.1f} из {item[2] / 1048576:.1f} МБ"
                 )
                 self.progress["value"] = item[1] / max(1, item[2]) * 100
             else:
+                self.progress.stop()
                 self.processing_started = None
                 self.worker = None
                 if item[0] == "done":
@@ -751,5 +756,6 @@ class Studio(EditorStudio):
 
 
 def run():
-    Studio().mainloop()
+    with app_running_marker():
+        Studio().mainloop()
     return 0

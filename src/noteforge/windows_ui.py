@@ -2,7 +2,27 @@
 
 import ctypes
 import os
+from contextlib import contextmanager
 from ctypes import wintypes
+
+
+@contextmanager
+def app_running_marker():
+    """Let our installer ask for app closure without terminating user work."""
+    if os.name != "nt":
+        yield
+        return
+    system = ctypes.WinDLL("kernel32", use_last_error=True)
+    system.CreateMutexW.argtypes = [ctypes.c_void_p, wintypes.BOOL, wintypes.LPCWSTR]
+    system.CreateMutexW.restype = wintypes.HANDLE
+    system.CloseHandle.argtypes = [wintypes.HANDLE]
+    handle = system.CreateMutexW(None, False, "Local\\BredStudio.NoteForge")
+    if not handle:
+        raise ctypes.WinError(ctypes.get_last_error())
+    try:
+        yield
+    finally:
+        system.CloseHandle(handle)
 
 
 def enable_dpi():

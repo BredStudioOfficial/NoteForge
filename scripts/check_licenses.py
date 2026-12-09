@@ -118,6 +118,22 @@ def validate_manifest(root=ROOT):
                 not re.fullmatch(r"[0-9a-f]{64}", a.get("sha256", "")) for a in entry["artifacts"]
             ):
                 raise ValueError("Missing platform/external artifact checksum")
+            if external and "managed_install" in entry:
+                install = entry["managed_install"]
+                path = (root / install["file_map"]).resolve()
+                if (entry["name"] != "musescore-studio" or install.get("status") != "approved"
+                        or install.get("delivery") != "original-publisher-download"
+                        or install.get("method") != "windows-installer-administrative-image"
+                        or not path.is_relative_to(root.resolve()) or not path.is_file()
+                        or digest(path) != install["file_map_sha256"]):
+                    raise ValueError("Unreviewed managed external installation")
+                files = json.loads(path.read_text(encoding="utf-8"))
+                if not files or any(
+                    not (root / name).resolve().is_relative_to(root.resolve())
+                    or not re.fullmatch(r"[0-9a-f]{64}", checksum)
+                    for name, checksum in files.items()
+                ):
+                    raise ValueError("Invalid managed external file map")
     for service in manifest.get("system_services", []):
         if (
             service.get("name") != "windows-pdf-api"
