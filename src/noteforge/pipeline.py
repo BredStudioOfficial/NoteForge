@@ -15,6 +15,7 @@ from noteforge.audio import decoded_audio, waveform
 from noteforge.core import CancellationToken, MusicalGrid
 from noteforge.export import export_midi, export_musicxml
 from noteforge.models import approved_model, sha256_file
+from noteforge.recognition import hybrid_events
 from noteforge.rhythm import estimate_tempo, quantize
 from noteforge.transcription import OafDrumTranscriber
 
@@ -24,6 +25,7 @@ def analyze(
     subdivision=16, offset_seconds=0, threads=4, segment_seconds=30,
     threshold=0.5, token=None, progress=None, ffmpeg=None, ffprobe=None,
     input_mode="isolated-drums", separation_model_dir=None, cache_dir=None, notation_program=None,
+    recognition_path="separated",
 ):
     token = token or CancellationToken()
     source, output = Path(source).resolve(), Path(output).resolve()
@@ -33,6 +35,8 @@ def analyze(
         raise FileNotFoundError("Аудиофайл не найден")
     if input_mode not in ("isolated-drums", "mix"):
         raise ValueError("Режим входа: isolated-drums или mix")
+    if recognition_path not in ("direct", "separated", "hybrid"):
+        raise ValueError("Неподдерживаемый путь распознавания")
     if not 0 < threshold < 1:
         raise ValueError("Порог распознавания должен быть между 0 и 1")
     MusicalGrid(bpm if bpm is not None else 120, beats, beat_type, offset_seconds)
@@ -50,6 +54,7 @@ def analyze(
             progress("Декодирование аудио", 0)
         separation_report = None
         separation_model = None
+        fusion_report = None
         with ExitStack() as stack:
             if input_mode == "mix":
                 from noteforge.separation import SpleeterSeparator
@@ -71,7 +76,8 @@ def analyze(
                 for name in ("drums", "bass", "vocals", "other", "backing"):
                     shutil.copyfile(cached / (name + ".wav"), temporary / (name + ".wav"))
                 audio_path, _ = stack.enter_context(decoded_audio(
-                    temporary / "drums.wav", token, ffmpeg, ffprobe, temporary,
+                    source if recognition_path in ("direct", "hybrid") else temporary / "drums.wav",
+                    token, ffmpeg, ffprobe, temporary,
                 ))
             else:
                 audio_path, metadata = stack.enter_context(decoded_audio(
@@ -85,6 +91,18 @@ def analyze(
                 lambda value: progress("Распознавание", value) if progress else None,
                 segment_seconds, threshold,
             )
+            if input_mode == "mix" and recognition_path == "hybrid":
+                separated_audio, _ = stack.enter_context(decoded_audio(
+                    temporary / "drums.wav", token, ffmpeg, ffprobe, temporary,
+                ))
+                separated_events, _, _, extra_seconds = transcriber.transcribe(
+                    separated_audio, token,
+                    lambda value: progress("Уточнение барабанной партии", value)
+                    if progress else None,
+                    segment_seconds, threshold,
+                )
+                events, fusion_report = hybrid_events(events, separated_events)
+                inference_seconds += extra_seconds
             token.check()
             detected_bpm = estimate_tempo(probabilities)
             grid = MusicalGrid(
@@ -133,6 +151,8 @@ def analyze(
         report = {
             "schema_version": 1, "application_version": __version__,
             "mode": input_mode, "source_sha256": source_hash,
+            "recognition_path": recognition_path if input_mode == "mix" else "direct",
+            "fusion": fusion_report,
             "source_metadata": {
                 "title": tags.get("title", source.stem),
                 "artist": tags.get("artist", ""),

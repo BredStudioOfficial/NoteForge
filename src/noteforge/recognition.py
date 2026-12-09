@@ -23,7 +23,8 @@ def hybrid_events(direct, separated, tolerance=0.03, minimum_activation=0.8):
             conflicts += 1
         elif event.confidence is None or event.confidence < minimum_activation:
             weak += 1
-        elif event.time_seconds - last_added.get(event.instrument, float("-inf")) <= tolerance + 1e-9:
+        elif (event.time_seconds - last_added.get(event.instrument, float("-inf"))
+              <= tolerance + 1e-9):
             duplicates += 1
         else:
             result.append(event)
