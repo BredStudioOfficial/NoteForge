@@ -5,9 +5,9 @@
 проверку в чистой Windows; релиз Alpha 2 заблокирован. Полное [новое ТЗ](docs/ALPHA2_REQUIREMENTS_RU.md),
 [критерии приёмки](docs/ALPHA2_ACCEPTANCE_RU.md). Portable Alpha 2 — только внутренний артефакт.
 
-Закрытое коммерческое Windows-приложение для транскрипции барабанных партий.
+Коммерческое Windows-приложение для транскрипции барабанных партий.
 Начальная версия: **0.1.0-alpha.1**. Работают CPU-транскрипция, русский GUI
-и проверенный Windows EXE в портативном каталоге. Доступен [приватный Pre-release](https://github.com/BredStudioOfficial/NoteForge/releases/tag/v0.1.0-alpha.1).
+и проверенный Windows EXE в портативном каталоге. Доступен [Pre-release Alpha 1](https://github.com/BredStudioOfficial/NoteForge/releases/tag/v0.1.0-alpha.1).
 
 Целевая среда: Windows 10/11 x64, Python 3.11, обязательный CPU-режим.
 Музыкальные файлы обрабатываются локально. Модели допускаются только после проверки
@@ -66,7 +66,8 @@ FFmpeg входит в Setup в проверенном минимальном LG
 
 ## Репозиторий и сборки
 
-Целевой приватный репозиторий: https://github.com/BredStudioOfficial/NoteForge.
+Публичный репозиторий: https://github.com/BredStudioOfficial/NoteForge.
+Видимость изменена владельцем 9 декабря 2026 года; лицензия программы не менялась.
 Основная ветка `main`, интеграционная `develop`, новые функции `feature/*`,
 исправления `fix/*`. Отдельный коммит на завершённый этап, обычный push без
 перезаписи истории.
